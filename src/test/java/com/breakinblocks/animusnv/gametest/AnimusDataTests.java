@@ -8,11 +8,19 @@ import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriterionTrigger;
+import com.breakinblocks.animusnv.registry.AnimusBlocks;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ClientInformation;
@@ -35,6 +43,34 @@ import java.util.UUID;
 public class AnimusDataTests {
 
     private static final String TEMPLATE = "empty_5x5x7";
+
+    @GameTest(template = TEMPLATE)
+    public void rectifier_loot_matches_item_registration(GameTestHelper helper) {
+        var id = ResourceLocation.fromNamespaceAndPath(Constants.Mod.MODID, "sanguine_rectifier");
+        var key = ResourceKey.create(Registries.LOOT_TABLE, id.withPrefix("blocks/"));
+        var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
+        helper.assertTrue((table != LootTable.EMPTY) == BuiltInRegistries.ITEM.containsKey(id),
+                "rectifier loot table loads exactly when its item exists");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void blood_wood_strips_along_each_axis(GameTestHelper helper) {
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            var log = AnimusBlocks.BLOCK_BLOOD_WOOD.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis);
+            var stripped = AxeItem.getAxeStrippingState(log);
+            helper.assertTrue(stripped != null && stripped.is(AnimusBlocks.BLOCK_BLOOD_WOOD_STRIPPED.get())
+                    && stripped.getValue(RotatedPillarBlock.AXIS) == axis, "blood wood strips along " + axis);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void hand_of_death_is_hellforgeable(GameTestHelper helper) {
+        var tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("neovitae", "hellforgeable"));
+        helper.assertTrue(new ItemStack(AnimusItems.HAND_OF_DEATH.get()).is(tag), "Hellforging accepts Hand of Death");
+        helper.succeed();
+    }
 
     @GameTest(template = TEMPLATE)
     public void animus_advancements_load(GameTestHelper helper) {

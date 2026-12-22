@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "animusnv:hand_of_death",
+      "required": false
+    }
+  ]
+}

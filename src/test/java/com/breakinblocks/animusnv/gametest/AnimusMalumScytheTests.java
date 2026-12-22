@@ -3,7 +3,9 @@ package com.breakinblocks.animusnv.gametest;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
+import com.breakinblocks.neovitae.common.item.NVItems;
 import com.breakinblocks.neovitae.common.item.soul.SentientScytheItem;
+import com.breakinblocks.neovitae.spiritus.ISpiritusGem;
 import com.sammy.malum.common.entity.scythe.ScytheBoomerangEntity;
 import com.sammy.malum.registry.common.MalumDamageTypes;
 import com.sammy.malum.registry.common.MalumTags;
@@ -26,6 +28,8 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
@@ -41,6 +45,48 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class AnimusMalumScytheTests {
     private static final String TEMPLATE = "empty_5x5x7";
+
+    @GameTest(template = TEMPLATE)
+    public void scythe_base_damage_survives_spiritus_recalculation(GameTestHelper h) {
+        ServerPlayer player = playerAt(h, new BlockPos(2, 2, 2));
+        ItemStack runic = new ItemStack(AnimusItems.RUNIC_SENTIENT_SCYTHE.get());
+        ItemStack hand = new ItemStack(AnimusItems.HAND_OF_DEATH.get());
+        double base = mainHandDamage(runic);
+        h.assertTrue(mainHandDamage(hand) == base + 14, "fresh Hand of Death grants its bonus");
+        for (ItemStack stack : List.of(runic, hand)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            ((SentientScytheItem) stack.getItem()).recalculatePowers(stack, h.getLevel(), player);
+        }
+        h.assertTrue(mainHandDamage(runic) == base, "unpowered runic scythe retains its base damage");
+        h.assertTrue(mainHandDamage(hand) == base + 14, "unpowered Hand of Death retains its bonus");
+        ItemStack gem = new ItemStack(NVItems.SPIRITUS_GEM_GRAND.get());
+        ((ISpiritusGem) gem.getItem()).setSpiritus(SpiritusType.RAW, gem, 4000);
+        player.getInventory().add(gem);
+        for (ItemStack stack : List.of(runic, hand)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            ((SentientScytheItem) stack.getItem()).recalculatePowers(stack, h.getLevel(), player);
+        }
+        h.assertTrue(mainHandDamage(runic) > base, "spiritus adds damage to the base");
+        h.assertTrue(mainHandDamage(hand) == mainHandDamage(runic) + 14, "spiritus preserves the Hand of Death bonus");
+        h.succeed();
+    }
+
+    private static double mainHandDamage(ItemStack stack) {
+        return stack.getAttributeModifiers().modifiers().stream()
+                .filter(entry -> entry.slot() == EquipmentSlotGroup.MAINHAND && entry.attribute().equals(Attributes.ATTACK_DAMAGE))
+                .mapToDouble(entry -> entry.modifier().amount()).sum();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void malum_enchantments_accept_animus_scythes(GameTestHelper h) {
+        var enchantments = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        for (Item item : List.of(AnimusItems.RUNIC_SENTIENT_SCYTHE.get(), AnimusItems.HAND_OF_DEATH.get())) {
+            ItemStack stack = new ItemStack(item);
+            h.assertTrue(stack.supportsEnchantment(enchantments.getOrThrow(EnchantmentKeys.HAUNTED)), "supports Haunted");
+            h.assertTrue(stack.supportsEnchantment(enchantments.getOrThrow(EnchantmentKeys.ANIMATED)), "supports Animated");
+        }
+        h.succeed();
+    }
 
     @GameTest(template = TEMPLATE)
     public void animus_scythes_are_malum_scythes(GameTestHelper h) {
