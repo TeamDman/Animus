@@ -39,7 +39,7 @@ import java.util.function.Consumer;
  */
 public class ItemHandOfDeath extends ItemRunicSentientScythe {
     // Additional damage bonus over Runic Sentient Scythe
-    private static final double BONUS_DAMAGE = 14.0;
+    public static final double BONUS_DAMAGE = 14.0;
 
     // Lifesteal percentage (20% of damage dealt)
     private static final float LIFESTEAL_PERCENT = 0.20f;

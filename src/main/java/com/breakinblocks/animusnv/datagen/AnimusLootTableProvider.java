@@ -1,9 +1,7 @@
 package com.breakinblocks.animusnv.datagen;
 
-import com.breakinblocks.animusnv.compat.EvilCraftCompat;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
 import com.breakinblocks.animusnv.registry.AnimusItems;
-import net.neoforged.fml.ModList;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -23,7 +21,6 @@ import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableConditio
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.ArrayList;
@@ -68,9 +65,7 @@ public class AnimusLootTableProvider extends LootTableProvider {
             this.dropSelf(AnimusBlocks.BLOCK_CRYSTALLIZED_SPIRITUS.get());
             this.dropSelf(AnimusBlocks.BLOCK_SANGUINE_DYNAMO.get());
             // EvilCraft compat block (registered in EvilCraftCompat)
-            if (ModList.get().isLoaded("evilcraft")) {
-                this.dropSelf(EvilCraftCompat.SANGUINE_RECTIFIER.get());
-            }
+            // Its conditional loot table lives in src/main/resources.
 
             this.dropSelf(AnimusBlocks.BLOCK_WILLFUL_STONE.get());
             this.dropSelf(AnimusBlocks.BLOCK_WILLFUL_STONE_WHITE.get());
@@ -131,12 +126,6 @@ public class AnimusLootTableProvider extends LootTableProvider {
                     && entry != AnimusBlocks.BLOCK_ANTILIFE)
                 .map(DeferredHolder::get)
                 .forEach(blocks::add);
-
-            if (ModList.get().isLoaded("evilcraft")) {
-                EvilCraftCompat.BLOCKS.getEntries().stream()
-                    .map(DeferredHolder::get)
-                    .forEach(blocks::add);
-            }
 
             return blocks;
         }

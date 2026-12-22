@@ -3,6 +3,14 @@ package com.breakinblocks.animusnv;
 import com.breakinblocks.animusnv.entities.EntitySentientArrow;
 import com.breakinblocks.animusnv.entities.EntityThrownSpear;
 import com.breakinblocks.animusnv.events.FragmentHealingEventHandler;
+import com.breakinblocks.animusnv.items.ItemRunicSentientScythe;
+import com.breakinblocks.animusnv.items.ItemHandOfDeath;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import com.breakinblocks.neovitae.common.item.NVMaterialsAndTiers;
 import com.breakinblocks.animusnv.items.ItemSpearSentient;
 import com.breakinblocks.animusnv.items.sigils.effects.FreeSoulSigilEffect;
 import com.breakinblocks.animusnv.items.sigils.effects.TranspositionSigilEffect;
@@ -52,6 +60,24 @@ import java.util.UUID;
 
 @EventBusSubscriber(modid = Constants.Mod.MODID)
 public class AnimusEventHandler {
+    private static final Identifier SENTIENT_DAMAGE = Identifier.fromNamespaceAndPath("neovitae", "sentient_scythe_damage");
+    private static final Identifier SCYTHE_DAMAGE = Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "scythe_damage");
+
+    @SubscribeEvent
+    public static void onScytheAttributes(ItemAttributeModifierEvent event) {
+        if (!(event.getItemStack().getItem() instanceof ItemRunicSentientScythe scythe)) return;
+
+        double bonus = scythe instanceof ItemHandOfDeath ? ItemHandOfDeath.BONUS_DAMAGE : 0;
+        // NeoVitae's recalculated modifier omits the tier damage included on a fresh stack.
+        if (event.getModifiers().stream().anyMatch(entry -> entry.modifier().id().equals(SENTIENT_DAMAGE))) {
+            bonus += NVMaterialsAndTiers.SENTIENT.attackDamageBonus();
+        }
+        if (bonus != 0) {
+            event.addModifier(Attributes.ATTACK_DAMAGE,
+                    new AttributeModifier(SCYTHE_DAMAGE, bonus, AttributeModifier.Operation.ADD_VALUE),
+                    EquipmentSlotGroup.MAINHAND);
+        }
+    }
 
     @SubscribeEvent
     public static void onTranspositionAttack(AttackEntityEvent event) {

@@ -7,6 +7,20 @@ import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
 import com.breakinblocks.animusnv.registry.AnimusCreativeTabs;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.klikli_dev.modonomicon.data.BookDataManager;
+import com.breakinblocks.animusnv.registry.AnimusBlocks;
+import com.breakinblocks.neovitae.common.item.NVItems;
+import com.breakinblocks.neovitae.common.item.soul.SentientScytheItem;
+import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
+import com.breakinblocks.neovitae.spiritus.ISpiritusGem;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.storage.loot.LootTable;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriterionTrigger;
@@ -35,12 +49,71 @@ public final class AnimusDataTests {
     }
 
     public static void register(AnimusTestRegistrar r) {
+        r.add("rectifier_loot_matches_item_registration", AnimusDataTests::rectifierLootMatchesItemRegistration);
+        r.add("blood_wood_strips_along_each_axis", AnimusDataTests::bloodWoodStripsAlongEachAxis);
+        r.add("hand_of_death_is_hellforgeable", AnimusDataTests::handOfDeathIsHellforgeable);
+        r.add("scythe_base_damage_survives_spiritus_recalculation", AnimusDataTests::scytheBaseDamageSurvivesSpiritusRecalculation);
         r.add("animus_advancements_load", AnimusDataTests::animusAdvancementsLoad);
         r.add("altar_tier_trigger_registered", AnimusDataTests::altarTierTriggerIsRegistered);
         r.add("altar_tier_trigger_tracks_listening_players", AnimusDataTests::altarTierTriggerTracksListeningPlayers);
         r.add("altar_tier_trigger_awards_and_stops_checking", AnimusDataTests::altarTierTriggerAwardsAndStopsChecking);
         r.add("javelins_have_melee_attributes", AnimusDataTests::javelinsHaveMeleeAttributes);
         r.add("transcendent_orb_in_creative_tab", AnimusDataTests::transcendentOrbInCreativeTab);
+    }
+
+    private static void rectifierLootMatchesItemRegistration(GameTestHelper helper) {
+        var id = Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "sanguine_rectifier");
+        var key = ResourceKey.create(Registries.LOOT_TABLE, id.withPrefix("blocks/"));
+        var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
+        helper.assertTrue((table != LootTable.EMPTY) == BuiltInRegistries.ITEM.containsKey(id),
+                "rectifier loot table loads exactly when its item exists");
+        helper.succeed();
+    }
+
+    private static void bloodWoodStripsAlongEachAxis(GameTestHelper helper) {
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            var log = AnimusBlocks.BLOCK_BLOOD_WOOD.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis);
+            var stripped = AxeItem.getAxeStrippingState(log);
+            helper.assertTrue(stripped != null && stripped.is(AnimusBlocks.BLOCK_BLOOD_WOOD_STRIPPED.get())
+                    && stripped.getValue(RotatedPillarBlock.AXIS) == axis, "blood wood strips along " + axis);
+        }
+        helper.succeed();
+    }
+
+    private static void handOfDeathIsHellforgeable(GameTestHelper helper) {
+        var tag = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("neovitae", "hellforgeable"));
+        helper.assertTrue(new ItemStack(AnimusItems.HAND_OF_DEATH.get()).is(tag), "Hellforging accepts Hand of Death");
+        helper.succeed();
+    }
+
+    private static void scytheBaseDamageSurvivesSpiritusRecalculation(GameTestHelper h) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "ScytheDamage"));
+        ItemStack runic = new ItemStack(AnimusItems.RUNIC_SENTIENT_SCYTHE.get());
+        ItemStack hand = new ItemStack(AnimusItems.HAND_OF_DEATH.get());
+        double base = mainHandDamage(runic);
+        h.assertTrue(mainHandDamage(hand) == base + 14, "fresh Hand of Death grants its bonus");
+        for (ItemStack stack : List.of(runic, hand)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            ((SentientScytheItem) stack.getItem()).recalculatePowers(stack, h.getLevel(), player);
+        }
+        h.assertTrue(mainHandDamage(runic) == base, "unpowered runic scythe retains its base damage");
+        h.assertTrue(mainHandDamage(hand) == base + 14, "unpowered Hand of Death retains its bonus");
+        ItemStack gem = new ItemStack(NVItems.SPIRITUS_GEM_GRAND.get());
+        ((ISpiritusGem) gem.getItem()).setSpiritus(SpiritusType.RAW, gem, 4000);
+        player.getInventory().add(gem);
+        for (ItemStack stack : List.of(runic, hand)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            ((SentientScytheItem) stack.getItem()).recalculatePowers(stack, h.getLevel(), player);
+        }
+        h.assertTrue(mainHandDamage(runic) > base, "spiritus adds damage to the base");
+        h.assertTrue(mainHandDamage(hand) == mainHandDamage(runic) + 14, "spiritus preserves the Hand of Death bonus");
+        h.succeed();
+    }
+
+    private static double mainHandDamage(ItemStack stack) {
+        return stack.getAttributeModifiers().modifiers().stream()
+                .filter(entry -> entry.slot() == EquipmentSlotGroup.MAINHAND && entry.attribute().equals(Attributes.ATTACK_DAMAGE))
+                .mapToDouble(entry -> entry.modifier().amount()).sum();
     }
 
     private static void transcendentOrbInCreativeTab(GameTestHelper helper) {

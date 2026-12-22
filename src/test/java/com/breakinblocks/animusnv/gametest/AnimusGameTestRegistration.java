@@ -3,7 +3,42 @@ package com.breakinblocks.animusnv.gametest;
 import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
+import com.breakinblocks.animusnv.Animus;
+import com.breakinblocks.animusnv.Constants;
+import java.lang.reflect.Method;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+
+@Mod(Constants.Mod.MODID)
 public class AnimusGameTestRegistration {
+    public AnimusGameTestRegistration(IEventBus modBus) {
+        wireGameTests(modBus);
+    }
+
+    /**
+     * The gametest source set is only on the classpath in development, so it is wired
+     * reflectively and quietly skipped in production builds.
+     */
+    private static void wireGameTests(IEventBus modBus) {
+        if (System.getProperty("neoforge.enabledGameTestNamespaces") == null) {
+            return;
+        }
+        try {
+            Class<?> registration = Class.forName("com.breakinblocks.animusnv.gametest.AnimusGameTestRegistration");
+            Method handler = registration.getMethod("registerTests", RegisterGameTestsEvent.class);
+            modBus.addListener(RegisterGameTestsEvent.class, event -> {
+                try {
+                    handler.invoke(null, event);
+                } catch (ReflectiveOperationException t) {
+                    Animus.LOGGER.error("Failed to invoke AnimusGameTestRegistration.registerTests", t);
+                }
+            });
+        } catch (ClassNotFoundException expected) {
+            // Test source set not on classpath - production build
+        } catch (ReflectiveOperationException e) {
+            Animus.LOGGER.error("Failed to wire gametest hooks", e);
+        }
+    }
 
     public static void registerTests(RegisterGameTestsEvent event) {
         AnimusTestRegistrar r = new AnimusTestRegistrar(event);
