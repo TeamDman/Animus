@@ -48,6 +48,8 @@
   "animusnv.upgrade.source_attunement.level.5": "Spell Damage +25% & Mana Cost -20%",
   "attribute.animusnv.unarmed_damage": "Unarmed Damage",
   "block.animusnv.antilife": "AntiLife",
+  "block.animusnv.antilife_fluid": "AntiLife Fluid",
+  "block.animusnv.living_terra_fluid": "Living Terra Fluid",
   "block.animusnv.arcane_rune": "Arcane Rune",
   "block.animusnv.blood_core": "Blood Core",
   "block.animusnv.blood_leaves": "Blood Leaves",

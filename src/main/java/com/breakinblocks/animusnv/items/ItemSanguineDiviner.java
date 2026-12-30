@@ -228,9 +228,9 @@ public class ItemSanguineDiviner extends Item {
 
                 if (totalPlacedCount > 0) {
                     // Display 1-indexed tier to match NeoVitae convention
-                    int displayTier = highestTierBuilt + 1;
+                    // NeoVitae reports the tier stored in the altar definition.
                     player.displayClientMessage(
-                        Component.translatable("text.component.animusnv.diviner.placed_blocks", totalPlacedCount, totalPlacedCount == 1 ? "" : "s", displayTier)
+                        Component.translatable("text.component.animusnv.diviner.placed_blocks", totalPlacedCount, totalPlacedCount == 1 ? "" : "s", highestTierBuilt)
                             .withStyle(ChatFormatting.GREEN),
                         true
                     );
@@ -274,9 +274,9 @@ public class ItemSanguineDiviner extends Item {
             );
 
             // Show tier information (display as 1-indexed to match NeoVitae convention)
-            int displayTier = tierLevel + 1;
+            // The Divination Sigil and Jade display the stored tier directly.
             player.displayClientMessage(
-                Component.translatable(Constants.Localizations.Text.DIVINER_TIER_INFO, displayTier), false
+                Component.translatable(Constants.Localizations.Text.DIVINER_TIER_INFO, tierLevel), false
             );
 
             // Show rune breakdown for tier 1+ (tier is 0-indexed, so >= 1 means tier 2+)
@@ -289,9 +289,8 @@ public class ItemSanguineDiviner extends Item {
 
             Optional<AltarTier> nextTier = AltarTierLookup.findNextTier(level.registryAccess(), tierLevel);
             if (nextTier.isPresent()) {
-                int nextDisplayTier = nextTier.get().tier() + 1;
                 player.displayClientMessage(
-                    Component.translatable("text.component.animusnv.diviner.sneak_to_build", nextDisplayTier)
+                    Component.translatable("text.component.animusnv.diviner.sneak_to_build", nextTier.get().tier())
                         .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC),
                     false
                 );
