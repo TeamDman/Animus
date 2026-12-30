@@ -108,16 +108,26 @@ public class RitualSol extends Ritual {
         BlockState stateToPlace = getStateToUse(stack);
 
         // Blood light sigils are not consumed when used
-        boolean isBloodLightSigil = isBloodLightSigil(stack);
-        if (!isBloodLightSigil && stack.getItem() instanceof BlockItem) {
+        boolean consumeBlock = !isBloodLightSigil(stack) && stack.getItem() instanceof BlockItem;
+        if (consumeBlock) {
             try (var transaction = Transaction.openRoot()) {
-                if (handler.extract(slot, ItemResource.of(stack), 1, transaction) != 1
-                        || !level.setBlock(placePos, stateToPlace, 3)) {
+                if (handler.extract(slot, ItemResource.of(stack), 1, transaction) != 1) {
                     return;
                 }
                 transaction.commit();
             }
-        } else if (!level.setBlock(placePos, stateToPlace, 3)) {
+        }
+        if (!level.setBlock(placePos, stateToPlace, 3)) {
+            if (consumeBlock) {
+                boolean refunded;
+                try (var transaction = Transaction.openRoot()) {
+                    refunded = handler.insert(ItemResource.of(stack), 1, transaction) == 1;
+                    transaction.commit();
+                }
+                if (!refunded) {
+                    Block.popResource(level, chestPos, stack.copyWithCount(1));
+                }
+            }
             return;
         }
 

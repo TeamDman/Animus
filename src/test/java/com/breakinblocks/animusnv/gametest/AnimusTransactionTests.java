@@ -7,6 +7,7 @@ import com.breakinblocks.animusnv.items.sigils.effects.BuilderSigilEffect;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.rituals.RitualUnmaking;
+import com.breakinblocks.animusnv.rituals.RitualSol;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.api.soul.IAnima;
@@ -26,6 +27,9 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -46,6 +50,7 @@ public final class AnimusTransactionTests {
         r.add("builder_preserves_shulker_contents", AnimusTransactionTests::builderPreservesShulkerContents);
         r.add("builder_canceled_placement_preserves_stack", AnimusTransactionTests::builderCanceledPlacementPreservesStack);
         r.add("antilife_pauses_without_present_owner", AnimusTransactionTests::antilifePausesWithoutPresentOwner);
+        r.add("sol_places_light_outside_inventory_transaction", AnimusTransactionTests::solPlacesLightOutsideInventoryTransaction);
         r.add("unmaking_uses_books_across_entities", AnimusTransactionTests::unmakingUsesBooksAcrossMultipleEntities);
     }
 
@@ -167,6 +172,39 @@ public final class AnimusTransactionTests {
         h.assertTrue(h.getLevel().getBlockState(pos.east()).is(Blocks.DIAMOND_BLOCK), "absent owner cannot spread");
         h.getLevel().setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState());
         h.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        h.succeed();
+    }
+
+    private static void solPlacesLightOutsideInventoryTransaction(GameTestHelper h) {
+        var level = h.getLevel();
+        var master = h.absolutePos(new BlockPos(2, 2, 2));
+        var target = master.east();
+        level.setBlockAndUpdate(target.below(), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(master.above(), Blocks.CHEST.defaultBlockState());
+        var chest = (ChestBlockEntity) level.getBlockEntity(master.above());
+        chest.setItem(0, new ItemStack(Items.GLOWSTONE, 2));
+        var ritual = new RitualSol();
+        ritual.getBlockRange(RitualSol.EFFECT_RANGE).modifyAreaByBlockPositions(BlockPos.ZERO.east(), BlockPos.ZERO.east());
+        var player = RegressionTestSupport.player(level);
+        var network = fund(player, 100);
+        var notified = new AtomicBoolean();
+        Consumer<BlockEvent.NeighborNotifyEvent> listener = event -> {
+            if (event.getPos().equals(target) && event.getState().is(Blocks.GLOWSTONE)) {
+                try (var transaction = Transaction.openRoot()) {
+                    notified.set(true);
+                    transaction.commit();
+                }
+            }
+        };
+        NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.NeighborNotifyEvent.class, listener);
+        try {
+            ritual.performRitual(RegressionTestSupport.stone(h, master, player.getUUID()));
+            h.assertTrue(notified.get() && level.getBlockState(target).is(Blocks.GLOWSTONE), "Sol places the light and notifies neighbors");
+            h.assertTrue(chest.getItem(0).getCount() == 1, "one glowstone consumed");
+            h.assertTrue(network.getCurrentEV() == 100 - ritual.getRefreshCost(), "one placement charged");
+        } finally {
+            NeoForge.EVENT_BUS.unregister(listener);
+        }
         h.succeed();
     }
 
