@@ -7,8 +7,6 @@ import com.breakinblocks.animusnv.util.AnimusUtil;
 import com.breakinblocks.animusnv.util.InventorySearchHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -94,8 +92,8 @@ public class ItemBloodApple extends Item {
         if (curiosOpt.isPresent()) {
             var curios = curiosOpt.get();
             var handler = curios.getEquippedCurios();
-            for (int i = 0; i < handler.getSlots(); i++) {
-                ItemStack itemStack = handler.getStackInSlot(i);
+            for (int i = 0; i < handler.size(); i++) {
+                ItemStack itemStack = handler.getResource(i).toStack(handler.getAmountAsInt(i));
                 UUID owner = getKeyBindingOwner(itemStack);
                 if (owner != null) {
                     return owner;

@@ -21,6 +21,9 @@
     "id": "minecraft:sculk"
   },
   "id": "animusnv:compatibility/soul_stained_blood",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.soul_stained_blood.name",
   "sort_number": 8,
   "x": 3,

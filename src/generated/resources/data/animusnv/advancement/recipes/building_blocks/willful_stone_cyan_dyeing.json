@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:willful_stone_cyan_dyeing"
+        "recipes": "animusnv:willful_stone_cyan_dyeing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

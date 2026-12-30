@@ -21,6 +21,9 @@
     "id": "minecraft:amethyst_shard"
   },
   "id": "animusnv:compatibility/arcane_rune",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.arcane_rune.name",
   "sort_number": 0,
   "x": -3,

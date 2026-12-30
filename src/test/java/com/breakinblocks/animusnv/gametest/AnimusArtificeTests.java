@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.compat.IronsArtificeCompat;
 import com.breakinblocks.animusnv.compat.ironsartifice.BloodBulletModifier;
@@ -207,7 +208,7 @@ public final class AnimusArtificeTests {
     private static void spiritPowderSnaresTarget(GameTestHelper h) {
         ServerPlayer player = shooter(h, gunWith(1, IronsArtificeCompat.SPIRIT_POWDER_MODIFIER.get()));
         ItemStack held = player.getMainHandItem();
-        Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 4));
+        Zombie zombie = h.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(2, 2, 4));
 
         Bullet bullet = new Bullet(EntityRegistry.BULLET.get(), h.getLevel());
         bullet.setOwner(player);

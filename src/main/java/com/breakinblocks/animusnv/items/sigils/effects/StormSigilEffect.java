@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.items.sigils.effects;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.mojang.serialization.MapCodec;
 import com.breakinblocks.animusnv.AnimusConfig;
 import net.minecraft.core.BlockPos;
@@ -8,7 +9,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -83,7 +83,7 @@ public record StormSigilEffect() implements ISigilEffect {
         BlockPos pos = result.getBlockPos();
 
         // Spawn lightning
-        LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
+        LightningBolt lightning = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
         if (lightning != null) {
             lightning.snapTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
             lightning.setVisualOnly(false);

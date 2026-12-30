@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:spear_diamond"
+        "recipes": "animusnv:spear_diamond"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

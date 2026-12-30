@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.events;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.items.sigils.effects.MonkSigilEffect;
 import com.breakinblocks.animusnv.registry.AnimusAttributes;
@@ -207,7 +208,7 @@ public class MonkSigilEventHandler {
         double knockbackStrength = 0.5D;
         double dx = player.getX() - target.getX();
         double dz = player.getZ() - target.getZ();
-        target.knockback(knockbackStrength, dx, dz);
+        target.knockback(knockbackStrength, dx, dz, event.getSource(), baseDamage, true);
 
         // Spiritus Snare guarantees will drops
         target.addEffect(new MobEffectInstance(NVMobEffects.SPIRITUS_SNARE, 40, 1));
@@ -269,7 +270,7 @@ public class MonkSigilEventHandler {
                 mainHandItem.grow(1);
             } else {
                 if (!player.getInventory().add(caughtItem)) {
-                    player.drop(caughtItem, false);
+                    player.drop(caughtItem, false, Prediction.SERVER_ONLY);
                 }
             }
 

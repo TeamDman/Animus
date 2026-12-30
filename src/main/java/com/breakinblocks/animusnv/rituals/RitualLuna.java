@@ -1,17 +1,16 @@
 package com.breakinblocks.animusnv.rituals;
 
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.breakinblocks.animusnv.util.AnimusRitualHelper;
@@ -84,13 +83,14 @@ public class RitualLuna extends Ritual {
         boolean shouldRemoveBlock = true;
         if (!stack.isEmpty()) {
             if (chestTile != null) {
-                IItemHandler handler = AnimusRitualHelper.getItemHandler(level, chestPos);
+                var handler = AnimusRitualHelper.getResourceHandler(level, chestPos);
                 if (handler != null) {
-                    ItemStack remainder = ItemHandlerHelper.insertItem(handler, stack, true);
-                    if (remainder.isEmpty()) {
-                        ItemHandlerHelper.insertItem(handler, stack, false);
-                    } else {
-                        shouldRemoveBlock = false;
+                    try (var transaction = Transaction.openRoot()) {
+                        if (handler.insert(ItemResource.of(stack), stack.getCount(), transaction) == stack.getCount()) {
+                            transaction.commit();
+                        } else {
+                            shouldRemoveBlock = false;
+                        }
                     }
                 } else {
                     shouldRemoveBlock = false;

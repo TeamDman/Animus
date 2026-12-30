@@ -46,8 +46,8 @@ public class ThrownSpearRenderer extends EntityRenderer<EntityThrownSpear, Throw
     public void submit(SpearRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot + 90.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot + 105.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yRot + 90.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.xRot + 105.0F));
 
         state.item.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 

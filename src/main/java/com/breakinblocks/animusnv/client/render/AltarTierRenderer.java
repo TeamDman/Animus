@@ -1,11 +1,10 @@
 package com.breakinblocks.animusnv.client.render;
 
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -27,11 +26,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import com.breakinblocks.animusnv.util.AltarTierLookup;
 import com.breakinblocks.neovitae.client.render.NeoVitaeRenderer;
 import com.breakinblocks.neovitae.client.render.RenderResizableCuboid;
-import com.breakinblocks.neovitae.common.block.NVBlocks;
 import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.breakinblocks.neovitae.common.registry.AltarComponent;
 import com.breakinblocks.neovitae.common.registry.AltarTier;
@@ -62,7 +60,7 @@ public class AltarTierRenderer {
     private static final int FULL_BRIGHT = 0x00F000F0;
 
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevel(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null) return;
@@ -96,19 +94,16 @@ public class AltarTierRenderer {
             return;
         }
 
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         PoseStack poseStack = event.getPoseStack();
         Vec3 eyePos = event.getLevelRenderState().cameraRenderState.pos;
-        RenderType ghostSheet = Sheets.translucentBlockSheet();
+        RenderType ghostSheet = Sheets.translucentBlockItemSheet();
 
-        renderNextTierComponents(poseStack, buffers, ghostSheet, eyePos, altarPos, nextTier.get(), level);
+        renderNextTierComponents(poseStack, event.getSubmitNodeCollector(), ghostSheet, eyePos, altarPos, nextTier.get(), level);
 
-        buffers.endBatch(ghostSheet);
     }
 
-    private static void renderNextTierComponents(PoseStack poseStack, MultiBufferSource buffers, RenderType ghostSheet,
+    private static void renderNextTierComponents(PoseStack poseStack, SubmitNodeCollector collector, RenderType ghostSheet,
                                                    Vec3 eyePos, BlockPos altarPos, AltarTier nextTier, Level level) {
-        VertexConsumer buffer = buffers.getBuffer(ghostSheet);
 
         List<AltarComponent> components = nextTier.components();
 
@@ -134,9 +129,8 @@ public class AltarTierRenderer {
             int color = getComponentColor(component);
             NeoVitaeRenderer.Model3D model = getBlockModel(textureRL);
 
-            RenderResizableCuboid.INSTANCE.renderCube(
-                    model, poseStack, buffer, color, FULL_BRIGHT, OverlayTexture.NO_OVERLAY
-            );
+            collector.submitCustomGeometry(poseStack, ghostSheet, (pose, buffer) ->
+                RenderResizableCuboid.INSTANCE.renderCube(model, pose.pose(), buffer, color, FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
 
             poseStack.popPose();
         }

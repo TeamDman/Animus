@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.items.sigils.effects;
 
+import net.minecraft.util.Prediction;
 import com.mojang.serialization.MapCodec;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
@@ -590,7 +591,7 @@ public record EquivalencySigilEffect() implements ISigilEffect {
                     network.add(AnimaTicket.create(paid), Integer.MAX_VALUE);
                 }
                 if (!consumed.isEmpty() && !player.getInventory().add(consumed)) {
-                    player.drop(consumed, false);
+                    player.drop(consumed, false, Prediction.SERVER_ONLY);
                 }
                 return;
             }
@@ -599,7 +600,7 @@ public record EquivalencySigilEffect() implements ISigilEffect {
             if (!player.isCreative()) {
                 for (ItemStack drop : drops) {
                     if (!player.getInventory().add(drop)) {
-                        player.drop(drop, false);
+                        player.drop(drop, false, Prediction.SERVER_ONLY);
                     }
                 }
             }

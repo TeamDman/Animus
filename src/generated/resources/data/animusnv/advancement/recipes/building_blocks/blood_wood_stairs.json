@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:blood_wood_stairs"
+        "recipes": "animusnv:blood_wood_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

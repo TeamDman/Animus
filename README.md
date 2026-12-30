@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TeamDman/Animus/1.21.1-neovitae/src/main/resources/assets/animusnv/textures/misc/animus_512px.png" alt="Animus Logo" width="256"/>
+  <img src="metadata/animus_512px.png" alt="Animus Logo" width="256"/>
 </p>
 
 <p align="center">
@@ -159,18 +159,12 @@ Animus provides deep integration with several other mods. Each integration is fu
 
 ---
 
-## Installation
+## Minecraft 26.3
 
-1. Install [NeoForge](https://neoforged.net/) for Minecraft 1.21.1.
-2. Install [NeoVitae](https://www.curseforge.com/minecraft/mc-mods/neovitae) 1.0.3 or later.
-3. Download Animus from [CurseForge](https://minecraft.curseforge.com/projects/animus).
-4. Place the jar in your `mods` folder.
+This branch targets NeoForge 26.3.0.119 and requires NeoVitae 1.1.62, GeckoLib 5.5.7 and Modonomicon 2.26 or later on Minecraft 26.3.
 
 ### Optional Dependencies
 
-- [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks), spell integration
-- [Ars Nouveau](https://www.curseforge.com/minecraft/mc-mods/ars-nouveau), Source integration
-- [Malum](https://www.curseforge.com/minecraft/mc-mods/malum), soul-harvesting integration
 - [EvilCraft](https://www.curseforge.com/minecraft/mc-mods/evilcraft), blood-bridge integration
 - [Curios](https://www.curseforge.com/minecraft/mc-mods/curios), lets sigils, the Key of Binding, and similar items live in dedicated slots
 - [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), recipe lookup including dedicated categories for Hellfire Forge and Ara Vitae recipes
@@ -195,7 +189,7 @@ Animus ships the **Codex Animus** guidebook (Modonomicon-based). Craft it or pic
 ## Links
 
 - [CurseForge](https://minecraft.curseforge.com/projects/animus), downloads and feature overview
-- [GitHub](https://github.com/TeamDman/Animus), source code and issues (1.21.1 work on the `1.21.1-neovitae` branch)
+- [GitHub](https://github.com/TeamDman/Animus), source code and issues
 - [NeoVitae](https://github.com/BreakInBlocks/NeoVitae/), base mod
 
 ---

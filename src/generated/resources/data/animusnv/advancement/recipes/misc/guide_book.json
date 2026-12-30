@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:guide_book"
+        "recipes": "animusnv:guide_book"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

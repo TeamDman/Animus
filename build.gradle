@@ -107,7 +107,7 @@ def compatTestSources = [
 def disabledCompat = compatSources.findAll { _, spec -> !project.findProperty(spec[0]).toBoolean() }
 
 if (!disabledCompat.isEmpty()) {
-    logger.lifecycle("Animus: compat disabled for 26.1 (no upstream build): ${disabledCompat.keySet().join(', ')}")
+    logger.lifecycle("Animus: compat disabled for ${minecraft_version} (no upstream build): ${disabledCompat.keySet().join(', ')}")
     sourceSets.main.java {
         disabledCompat.each { _, spec -> spec[1].each { exclude it } }
     }
@@ -203,15 +203,14 @@ dependencies {
     compileOnly "maven.modrinth:evilcraft:${evilcraft_version}"
     runtimeOnly "maven.modrinth:evilcraft:${evilcraft_version}"
 
+    // These optional integrations use the last available API jars until 26.3 builds are available.
     compileOnly "maven.modrinth:dynamictrees:${dynamictrees_version}"
-    runtimeOnly "maven.modrinth:dynamictrees:${dynamictrees_version}"
 
     compileOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
-    runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
-    runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
+    from('metadata/animus_512px.png') { rename { 'logo.png' } }
     var replaceProperties = [
             minecraft_version: minecraft_version,
             minecraft_version_range: minecraft_version_range,

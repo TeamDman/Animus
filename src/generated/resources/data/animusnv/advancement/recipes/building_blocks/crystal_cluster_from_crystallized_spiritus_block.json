@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:crystal_cluster_from_crystallized_spiritus_block"
+        "recipes": "animusnv:crystal_cluster_from_crystallized_spiritus_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

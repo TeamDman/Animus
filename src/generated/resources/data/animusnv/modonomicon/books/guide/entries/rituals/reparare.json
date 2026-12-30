@@ -14,6 +14,9 @@
     "id": "minecraft:anvil"
   },
   "id": "animusnv:rituals/reparare",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.reparare.name",
   "sort_number": 10,
   "x": 1,

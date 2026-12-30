@@ -14,6 +14,9 @@
     "id": "animusnv:blood_apple"
   },
   "id": "animusnv:items/blood_apple",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.items.blood_apple.name",
   "sort_number": 0,
   "x": -3,

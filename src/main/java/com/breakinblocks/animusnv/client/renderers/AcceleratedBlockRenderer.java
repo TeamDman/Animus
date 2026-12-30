@@ -1,21 +1,21 @@
 package com.breakinblocks.animusnv.client.renderers;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.breakinblocks.animusnv.client.AcceleratedBlocksClientData;
 import com.breakinblocks.animusnv.network.AcceleratedBlocksSyncPayload.AccelerationData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
 import com.breakinblocks.animusnv.Constants;
@@ -28,7 +28,7 @@ public class AcceleratedBlockRenderer {
     private static final int RENDER_DISTANCE = 32;
 
     @SubscribeEvent
-    public static void onRenderWorldLast(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderWorldLast(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         Level level = mc.level;
@@ -44,7 +44,6 @@ public class AcceleratedBlockRenderer {
         }
 
         PoseStack poseStack = event.getPoseStack();
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
         Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
         Quaternionf cameraOrientation = event.getLevelRenderState().cameraRenderState.orientation;
 
@@ -73,33 +72,31 @@ public class AcceleratedBlockRenderer {
             String text = String.format("%dx * %.1fs", multiplier, remainingSeconds);
             int color = getColorForLevel(state.level());
 
-            renderFloatingText(poseStack, bufferSource, font, text, x, y, z, color, cameraOrientation);
+            renderFloatingText(poseStack, event.getSubmitNodeCollector(), font, text, x, y, z, color, cameraOrientation);
         }
 
-        bufferSource.endBatch();
     }
 
-    private static void renderFloatingText(PoseStack poseStack, MultiBufferSource bufferSource, Font font,
+    private static void renderFloatingText(PoseStack poseStack, SubmitNodeCollector collector, Font font,
                                           String text, double x, double y, double z, int color,
                                           Quaternionf cameraOrientation) {
         poseStack.pushPose();
 
         poseStack.translate(x, y, z);
-        poseStack.mulPose(cameraOrientation);
+        poseStack.rotate(cameraOrientation);
 
         poseStack.scale(0.025F, -0.025F, 0.025F);
 
-        Matrix4f matrix = poseStack.last().pose();
         float halfWidth = -font.width(text) / 2.0f;
 
         int colorWithAlpha = color | 0xFF000000;
 
         int backgroundColor = (int)(0.25F * 255.0F) << 24;
-        font.drawInBatch(text, halfWidth, 0, 0x20FFFFFF, false, matrix, bufferSource,
-            Font.DisplayMode.SEE_THROUGH, backgroundColor, LightCoordsUtil.FULL_BRIGHT);
+        collector.submitText(poseStack, halfWidth, 0, Component.literal(text).getVisualOrderText(), false,
+            Font.DisplayMode.SEE_THROUGH, LightCoordsUtil.FULL_BRIGHT, 0x20FFFFFF, backgroundColor, 0);
 
-        font.drawInBatch(text, halfWidth, 0, colorWithAlpha, false, matrix, bufferSource,
-            Font.DisplayMode.NORMAL, 0, LightCoordsUtil.FULL_BRIGHT);
+        collector.submitText(poseStack, halfWidth, 0, Component.literal(text).getVisualOrderText(), false,
+            Font.DisplayMode.NORMAL, LightCoordsUtil.FULL_BRIGHT, colorWithAlpha, 0, 0);
 
         poseStack.popPose();
     }

@@ -14,6 +14,9 @@
     "id": "animusnv:antilife"
   },
   "id": "animusnv:blocks/antilife",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.blocks.antilife.name",
   "sort_number": 0,
   "x": -1,

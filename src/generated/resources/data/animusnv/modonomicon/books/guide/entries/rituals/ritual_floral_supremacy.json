@@ -14,6 +14,9 @@
     "id": "minecraft:sunflower"
   },
   "id": "animusnv:rituals/ritual_floral_supremacy",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.ritual_floral_supremacy.name",
   "sort_number": 12,
   "x": -5,

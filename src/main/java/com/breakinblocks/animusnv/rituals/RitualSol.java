@@ -1,10 +1,10 @@
 package com.breakinblocks.animusnv.rituals;
 
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +15,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.breakinblocks.animusnv.util.AnimusRitualHelper;
 import com.breakinblocks.animusnv.util.ChebyshevSearcher;
@@ -81,14 +80,14 @@ public class RitualSol extends Ritual {
             return;
         }
 
-        IItemHandler handler = AnimusRitualHelper.getItemHandler(level, chestPos);
+        var handler = AnimusRitualHelper.getResourceHandler(level, chestPos);
         if (handler == null) {
             return;
         }
 
-        Optional<Integer> slotOpt = IntStream.range(0, handler.getSlots())
-            .filter(i -> !handler.getStackInSlot(i).isEmpty())
-            .filter(i -> isOkayToUse(handler.getStackInSlot(i)))
+        Optional<Integer> slotOpt = IntStream.range(0, handler.size())
+            .filter(i -> !handler.getResource(i).toStack(handler.getAmountAsInt(i)).isEmpty())
+            .filter(i -> isOkayToUse(handler.getResource(i).toStack(handler.getAmountAsInt(i))))
             .boxed()
             .findAny();
 
@@ -97,7 +96,7 @@ public class RitualSol extends Ritual {
         }
 
         int slot = slotOpt.get();
-        ItemStack stack = handler.getStackInSlot(slot);
+        ItemStack stack = handler.getResource(slot).toStack(handler.getAmountAsInt(slot));
 
         AreaDescriptor effectRange = getBlockRange(EFFECT_RANGE);
         BlockPos placePos = findDarkSpot(level, masterPos, effectRange);
@@ -108,12 +107,18 @@ public class RitualSol extends Ritual {
 
         BlockState stateToPlace = getStateToUse(stack);
 
-        level.setBlock(placePos, stateToPlace, 3);
-
         // Blood light sigils are not consumed when used
         boolean isBloodLightSigil = isBloodLightSigil(stack);
         if (!isBloodLightSigil && stack.getItem() instanceof BlockItem) {
-            handler.extractItem(slot, 1, false);
+            try (var transaction = Transaction.openRoot()) {
+                if (handler.extract(slot, ItemResource.of(stack), 1, transaction) != 1
+                        || !level.setBlock(placePos, stateToPlace, 3)) {
+                    return;
+                }
+                transaction.commit();
+            }
+        } else if (!level.setBlock(placePos, stateToPlace, 3)) {
+            return;
         }
 
         AnimaTicket ticket = AnimaTicket.create(getRefreshCost());

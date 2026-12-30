@@ -4,7 +4,6 @@ import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -17,7 +16,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.items.IItemHandler;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.common.item.IBindable;
 import com.breakinblocks.neovitae.common.item.BloodOrbItem;
@@ -127,10 +125,10 @@ public class RitualSteadfastHeart extends Ritual {
         BlockEntity chestTile = level.getBlockEntity(chestPos);
 
         if (chestTile != null) {
-            IItemHandler handler = AnimusRitualHelper.getItemHandler(level, chestPos);
+            var handler = AnimusRitualHelper.getResourceHandler(level, chestPos);
             if (handler != null) {
-                for (int slot = 0; slot < handler.getSlots(); slot++) {
-                    ItemStack stack = handler.getStackInSlot(slot);
+                for (int slot = 0; slot < handler.size(); slot++) {
+                    ItemStack stack = handler.getResource(slot).toStack(handler.getAmountAsInt(slot));
 
                     if (stack.isEmpty() || !(stack.getItem() instanceof BloodOrbItem)) {
                         continue;

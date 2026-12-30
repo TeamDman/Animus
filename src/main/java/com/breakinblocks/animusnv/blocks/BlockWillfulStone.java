@@ -1,7 +1,6 @@
 package com.breakinblocks.animusnv.blocks;
 
 import com.breakinblocks.animusnv.blockentities.BlockEntityWillfulStone;
-import com.breakinblocks.animusnv.items.ItemKeyBinding;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.util.InventorySearchHelper;
 import net.minecraft.core.BlockPos;
@@ -103,8 +102,8 @@ public class BlockWillfulStone extends Block implements EntityBlock {
         if (curiosOpt.isPresent()) {
             var curios = curiosOpt.get();
             var handler = curios.getEquippedCurios();
-            for (int i = 0; i < handler.getSlots(); i++) {
-                ItemStack stack = handler.getStackInSlot(i);
+            for (int i = 0; i < handler.size(); i++) {
+                ItemStack stack = handler.getResource(i).toStack(handler.getAmountAsInt(i));
                 if (isKeyOfBindingForOwner(stack, owner)) {
                     return true;
                 }

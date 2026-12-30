@@ -1,8 +1,13 @@
 {
   "pack": {
     "description": "Animus mod resources",
-    "pack_format": 15,
-    "forge:resource_pack_format": 15,
-    "forge:data_pack_format": 12
+    "min_format": [
+      97,
+      1
+    ],
+    "max_format": [
+      121,
+      0
+    ]
   }
 }

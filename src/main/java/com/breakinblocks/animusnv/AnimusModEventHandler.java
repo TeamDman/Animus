@@ -1,9 +1,9 @@
 package com.breakinblocks.animusnv;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.animusnv.registry.AnimusAttributes;
 import com.breakinblocks.animusnv.rituals.RitualPersistence;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
@@ -29,6 +29,6 @@ public class AnimusModEventHandler {
 
     @SubscribeEvent
     public static void onEntityAttributeModification(EntityAttributeModificationEvent event) {
-        event.add(EntityType.PLAYER, AnimusAttributes.UNARMED_DAMAGE);
+        event.add(EntityTypes.PLAYER, AnimusAttributes.UNARMED_DAMAGE);
     }
 }

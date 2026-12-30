@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.blocks;
 
+import net.minecraft.world.level.block.BonemealSource;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.blockentities.BlockEntityBloodCore;
 import com.breakinblocks.animusnv.registry.AnimusBlockEntities;
@@ -110,17 +111,17 @@ public class BlockBloodCore extends Block implements EntityBlock, BonemealableBl
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         return state.getValue(ACTIVE);
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         return state.getValue(ACTIVE);
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         if (!state.getValue(ACTIVE)) {
             return;
         }

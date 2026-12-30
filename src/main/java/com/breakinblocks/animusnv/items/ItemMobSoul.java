@@ -1,5 +1,7 @@
 package com.breakinblocks.animusnv.items;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import com.breakinblocks.animusnv.registry.AnimusDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -46,7 +48,7 @@ public class ItemMobSoul extends Item {
             return InteractionResult.FAIL;
         }
 
-        Optional<EntityType<?>> entityTypeOpt = EntityType.byString(entityName);
+        Optional<EntityType<?>> entityTypeOpt = Optional.ofNullable(Identifier.tryParse(entityName)).flatMap(BuiltInRegistries.ENTITY_TYPE::getOptional);
         if (entityTypeOpt.isEmpty()) {
             return InteractionResult.FAIL;
         }
@@ -92,7 +94,7 @@ public class ItemMobSoul extends Item {
                                 Consumer<Component> tooltip, TooltipFlag flag) {
         String entityName = stack.get(AnimusDataComponents.SOUL_ENTITY_NAME.get());
         if (entityName != null) {
-            EntityType.byString(entityName).ifPresent(entityType -> {
+            Optional.ofNullable(Identifier.tryParse(entityName)).flatMap(BuiltInRegistries.ENTITY_TYPE::getOptional).ifPresent(entityType -> {
                 tooltip.accept(Component.translatable("tooltip.animusnv.mob_soul.type")
                     .append(": ")
                     .append(entityType.getDescription()));

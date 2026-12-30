@@ -14,6 +14,9 @@
     "id": "minecraft:enchanted_book"
   },
   "id": "animusnv:rituals/unmaking",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.unmaking.name",
   "sort_number": 15,
   "x": 1,

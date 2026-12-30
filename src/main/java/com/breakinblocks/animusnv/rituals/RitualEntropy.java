@@ -1,14 +1,13 @@
 package com.breakinblocks.animusnv.rituals;
 
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import com.breakinblocks.animusnv.util.AnimusRitualHelper;
 import com.breakinblocks.neovitae.api.soul.IAnima;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
@@ -53,7 +52,7 @@ public class RitualEntropy extends Ritual {
         AreaDescriptor chestRange = getBlockRange(CHEST_RANGE);
         BlockPos chestPos = chestRange.getContainedPositions(masterPos).get(0);
 
-        IItemHandler handler = AnimusRitualHelper.getItemHandler(level, chestPos);
+        var handler = AnimusRitualHelper.getResourceHandler(level, chestPos);
         if (handler == null) {
             return;
         }
@@ -62,8 +61,8 @@ public class RitualEntropy extends Ritual {
             return;
         }
 
-        for (int slot = 0; slot < handler.getSlots(); slot++) {
-            ItemStack stack = handler.getStackInSlot(slot);
+        for (int slot = 0; slot < handler.size(); slot++) {
+            ItemStack stack = handler.getResource(slot).toStack(handler.getAmountAsInt(slot));
             if (stack.isEmpty()) {
                 continue;
             }
@@ -72,8 +71,13 @@ public class RitualEntropy extends Ritual {
                 continue;
             }
 
-            handler.extractItem(slot, 1, false);
-            ItemHandlerHelper.insertItemStacked(handler, new ItemStack(Items.COBBLESTONE, 1), false);
+            try (var transaction = Transaction.openRoot()) {
+                if (handler.extract(slot, ItemResource.of(stack), 1, transaction) != 1
+                        || handler.insert(ItemResource.of(Items.COBBLESTONE), 1, transaction) != 1) {
+                    continue;
+                }
+                transaction.commit();
+            }
 
             AnimaTicket ticket = AnimaTicket.create(getRefreshCost());
             network.syphon(ticket);

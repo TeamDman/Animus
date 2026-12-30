@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:blood_wood_fence"
+        "recipes": "animusnv:blood_wood_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

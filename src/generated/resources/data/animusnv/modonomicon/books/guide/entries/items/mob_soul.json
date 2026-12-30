@@ -14,6 +14,9 @@
     "id": "animusnv:mob_soul"
   },
   "id": "animusnv:items/mob_soul",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.items.mob_soul.name",
   "sort_number": 2,
   "x": 1,

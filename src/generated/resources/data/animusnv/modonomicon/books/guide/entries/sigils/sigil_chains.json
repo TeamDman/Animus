@@ -14,6 +14,9 @@
     "id": "animusnv:sigil_chains"
   },
   "id": "animusnv:sigils/sigil_chains",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.sigils.sigil_chains.name",
   "sort_number": 1,
   "x": -2,

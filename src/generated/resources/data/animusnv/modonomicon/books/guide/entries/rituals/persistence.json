@@ -14,6 +14,9 @@
     "id": "minecraft:ender_eye"
   },
   "id": "animusnv:rituals/persistence",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.persistence.name",
   "sort_number": 14,
   "x": -1,

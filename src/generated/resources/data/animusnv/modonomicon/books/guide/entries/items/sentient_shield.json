@@ -14,6 +14,9 @@
     "id": "animusnv:sentient_shield"
   },
   "id": "animusnv:items/sentient_shield",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.items.sentient_shield.name",
   "sort_number": 6,
   "x": 1,

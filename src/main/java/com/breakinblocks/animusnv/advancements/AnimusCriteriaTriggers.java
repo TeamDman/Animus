@@ -1,7 +1,7 @@
 package com.breakinblocks.animusnv.advancements;
 
 import com.breakinblocks.animusnv.Constants;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;

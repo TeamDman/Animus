@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:blood_wood_planks"
+        "recipes": "animusnv:blood_wood_planks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

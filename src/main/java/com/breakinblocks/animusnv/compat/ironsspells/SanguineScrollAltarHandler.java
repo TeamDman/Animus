@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.compat.ironsspells;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.compat.IronsSpellsCompat;
@@ -129,7 +130,7 @@ public class SanguineScrollAltarHandler {
         mainHand.shrink(1);
         offHand.shrink(1);
         if (!player.getInventory().add(sanguineScroll)) {
-            player.drop(sanguineScroll, false);
+            player.drop(sanguineScroll, false, Prediction.SERVER_ONLY);
         }
 
         level.playSound(

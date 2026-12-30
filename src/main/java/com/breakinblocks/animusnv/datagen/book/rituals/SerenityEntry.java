@@ -66,7 +66,7 @@ public class SerenityEntry extends EntryProvider {
 
     @Override
     protected BookIconModel entryIcon() {
-        return BookIconModel.create(Items.WHITE_BED);
+        return BookIconModel.create(Items.BED.white());
     }
 
     @Override

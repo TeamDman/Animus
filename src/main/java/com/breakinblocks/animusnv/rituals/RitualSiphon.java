@@ -21,7 +21,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import org.slf4j.Logger;
@@ -107,10 +107,9 @@ public class RitualSiphon extends Ritual {
             return;
         }
 
-        IFluidHandler fluidHandler;
+        ResourceHandler<FluidResource> fluidHandler;
         try {
-            ResourceHandler<FluidResource> tankHandler = level.getCapability(Capabilities.Fluid.BLOCK, tankPos, Direction.DOWN);
-            fluidHandler = tankHandler == null ? null : IFluidHandler.of(tankHandler);
+            fluidHandler = level.getCapability(Capabilities.Fluid.BLOCK, tankPos, Direction.DOWN);
             if (fluidHandler == null) {
                 emitSmokeParticles(serverLevel, masterPos);
                 return;
@@ -139,8 +138,8 @@ public class RitualSiphon extends Ritual {
         FluidStack fluidStack = new FluidStack(fluidStateData.getType(), BUCKET_AMOUNT);
 
         int filled;
-        try {
-            filled = fluidHandler.fill(fluidStack, IFluidHandler.FluidAction.SIMULATE);
+        try (var transaction = Transaction.openRoot()) {
+            filled = fluidHandler.insert(FluidResource.of(fluidStack), BUCKET_AMOUNT, transaction);
             if (filled < BUCKET_AMOUNT) {
                 emitSmokeParticles(serverLevel, masterPos);
                 return;
@@ -157,11 +156,12 @@ public class RitualSiphon extends Ritual {
         }
 
         int actualFilled;
-        try {
-            actualFilled = fluidHandler.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
+        try (var transaction = Transaction.openRoot()) {
+            actualFilled = fluidHandler.insert(FluidResource.of(fluidStack), BUCKET_AMOUNT, transaction);
             if (actualFilled < BUCKET_AMOUNT) {
                 return;
             }
+            transaction.commit();
         } catch (Exception e) {
             return;
         }

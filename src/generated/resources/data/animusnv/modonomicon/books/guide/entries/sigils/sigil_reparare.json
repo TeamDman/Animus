@@ -14,6 +14,9 @@
     "id": "animusnv:sigil_reparare"
   },
   "id": "animusnv:sigils/sigil_reparare",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.sigils.sigil_reparare.name",
   "sort_number": 10,
   "x": -4,

@@ -3,17 +3,15 @@ package com.breakinblocks.animusnv.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,7 +40,7 @@ public class AltarGhostBlockRenderer {
     }
 
     @SubscribeEvent
-    public static void onRenderLevelStage(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevelStage(SubmitCustomGeometryEvent event) {
         if (ghostBlocks.isEmpty() || remainingTicks <= 0) {
             return;
         }
@@ -59,7 +57,6 @@ public class AltarGhostBlockRenderer {
         }
 
         PoseStack poseStack = event.getPoseStack();
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
 
         Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
         RenderType lines = RenderTypes.lines();
@@ -75,8 +72,6 @@ public class AltarGhostBlockRenderer {
                 continue;
             }
 
-            BlockState state = block.defaultBlockState();
-
             poseStack.pushPose();
             poseStack.translate(
                 pos.getX() - cameraPos.x,
@@ -84,19 +79,17 @@ public class AltarGhostBlockRenderer {
                 pos.getZ() - cameraPos.z
             );
 
-            renderGhostBlock(poseStack, bufferSource, lines, state);
+            event.getSubmitNodeCollector().submitCustomGeometry(poseStack, lines,
+                (pose, consumer) -> renderGhostBlock(pose.pose(), consumer));
 
             poseStack.popPose();
         }
 
         poseStack.popPose();
 
-        bufferSource.endBatch(lines);
     }
 
-    private static void renderGhostBlock(PoseStack poseStack, MultiBufferSource bufferSource, RenderType lines, BlockState state) {
-        VertexConsumer consumer = bufferSource.getBuffer(lines);
-        Matrix4f matrix = poseStack.last().pose();
+    private static void renderGhostBlock(Matrix4f matrix, VertexConsumer consumer) {
 
         float r = 0.3f;
         float g = 0.7f;

@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.rituals;
 
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.AnimusStartupConfig;
 import com.breakinblocks.animusnv.Constants;
@@ -16,8 +17,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import com.breakinblocks.animusnv.util.AnimusRitualHelper;
@@ -98,10 +98,9 @@ public class RitualRelentlessTides extends Ritual {
             return;
         }
 
-        IFluidHandler fluidHandler;
+        ResourceHandler<FluidResource> fluidHandler;
         try {
-            ResourceHandler<FluidResource> tankHandler = level.getCapability(Capabilities.Fluid.BLOCK, tankPos, Direction.DOWN);
-            fluidHandler = tankHandler == null ? null : IFluidHandler.of(tankHandler);
+            fluidHandler = level.getCapability(Capabilities.Fluid.BLOCK, tankPos, Direction.DOWN);
             if (fluidHandler == null) {
                 emitSmokeParticles(serverLevel, masterPos);
                 return;
@@ -111,13 +110,14 @@ public class RitualRelentlessTides extends Ritual {
             return;
         }
 
-        FluidStack extractedFluid;
-        try {
-            extractedFluid = fluidHandler.drain(BUCKET_AMOUNT, IFluidHandler.FluidAction.SIMULATE);
-            if (extractedFluid.isEmpty() || extractedFluid.getAmount() < BUCKET_AMOUNT) {
+        FluidResource extractedFluid;
+        try (var transaction = Transaction.openRoot()) {
+            var candidate = ResourceHandlerUtil.extractFirst(fluidHandler, resource -> true, BUCKET_AMOUNT, transaction);
+            if (candidate == null || candidate.amount() < BUCKET_AMOUNT) {
                 emitSmokeParticles(serverLevel, masterPos);
                 return;
             }
+            extractedFluid = candidate.resource();
         } catch (Exception e) {
             emitSmokeParticles(serverLevel, masterPos);
             return;
@@ -139,17 +139,16 @@ public class RitualRelentlessTides extends Ritual {
             return;
         }
 
-        FluidStack actualExtracted;
-        try {
-            actualExtracted = fluidHandler.drain(BUCKET_AMOUNT, IFluidHandler.FluidAction.EXECUTE);
-            if (actualExtracted.isEmpty() || actualExtracted.getAmount() < BUCKET_AMOUNT) {
+        try (var transaction = Transaction.openRoot()) {
+            if (fluidHandler.extract(extractedFluid, BUCKET_AMOUNT, transaction) < BUCKET_AMOUNT) {
                 return;
             }
+            transaction.commit();
         } catch (Exception e) {
             return;
         }
 
-        Fluid fluid = actualExtracted.getFluid();
+        Fluid fluid = extractedFluid.getFluid();
         Block fluidBlock = fluid.defaultFluidState().createLegacyBlock().getBlock();
 
         if (fluidBlock instanceof LiquidBlock) {
@@ -174,7 +173,6 @@ public class RitualRelentlessTides extends Ritual {
             checkPos -> isValidPlacementSpot(level, checkPos, fluidToPlace, masterPos)
         );
     }
-
 
     private boolean isValidPlacementSpot(ServerLevel level, BlockPos pos, Fluid fluidToPlace, BlockPos masterPos) {
         Set<BlockPos> filledPositions = filledPositionsCache.get(masterPos);

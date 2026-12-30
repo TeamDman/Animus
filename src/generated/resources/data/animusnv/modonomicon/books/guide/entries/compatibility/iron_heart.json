@@ -21,6 +21,9 @@
     "id": "minecraft:iron_block"
   },
   "id": "animusnv:compatibility/iron_heart",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.iron_heart.name",
   "sort_number": 6,
   "x": -1,

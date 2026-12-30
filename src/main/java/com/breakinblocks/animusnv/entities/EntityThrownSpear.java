@@ -1,6 +1,6 @@
 package com.breakinblocks.animusnv.entities;
 
-import com.breakinblocks.animusnv.items.ItemSpear;
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.animusnv.items.ItemSpearBound;
 import com.breakinblocks.animusnv.items.ItemSpearSentient;
 import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
@@ -205,7 +205,7 @@ public class EntityThrownSpear extends AbstractArrow {
         boolean isActivated = this.entityData.get(ID_ACTIVATED);
         if (isBound && isActivated && !this.level().isClientSide()) {
             Entity owner = this.getOwner();
-            LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(this.level(), EntitySpawnReason.TRIGGERED);
+            LightningBolt lightning = EntityTypes.LIGHTNING_BOLT.create(this.level(), EntitySpawnReason.TRIGGERED);
             if (lightning != null) {
                 lightning.snapTo(result.getLocation().x, result.getLocation().y, result.getLocation().z);
                 lightning.setCause(owner instanceof ServerPlayer ? (ServerPlayer)owner : null);
@@ -225,7 +225,7 @@ public class EntityThrownSpear extends AbstractArrow {
         this.dealtDamage = true;
 
         if (entity.hurtOrSimulate(damageSource, damage)) {
-            if (entity.getType() == EntityType.ENDERMAN) {
+            if (entity.getType() == EntityTypes.ENDERMAN) {
                 return;
             }
 

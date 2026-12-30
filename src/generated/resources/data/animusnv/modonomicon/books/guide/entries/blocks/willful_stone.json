@@ -14,6 +14,9 @@
     "id": "animusnv:willful_stone"
   },
   "id": "animusnv:blocks/willful_stone",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.blocks.willful_stone.name",
   "sort_number": 4,
   "x": -1,

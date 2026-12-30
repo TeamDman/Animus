@@ -1,14 +1,14 @@
 package com.breakinblocks.animusnv.datagen;
 
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.recipes.KeyUnbindingRecipe;
 import com.breakinblocks.animusnv.recipes.SanguineDynamoRecipe;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -24,8 +24,6 @@ import net.neoforged.neoforge.common.Tags;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
 import com.breakinblocks.neovitae.common.item.NVItems;
-
-import java.util.concurrent.CompletableFuture;
 
 public class AnimusRecipeProvider extends RecipeProvider {
     private static final Identifier ARRAY_GROWTH = NeoVitae.rl("textures/models/alchemyarrays/growthsigil.png");
@@ -46,8 +44,8 @@ public class AnimusRecipeProvider extends RecipeProvider {
 
     private static HolderGetter<Item> itemGetter;
 
-    protected AnimusRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    protected AnimusRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements, Constants.Mod.MODID);
         itemGetter = this.items;
     }
 
@@ -87,22 +85,6 @@ public class AnimusRecipeProvider extends RecipeProvider {
     private void sanguineDynamo(RecipeOutput output, ItemLike orb, String name, int maxEvPerTick) {
         output.accept(rKey(loc("sanguine_dynamo/" + name)),
             new SanguineDynamoRecipe(Ingredient.of(orb), 5, maxEvPerTick), null);
-    }
-
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-            super(output, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new AnimusRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Animus Recipes";
-        }
     }
 
     private void buildCraftingRecipes(RecipeOutput output) {
@@ -392,7 +374,7 @@ public class AnimusRecipeProvider extends RecipeProvider {
         HellfireForgeRecipeBuilder.build(AnimusItems.REAGENT_EQUIVALENCY.get())
             .minSpiritus(128.0)
             .drain(64.0)
-            .requires(Items.PURPLE_DYE)
+            .requires(Items.DYE.purple())
             .requires(Items.DIAMOND)
             .requires(Items.EMERALD)
             .requires(Items.QUARTZ_BLOCK)

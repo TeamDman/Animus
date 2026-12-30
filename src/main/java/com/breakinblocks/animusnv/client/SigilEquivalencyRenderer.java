@@ -6,14 +6,12 @@ import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.registry.AnimusDataComponents;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,7 +19,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import org.joml.Matrix4f;
@@ -40,7 +38,7 @@ public class SigilEquivalencyRenderer {
     private static final float LINE_WIDTH = 2.0f;
 
     @SubscribeEvent
-    public static void onRenderLevelStage(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevelStage(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null || mc.level == null) {
@@ -82,7 +80,6 @@ public class SigilEquivalencyRenderer {
         }
 
         PoseStack poseStack = event.getPoseStack();
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
         Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
         RenderType lines = RenderTypes.lines();
 
@@ -96,13 +93,13 @@ public class SigilEquivalencyRenderer {
                 pos.getZ() - cameraPos.z
             );
 
-            renderPreviewBlock(poseStack, bufferSource, lines);
+            event.getSubmitNodeCollector().submitCustomGeometry(poseStack, lines,
+                (pose, consumer) -> renderPreviewBlock(pose.pose(), consumer));
             poseStack.popPose();
         }
 
         poseStack.popPose();
 
-        bufferSource.endBatch(lines);
     }
 
     private static List<BlockPos> findMatchingBlocksInRadius(Level level, BlockPos center, Block targetBlock, int radius, Direction clickedFace) {
@@ -187,9 +184,7 @@ public class SigilEquivalencyRenderer {
         return AnimusConfig.sigils.sigilEquivalencyRadius.get();
     }
 
-    private static void renderPreviewBlock(PoseStack poseStack, MultiBufferSource bufferSource, RenderType lines) {
-        VertexConsumer consumer = bufferSource.getBuffer(lines);
-        Matrix4f matrix = poseStack.last().pose();
+    private static void renderPreviewBlock(Matrix4f matrix, VertexConsumer consumer) {
 
         float r = 0.8f;
         float g = 0.2f;

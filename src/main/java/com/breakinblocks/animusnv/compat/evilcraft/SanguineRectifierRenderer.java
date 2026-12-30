@@ -54,7 +54,7 @@ public class SanguineRectifierRenderer implements BlockEntityRenderer<BlockEntit
         if (!state.present) return;
         poseStack.pushPose();
         poseStack.translate(0.5F, 1.5F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.itemRotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.itemRotation));
         poseStack.scale(0.5F, 0.5F, 0.5F);
         state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

@@ -14,6 +14,9 @@
     "id": "minecraft:ancient_debris"
   },
   "id": "animusnv:imperfect_rituals/boundless_skies",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.imperfect_rituals.boundless_skies.name",
   "sort_number": 0,
   "x": -3,

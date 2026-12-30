@@ -1,11 +1,9 @@
 package com.breakinblocks.animusnv.items.sigils.effects;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -88,7 +86,7 @@ public record HeavenlyWrathSigilEffect() implements ISigilEffect {
             // Apply upward velocity boost
             Vec3 currentVelocity = entity.getDeltaMovement();
             entity.setDeltaMovement(currentVelocity.x, currentVelocity.y + 0.8, currentVelocity.z);
-            entity.hurtMarked = true;
+            entity.syncVelocity = true;
 
             // Calculate height from ground
             double heightFromGround = calculateHeightFromGround(entity);
@@ -175,6 +173,6 @@ public record HeavenlyWrathSigilEffect() implements ISigilEffect {
         // Apply the downward velocity
         Vec3 currentVelocity = entity.getDeltaMovement();
         entity.setDeltaMovement(currentVelocity.x * 0.5, downwardVelocity, currentVelocity.z * 0.5);
-        entity.hurtMarked = true;
+        entity.syncVelocity = true;
     }
 }

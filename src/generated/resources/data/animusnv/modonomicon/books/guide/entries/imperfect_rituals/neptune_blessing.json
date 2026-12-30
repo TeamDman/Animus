@@ -14,6 +14,9 @@
     "id": "minecraft:prismarine"
   },
   "id": "animusnv:imperfect_rituals/neptune_blessing",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.imperfect_rituals.neptune_blessing.name",
   "sort_number": 4,
   "x": -3,

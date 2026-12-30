@@ -14,6 +14,9 @@
     "id": "animusnv:sigil_monk"
   },
   "id": "animusnv:sigils/sigil_monk",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.sigils.sigil_monk.name",
   "sort_number": 8,
   "x": 2,

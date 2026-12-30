@@ -58,8 +58,8 @@ public final class MalumScytheCurios {
         }
 
         var handler = curiosOpt.get().getEquippedCurios();
-        for (int slot = 0; slot < handler.getSlots(); slot++) {
-            ItemStack equipped = handler.getStackInSlot(slot);
+        for (int slot = 0; slot < handler.size(); slot++) {
+            ItemStack equipped = handler.getResource(slot).toStack(handler.getAmountAsInt(slot));
             if (!equipped.isEmpty() && itemId.equals(BuiltInRegistries.ITEM.getKey(equipped.getItem()))) {
                 return true;
             }

@@ -87,7 +87,7 @@ public class SanguineDynamoRenderer extends GeoBlockRenderer<BlockEntitySanguine
             info.model().getBone(ORB_SOCKET).ifPresent(bone -> consumer.accept(bone, (pass, socket, collector) -> {
                 PoseStack poseStack = pass.poseStack();
                 poseStack.pushPose();
-                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                poseStack.rotate(Axis.YP.rotationDegrees(180));
                 poseStack.scale(0.55f, 0.55f, 0.55f);
                 int light = state.active ? LightCoordsUtil.FULL_BRIGHT : pass.packedLight();
                 state.orb.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);

@@ -118,7 +118,6 @@ public class AnimusConfig {
         public final ModConfigSpec.IntValue arsVitaeRefreshTime;
         public final ModConfigSpec.IntValue unmakingRefreshTime;
 
-
         public Rituals(ModConfigSpec.Builder builder) {
             builder.push("rituals");
 
@@ -1075,6 +1074,6 @@ public class AnimusConfig {
     }
 
     public static void register(ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, SPEC);
+        container.registerConfig(ModConfig.Type.LOCAL, SPEC, Constants.Mod.MODID + "-common.toml");
     }
 }

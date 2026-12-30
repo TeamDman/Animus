@@ -9,17 +9,14 @@
   "pools": [
     {
       "rolls": 1.0,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "animusnv:bloodwood_seed",
-          "conditions": [
-            {
-              "condition": "dynamictrees:voluntary_seed_drop_chance",
-              "rarity": 1.0
-            }
-          ]
+          "condition": {
+            "type": "dynamictrees:voluntary_seed_drop_chance",
+            "rarity": 1.0
+          }
         }
       ]
     }

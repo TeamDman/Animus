@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.blocks;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.animusnv.blockentities.BlockEntitySanguineDynamo;
 import com.breakinblocks.animusnv.recipes.SanguineDynamoRecipe;
 import com.breakinblocks.animusnv.registry.AnimusBlockEntities;
@@ -9,7 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -129,7 +129,7 @@ public class BlockSanguineDynamo extends Block implements EntityBlock {
         dynamo.setOrbStack(stack.copyWithCount(1));
         stack.shrink(1);
         if (!existing.isEmpty() && !player.getInventory().add(existing)) {
-            player.drop(existing, false);
+            player.drop(existing, false, Prediction.SERVER_ONLY);
         }
 
         SanguineDynamoRecipe r = recipe.get();
@@ -152,7 +152,7 @@ public class BlockSanguineDynamo extends Block implements EntityBlock {
             ItemStack orb = dynamo.getOrbStack();
             dynamo.setOrbStack(ItemStack.EMPTY);
             if (!player.getInventory().add(orb)) {
-                player.drop(orb, false);
+                player.drop(orb, false, Prediction.SERVER_ONLY);
             }
             player.sendOverlayMessage(
                 Component.translatable("text.component.animusnv.sanguine_dynamo.orb_removed")

@@ -18,12 +18,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.storage.loot.LootTable;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -71,9 +73,14 @@ public final class AnimusDataTests {
     }
 
     private static void bloodWoodStripsAlongEachAxis(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.CREATIVE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        BlockPos pos = new BlockPos(1, 2, 1);
         for (Direction.Axis axis : Direction.Axis.values()) {
             var log = AnimusBlocks.BLOCK_BLOOD_WOOD.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis);
-            var stripped = AxeItem.getAxeStrippingState(log);
+            helper.setBlock(pos, log);
+            helper.useBlock(pos, player);
+            var stripped = helper.getBlockState(pos);
             helper.assertTrue(stripped != null && stripped.is(AnimusBlocks.BLOCK_BLOOD_WOOD_STRIPPED.get())
                     && stripped.getValue(RotatedPillarBlock.AXIS) == axis, "blood wood strips along " + axis);
         }
@@ -177,28 +184,31 @@ public final class AnimusDataTests {
 
     private static void altarTierTriggerTracksListeningPlayers(GameTestHelper helper) {
         AltarTierTrigger trigger = AnimusCriteriaTriggers.ALTAR_TIER.get();
-        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "AltarListener"));
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(),
+            new GameProfile(UUID.randomUUID(), "AltarListener"), ClientInformation.createDefault());
+        player.connection = FakePlayerFactory.getMinecraft(helper.getLevel()).connection;
         PlayerAdvancements advancements = player.getAdvancements();
-        CriterionTrigger.Listener<AltarTierTrigger.Instance> first = new CriterionTrigger.Listener<>(
-            new AltarTierTrigger.Instance(Optional.empty(), 5), null, "first");
-        CriterionTrigger.Listener<AltarTierTrigger.Instance> second = new CriterionTrigger.Listener<>(
-            new AltarTierTrigger.Instance(Optional.empty(), 3), null, "second");
-
-        trigger.removePlayerListeners(advancements);
+        var holder = Advancement.Builder.advancement()
+            .addCriterion("first", trigger.createCriterion(new AltarTierTrigger.Instance(Optional.empty(), 5)))
+            .addCriterion("second", trigger.createCriterion(new AltarTierTrigger.Instance(Optional.empty(), 3)))
+            .build(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "listener_test"));
+        advancements.getOrStartProgress(holder).grantProgress("first");
+        advancements.getOrStartProgress(holder).grantProgress("second");
+        advancements.clearTriggers();
         helper.assertFalse(trigger.hasListeners(player), "a player with no altar criteria is skipped");
 
-        trigger.addPlayerListener(advancements, first);
-        trigger.addPlayerListener(advancements, second);
+        advancements.revoke(holder, "first");
+        advancements.revoke(holder, "second");
         helper.assertTrue(trigger.hasListeners(player), "a player working toward an altar advancement is checked");
 
-        trigger.removePlayerListener(advancements, first);
+        advancements.award(holder, "first");
         helper.assertTrue(trigger.hasListeners(player), "one remaining criterion keeps the player checked");
 
-        trigger.removePlayerListener(advancements, second);
+        advancements.award(holder, "second");
         helper.assertFalse(trigger.hasListeners(player), "a player who finished every altar criterion is skipped");
 
-        trigger.addPlayerListener(advancements, first);
-        trigger.removePlayerListeners(advancements);
+        advancements.revoke(holder, "first");
+        advancements.clearTriggers();
         helper.assertFalse(trigger.hasListeners(player), "logging out clears the player");
 
         helper.succeed();
@@ -225,7 +235,7 @@ public final class AnimusDataTests {
             helper.assertTrue(advancements.getOrStartProgress(ascension).isDone(), "reaching the minimum tier awards the advancement");
             helper.assertFalse(trigger.hasListeners(player), "a player who has Tier 6 Ascension is no longer checked");
         } finally {
-            advancements.stopListening();
+            advancements.clearTriggers();
         }
 
         helper.succeed();

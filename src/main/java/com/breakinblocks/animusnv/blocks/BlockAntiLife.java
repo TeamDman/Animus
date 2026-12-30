@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
-import com.mojang.serialization.MapCodec;
 import org.jetbrains.annotations.Nullable;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.IAnima;
@@ -38,13 +37,7 @@ import java.util.List;
  * Spreads to adjacent blocks of the same type, consuming EV per spread
  */
 public class BlockAntiLife extends BaseEntityBlock {
-    public static final MapCodec<BlockAntiLife> CODEC = simpleCodec(BlockAntiLife::new);
     public static final BooleanProperty DECAYING = BooleanProperty.create("decaying");
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public BlockAntiLife(BlockBehaviour.Properties props) {
         super(props);

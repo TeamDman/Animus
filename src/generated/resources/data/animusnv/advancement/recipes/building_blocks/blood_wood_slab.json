@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:blood_wood_slab"
+        "recipes": "animusnv:blood_wood_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

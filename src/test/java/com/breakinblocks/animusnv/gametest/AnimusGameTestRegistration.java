@@ -7,6 +7,7 @@ import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.Constants;
 import java.lang.reflect.Method;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 
 @Mod(Constants.Mod.MODID)
@@ -52,7 +53,9 @@ public class AnimusGameTestRegistration {
         AnimusDynamicTreesTests.register(r);
         registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusSourceTests");
         registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusSpellTests");
-        registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusArtificeTests");
+        if (ModList.get().isLoaded("irons_artifice")) {
+            registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusArtificeTests");
+        }
     }
 
     private static void registerOptional(AnimusTestRegistrar r, String className) {

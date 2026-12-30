@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.compat.ironsspells;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.Constants;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -151,7 +152,7 @@ public class RitualArcaneMastery extends Ritual {
             ISpellContainer.createScrollContainer(spell, targetLevel, upgradedScroll);
 
             if (!player.getInventory().add(upgradedScroll)) {
-                player.drop(upgradedScroll, false);
+                player.drop(upgradedScroll, false, Prediction.SERVER_ONLY);
             }
 
             stack.shrink(1);

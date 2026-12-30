@@ -21,6 +21,9 @@
     "id": "minecraft:paper"
   },
   "id": "animusnv:compatibility/sanguine_scrolls",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.sanguine_scrolls.name",
   "sort_number": 5,
   "x": -3,

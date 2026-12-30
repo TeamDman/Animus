@@ -1,5 +1,8 @@
 package com.breakinblocks.animusnv.datagen;
 
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.data.loot.LootTableProvider;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import com.klikli_dev.modonomicon.api.datagen.LanguageProviderCache;
 import com.klikli_dev.modonomicon.api.datagen.NeoBookProvider;
 import com.klikli_dev.modonomicon.api.datagen.research.ResearchCache;
@@ -16,16 +19,18 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 public class DataGenerators {
 
     @SubscribeEvent
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        AnimusWorldGenProvider.gather(event);
+        event.recipe(AnimusRecipeProvider::new);
+        event.lootTable(new LootTableProvider.SubProviderEntry(AnimusLootTableProvider::new, LootContextParamSets.BLOCK));
+    }
+
+    @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
 
-        event.createProvider(AnimusRecipeProvider.Runner::new);
-        event.createProvider(AnimusLootTableProvider::new);
-
         event.createBlockAndItemTags(AnimusBlockTagsProvider::new, AnimusItemTagsProvider::new);
-
-        event.createProvider(AnimusWorldGenProvider::new);
 
         var langCache = new LanguageProviderCache("en_us");
         var researchCache = new ResearchCache();

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "animusnv:spear_iron"
+        "recipes": "animusnv:spear_iron"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,6 @@
 package com.breakinblocks.animusnv.util;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
@@ -11,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.PrimedTnt;
@@ -39,8 +39,8 @@ public final class CullingHelper {
      */
     public static boolean isBoss(LivingEntity entity) {
         return entity.isInvulnerable()
-               || entity.getType() == EntityType.WITHER
-               || entity.getType() == EntityType.ENDER_DRAGON
+               || entity.getType() == EntityTypes.WITHER
+               || entity.getType() == EntityTypes.ENDER_DRAGON
                || entity.getType().builtInRegistryHolder().is(EntityTypeTags.RAIDERS);
     }
 
@@ -125,7 +125,7 @@ public final class CullingHelper {
                 Animus.LOGGER.debug("[Ritual of Culling Debug]:     Current Spiritus: {}", currentAmount);
                 Animus.LOGGER.debug("[Ritual of Culling Debug]:     Boss cost: {}", AnimusConfig.rituals.bossCost.get());
             }
-            entity.setInvulnerable(false);
+            entity.setPermanentlyInvulnerable(false);
             return true;
         }
 

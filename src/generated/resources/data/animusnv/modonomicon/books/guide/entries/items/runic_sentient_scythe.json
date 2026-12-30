@@ -14,6 +14,9 @@
     "id": "animusnv:runic_sentient_scythe"
   },
   "id": "animusnv:items/runic_sentient_scythe",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.items.runic_sentient_scythe.name",
   "sort_number": 9,
   "x": -1,
