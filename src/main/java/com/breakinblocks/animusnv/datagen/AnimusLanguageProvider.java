@@ -71,6 +71,8 @@ public class AnimusLanguageProvider extends LanguageProvider implements Modonomi
         add("animusnv.upgrade.source_attunement.level.5", "Spell Damage +25% & Mana Cost -20%");
         add("attribute.animusnv.unarmed_damage", "Unarmed Damage");
         add("block.animusnv.antilife", "AntiLife");
+        add("block.animusnv.antilife_fluid", "AntiLife Fluid");
+        add("block.animusnv.living_terra_fluid", "Living Terra Fluid");
         add("block.animusnv.arcane_rune", "Arcane Rune");
         add("block.animusnv.blood_core", "Blood Core");
         add("block.animusnv.blood_leaves", "Blood Leaves");

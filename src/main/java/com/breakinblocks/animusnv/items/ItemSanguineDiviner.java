@@ -197,9 +197,9 @@ public class ItemSanguineDiviner extends Item {
 
                 if (totalPlacedCount > 0) {
                     // Display 1-indexed tier to match NeoVitae convention
-                    int displayTier = highestTierBuilt + 1;
+                    // NeoVitae reports the tier stored in the altar definition.
                     player.sendOverlayMessage(
-                        Component.translatable("text.component.animusnv.diviner.placed_blocks", totalPlacedCount, totalPlacedCount == 1 ? "" : "s", displayTier)
+                        Component.translatable("text.component.animusnv.diviner.placed_blocks", totalPlacedCount, totalPlacedCount == 1 ? "" : "s", highestTierBuilt)
                             .withStyle(ChatFormatting.GREEN));
 
                     // Play success sound
@@ -235,9 +235,9 @@ public class ItemSanguineDiviner extends Item {
                 Component.translatable(Constants.Localizations.Text.DIVINER_ESSENCE_INFO, currentBlood, capacity));
 
             // Show tier information (display as 1-indexed to match NeoVitae convention)
-            int displayTier = tierLevel + 1;
+            // The Divination Sigil and Jade display the stored tier directly.
             player.sendSystemMessage(
-                Component.translatable(Constants.Localizations.Text.DIVINER_TIER_INFO, displayTier));
+                Component.translatable(Constants.Localizations.Text.DIVINER_TIER_INFO, tierLevel));
 
             // Show rune breakdown for tier 1+ (tier is 0-indexed, so >= 1 means tier 2+)
             if (tierLevel >= 1) {
@@ -249,9 +249,8 @@ public class ItemSanguineDiviner extends Item {
 
             Optional<AltarTier> nextTier = AltarTierLookup.findNextTier(level.registryAccess(), tierLevel);
             if (nextTier.isPresent()) {
-                int nextDisplayTier = nextTier.get().tier() + 1;
                 player.sendSystemMessage(
-                    Component.translatable("text.component.animusnv.diviner.sneak_to_build", nextDisplayTier)
+                    Component.translatable("text.component.animusnv.diviner.sneak_to_build", nextTier.get().tier())
                         .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             } else {
                 player.sendSystemMessage(

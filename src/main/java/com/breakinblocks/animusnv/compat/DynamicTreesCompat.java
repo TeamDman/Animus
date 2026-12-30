@@ -11,6 +11,11 @@ import com.dtteam.dynamictrees.systems.genfeature.GenFeature;
 import com.dtteam.dynamictrees.tree.TreeHelper;
 import com.dtteam.dynamictrees.tree.species.Species;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.IEventBus;
@@ -36,6 +41,13 @@ public class DynamicTreesCompat implements ICompatModule {
         if (event.isEntryOfType(GenFeature.class)) {
             event.getRegistry().register(new BloodCoreGenFeature(BLOOD_CORE_FEATURE));
         }
+    }
+
+    @SubscribeEvent
+    public static void addResources(AddPackFindersEvent event) {
+        event.addPackFinders(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "resourcepacks/dynamic_trees"),
+            PackType.CLIENT_RESOURCES, Component.literal("Animus Dynamic Trees models"), PackSource.BUILT_IN,
+            true, Pack.Position.TOP);
     }
 
     @SubscribeEvent
