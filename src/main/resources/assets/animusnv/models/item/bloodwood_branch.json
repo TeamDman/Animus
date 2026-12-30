@@ -1,7 +1,19 @@
 {
-  "parent": "dynamictrees:item/branch",
-  "textures": {
-    "bark": "animusnv:block/blockbloodwood",
-    "rings": "animusnv:block/blockbloodwood_top"
+  "loader": "neoforge:conditional",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "dynamictrees"
+    }
+  ],
+  "model": {
+    "parent": "dynamictrees:item/branch",
+    "textures": {
+      "bark": "animusnv:block/blockbloodwood",
+      "rings": "animusnv:block/blockbloodwood_top"
+    }
+  },
+  "fallback": {
+    "parent": "animusnv:block/blood_wood"
   }
 }
