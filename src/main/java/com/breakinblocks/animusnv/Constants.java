@@ -404,6 +404,9 @@ public class Constants {
         public static final String STEADFAST = "ritual_steadfast_heart";
         public static final String UNMAKING = "ritual_unmaking";
         public static final String ARCANE_MASTERY = "ritual_arcane_mastery";
+        public static final String VERDANT_ALTAR = "ritual_verdant_altar";
+        public static final String WITHERED_ALTAR = "ritual_withered_altar";
+        public static final String SEVERED_HEXES = "ritual_severed_hexes";
 
         public static final String ENHANCEMENT = "ritual_enhancement";
         public static final String REDUCTION = "ritual_reduction";

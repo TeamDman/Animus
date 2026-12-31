@@ -3,6 +3,7 @@ package com.breakinblocks.animusnv.datagen;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.blocks.BlockBloodCore;
 import com.breakinblocks.animusnv.compat.EvilCraftCompat;
+import com.breakinblocks.animusnv.compat.WitcheryCompat;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -91,6 +92,11 @@ public class AnimusBlockStateProvider extends BlockStateProvider {
         if (ModList.get().isLoaded("evilcraft")) {
             simpleBlock(EvilCraftCompat.SANGUINE_RECTIFIER.get(),
                 models().getExistingFile(modLoc("block/block_sanguine_rectifier")));
+        }
+
+        if (ModList.get().isLoaded("witchery")) {
+            simpleBlock(WitcheryCompat.CRUCIBLE_RECTIFIER.get(),
+                models().getExistingFile(modLoc("block/block_crucible_rectifier")));
         }
 
         willfulStoneBlock(AnimusBlocks.BLOCK_WILLFUL_STONE.get(), "willful_stone");

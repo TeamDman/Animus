@@ -1,0 +1,7 @@
+{
+  "block": "neovitae:blood_lantern",
+  "category": "light",
+  "bonus": {
+    "light_bonus": 1.5
+  }
+}

@@ -32,7 +32,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
-public record StormSigilEffect() implements ISigilEffect {
+public record StormSigilEffect() implements ISigilEffect, ISympatheticSigilEffect {
     public static final MapCodec<StormSigilEffect> CODEC = MapCodec.unit(StormSigilEffect::new);
 
     private static final List<PendingFishSpawn> pendingSpawns = new ArrayList<>();
@@ -79,8 +79,15 @@ public record StormSigilEffect() implements ISigilEffect {
             return false;
         }
 
-        BlockPos pos = result.getBlockPos();
+        return strike(level, player, result.getBlockPos());
+    }
 
+    @Override
+    public boolean castThroughTaglock(ServerLevel level, Player caster, LivingEntity target) {
+        return strike(level, caster, target.blockPosition());
+    }
+
+    private boolean strike(Level level, Player player, BlockPos pos) {
         // Spawn lightning
         LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
         if (lightning != null) {

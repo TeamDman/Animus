@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -26,7 +27,7 @@ import com.breakinblocks.neovitae.api.sigil.ISigilEffect;
  * Sigil of Chains - captures entities into soul items.
  * Uses raycasting to find target entity within range.
  */
-public record ChainsSigilEffect() implements ISigilEffect {
+public record ChainsSigilEffect() implements ISigilEffect, ISympatheticSigilEffect {
     public static final MapCodec<ChainsSigilEffect> CODEC = MapCodec.unit(ChainsSigilEffect::new);
     private static final double CAPTURE_RANGE = 5.0;
 
@@ -57,6 +58,11 @@ public record ChainsSigilEffect() implements ISigilEffect {
         }
 
         return captureEntity(player, living);
+    }
+
+    @Override
+    public boolean castThroughTaglock(ServerLevel level, Player caster, LivingEntity target) {
+        return captureEntity(caster, target);
     }
 
     /**

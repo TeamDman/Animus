@@ -1,0 +1,43 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "witchery"
+  },
+  "description": "book.animusnv.guide.compatibility.severed_hexes.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:shears"
+  },
+  "name": "book.animusnv.guide.compatibility.severed_hexes.name",
+  "pages": [
+    {
+      "type": "modonomicon:multiblock",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "multiblock_id": "neovitae:ritual/ritual_severed_hexes",
+      "multiblock_name": "Ritual of Severed Hexes",
+      "show_visualize_button": true,
+      "text": "book.animusnv.guide.compatibility.severed_hexes.multiblock.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.severed_hexes.intro.text",
+      "title": "book.animusnv.guide.compatibility.severed_hexes.intro.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 14,
+  "x": 1,
+  "y": 1
+}

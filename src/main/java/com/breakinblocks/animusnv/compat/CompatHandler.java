@@ -26,6 +26,7 @@ public class CompatHandler {
         COMPAT_MODULES.put("evilcraft", () -> new EvilCraftCompat());
         COMPAT_MODULES.put("dynamictrees", () -> new DynamicTreesCompat());
         COMPAT_MODULES.put("irons_artifice", () -> new IronsArtificeCompat());
+        COMPAT_MODULES.put("witchery", () -> new WitcheryCompat());
     }
 
     /**
@@ -56,6 +57,10 @@ public class CompatHandler {
         if (ModList.get().isLoaded("irons_artifice")) {
             registerIronsArtificeDeferred(modEventBus);
         }
+
+        if (ModList.get().isLoaded("witchery")) {
+            registerWitcheryDeferred(modEventBus);
+        }
     }
 
     private static void registerIronsSpellsDeferred(IEventBus modEventBus) {
@@ -80,6 +85,10 @@ public class CompatHandler {
 
     private static void registerIronsArtificeDeferred(IEventBus modEventBus) {
         IronsArtificeCompatLoader.registerDeferred(modEventBus);
+    }
+
+    private static void registerWitcheryDeferred(IEventBus modEventBus) {
+        WitcheryCompatLoader.registerDeferred(modEventBus);
     }
 
     public static void init() {
@@ -131,6 +140,10 @@ public class CompatHandler {
 
     public static boolean isIronsArtificeLoaded() {
         return isModuleLoaded("irons_artifice");
+    }
+
+    public static boolean isWitcheryLoaded() {
+        return isModuleLoaded("witchery");
     }
 
 }

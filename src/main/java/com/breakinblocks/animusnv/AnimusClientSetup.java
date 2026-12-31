@@ -10,7 +10,9 @@ import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.client.renderers.AnimusArrowRenderer;
 import com.breakinblocks.animusnv.compat.EvilCraftCompat;
+import com.breakinblocks.animusnv.compat.WitcheryCompat;
 import com.breakinblocks.animusnv.compat.evilcraft.SanguineRectifierRenderer;
+import com.breakinblocks.animusnv.compat.witchery.CrucibleRectifierRenderer;
 import com.breakinblocks.animusnv.items.ItemSpearBound;
 import com.breakinblocks.animusnv.util.SpiritusTypeHelper;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -68,6 +70,10 @@ public class AnimusClientSetup {
                 registerCrimsonWillSigilProperty();
             }
 
+            if (ModList.get().isLoaded("witchery")) {
+                registerWitcheryItemProperties();
+            }
+
         });
     }
 
@@ -87,6 +93,10 @@ public class AnimusClientSetup {
         }
     }
 
+    private static void registerWitcheryItemProperties() {
+        registerToggleableSigilProperty(WitcheryCompat.SIGIL_CRIMSON_THIRST.get());
+    }
+
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(AnimusEntityTypes.THROWN_PILUM.get(), ThrownSpearRenderer::new);
@@ -98,6 +108,10 @@ public class AnimusClientSetup {
 
         if (ModList.get().isLoaded("evilcraft")) {
             registerEvilCraftRenderers(event);
+        }
+
+        if (ModList.get().isLoaded("witchery")) {
+            registerWitcheryRenderers(event);
         }
     }
 
@@ -120,6 +134,13 @@ public class AnimusClientSetup {
         event.registerBlockEntityRenderer(
             EvilCraftCompat.SANGUINE_RECTIFIER_BE.get(),
             SanguineRectifierRenderer::new
+        );
+    }
+
+    private static void registerWitcheryRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(
+            WitcheryCompat.CRUCIBLE_RECTIFIER_BE.get(),
+            CrucibleRectifierRenderer::new
         );
     }
 

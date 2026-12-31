@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "type": "witchery:ritual",
+  "altar_power": 3000,
+  "block_mapping": {
+    "G": "witchery:golden_ritual_chalk",
+    "M": "witchery:infernal_chalk"
+  },
+  "pattern": [
+    "___MMMMM___",
+    "__M_____M__",
+    "_M_______M_",
+    "M_________M",
+    "M_________M",
+    "M____G____M",
+    "M_________M",
+    "M_________M",
+    "_M_______M_",
+    "__M_____M__",
+    "___MMMMM___"
+  ],
+  "require_cat": true,
+  "ritual_events": [
+    {
+      "type": "witchery:consume_items",
+      "items": [
+        {
+          "item": {
+            "item": "witchery:taglock"
+          }
+        },
+        {
+          "item": {
+            "item": "witchery:exhale_of_the_horned_one"
+          }
+        },
+        {
+          "item": {
+            "item": "neovitae:tabula_animata"
+          }
+        },
+        {
+          "item": {
+            "item": "minecraft:ghast_tear"
+          }
+        },
+        {
+          "item": {
+            "item": "witchery:brew_of_the_grotesque"
+          }
+        }
+      ]
+    },
+    {
+      "type": "witchery:run_command",
+      "command": "witchery curse apply {taglockPlayer} animusnv:thin_blood {witchPower}",
+      "delay": 20
+    }
+  ],
+  "weather": [
+    "storm"
+  ]
+}

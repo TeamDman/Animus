@@ -1,0 +1,65 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "witchery"
+  },
+  "description": "book.animusnv.guide.compatibility.vampiric_vitaemancy.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:redstone"
+  },
+  "name": "book.animusnv.guide.compatibility.vampiric_vitaemancy.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.vampiric_vitaemancy.intro.text",
+      "title": "book.animusnv.guide.compatibility.vampiric_vitaemancy.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:alchemy_array_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "animusnv:array/sigil_crimson_thirst",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.vampiric_vitaemancy.thirst.text",
+      "title": "book.animusnv.guide.compatibility.vampiric_vitaemancy.thirst.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.vampiric_vitaemancy.ward.text",
+      "title": "book.animusnv.guide.compatibility.vampiric_vitaemancy.ward.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 12,
+  "x": -3,
+  "y": 1
+}

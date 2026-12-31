@@ -111,6 +111,48 @@
           "modid": "ars_nouveau"
         }
       ]
+    },
+    "animusnv:ritual_verdant_altar": {
+      "value": {
+        "activation_cost": 1000,
+        "refresh_cost": 0,
+        "refresh_time": 20,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "animusnv:ritual_withered_altar": {
+      "value": {
+        "activation_cost": 1000,
+        "refresh_cost": 0,
+        "refresh_time": 20,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "animusnv:ritual_severed_hexes": {
+      "value": {
+        "activation_cost": 10000,
+        "refresh_cost": 0,
+        "refresh_time": 20,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
     }
   }
 }

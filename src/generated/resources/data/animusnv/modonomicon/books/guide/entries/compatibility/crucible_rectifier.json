@@ -1,0 +1,54 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "witchery"
+  },
+  "description": "book.animusnv.guide.compatibility.crucible_rectifier.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:cauldron"
+  },
+  "name": "book.animusnv.guide.compatibility.crucible_rectifier.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.crucible_rectifier.intro.text",
+      "title": "book.animusnv.guide.compatibility.crucible_rectifier.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.crucible_rectifier.use.text",
+      "title": "book.animusnv.guide.compatibility.crucible_rectifier.use.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:hellfire_forge_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "animusnv:hellfire_forge/crucible_rectifier",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 11,
+  "x": 3,
+  "y": 0
+}

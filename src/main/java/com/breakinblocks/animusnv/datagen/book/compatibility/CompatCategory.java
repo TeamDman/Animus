@@ -18,7 +18,9 @@ public class CompatCategory extends CategoryProvider {
         return new String[]{
                 "__a_b_c_d__",
                 "__e_f_g_h__",
-                "__i_j_k____"
+                "__i_j_k_l__",
+                "__m_n_o_p__",
+                "__q________"
         };
     }
 
@@ -40,6 +42,12 @@ public class CompatCategory extends CategoryProvider {
         // EvilCraft
         var sanguineRectifier = this.add(new SanguineRectifierEntry(this).generate('i'));
         var artificeModifiers = this.add(new ArtificeModifiersEntry(this).generate('k'));
+        var crucibleRectifier = this.add(new CrucibleRectifierEntry(this).generate('l'));
+        var vampiricVitaemancy = this.add(new VampiricVitaemancyEntry(this).generate('m'));
+        var altarExchange = this.add(new AltarExchangeEntry(this).generate('n'));
+        var severedHexes = this.add(new SeveredHexesEntry(this).generate('o'));
+        var thinBlood = this.add(new ThinBloodEntry(this).generate('p'));
+        var sympathy = this.add(new SigilSympathyEntry(this).generate('q'));
     }
 
     @Override

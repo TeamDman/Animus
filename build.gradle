@@ -142,6 +142,12 @@ dependencies {
     compileOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
     runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
     runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
+
+    compileOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
+    runtimeOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
+    compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
+    runtimeOnly "maven.modrinth:kotlin-for-forge:${kotlinforforge_version}"
+    runtimeOnly "maven.modrinth:lithostitched:${lithostitched_version}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -215,7 +221,7 @@ publishMods {
         clientRequired = true
         serverRequired = true
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice")
+        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
     }
 
     modrinth {
@@ -223,7 +229,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice")
+        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
     }
 }
 

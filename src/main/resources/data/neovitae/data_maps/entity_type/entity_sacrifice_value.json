@@ -1,0 +1,191 @@
+{
+  "values": {
+    "witchery:banshee": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:coven_witch": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:demon": {
+      "value": {
+        "ev_per_damage": 200
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:ent": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:hobgoblin": {
+      "value": {
+        "ev_per_damage": 75
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:hunter": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:imp": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:mandrake": {
+      "value": {
+        "ev_per_damage": 25
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:mirror_demon": {
+      "value": {
+        "ev_per_damage": 150
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:nightmare": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:owl": {
+      "value": {
+        "ev_per_damage": 25
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:parasitic_louse": {
+      "value": {
+        "ev_per_damage": 10
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:poltergeist": {
+      "value": {
+        "ev_per_damage": 60
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:spectral_pig": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:spectre": {
+      "value": {
+        "ev_per_damage": 60
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:vampire": {
+      "value": {
+        "ev_per_damage": 125
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:werewolf": {
+      "value": {
+        "ev_per_damage": 150
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    }
+  }
+}

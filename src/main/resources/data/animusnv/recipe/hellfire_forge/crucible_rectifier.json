@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "type": "neovitae:hellfire_forge",
+  "minDrain": 32.0,
+  "drain": 5.0,
+  "inputs": [
+    {
+      "item": "minecraft:cauldron"
+    },
+    {
+      "item": "witchery:attuned_stone"
+    },
+    {
+      "item": "neovitae:tabula_animata"
+    },
+    {
+      "item": "neovitae:blood_stained_glass"
+    }
+  ],
+  "output": {
+    "id": "animusnv:crucible_rectifier",
+    "count": 1
+  }
+}

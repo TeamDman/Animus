@@ -30,7 +30,7 @@ import java.util.UUID;
  * - After 3 seconds, removes levitation and applies downward velocity
  * - Flying entities get stronger downward velocity based on height from ground
  */
-public record HeavenlyWrathSigilEffect() implements ISigilEffect {
+public record HeavenlyWrathSigilEffect() implements ISigilEffect, ISympatheticSigilEffect {
     public static final MapCodec<HeavenlyWrathSigilEffect> CODEC = MapCodec.unit(HeavenlyWrathSigilEffect::new);
 
     // Track pending fall effects
@@ -82,30 +82,40 @@ public record HeavenlyWrathSigilEffect() implements ISigilEffect {
                 continue;
             }
 
-            // Apply levitation effect for 3 seconds
-            entity.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 60, 1));
-
-            // Apply upward velocity boost
-            Vec3 currentVelocity = entity.getDeltaMovement();
-            entity.setDeltaMovement(currentVelocity.x, currentVelocity.y + 0.8, currentVelocity.z);
-            entity.hurtMarked = true;
-
-            // Calculate height from ground
-            double heightFromGround = calculateHeightFromGround(entity);
-
-            // Schedule the fall effect
-            pendingFalls.add(new PendingFall(
-                    serverLevel,
-                    entity.getUUID(),
-                    player.getUUID(),
-                    fallTick,
-                    heightFromGround
-            ));
+            lift(serverLevel, player, entity, fallTick);
 
             affectedAny = true;
         }
 
         return affectedAny;
+    }
+
+    @Override
+    public boolean castThroughTaglock(ServerLevel level, Player caster, LivingEntity target) {
+        lift(level, caster, target, level.getServer().getTickCount() + 60);
+        return true;
+    }
+
+    private void lift(ServerLevel serverLevel, Player player, LivingEntity entity, long fallTick) {
+        // Apply levitation effect for 3 seconds
+        entity.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 60, 1));
+
+        // Apply upward velocity boost
+        Vec3 currentVelocity = entity.getDeltaMovement();
+        entity.setDeltaMovement(currentVelocity.x, currentVelocity.y + 0.8, currentVelocity.z);
+        entity.hurtMarked = true;
+
+        // Calculate height from ground
+        double heightFromGround = calculateHeightFromGround(entity);
+
+        // Schedule the fall effect
+        pendingFalls.add(new PendingFall(
+                serverLevel,
+                entity.getUUID(),
+                player.getUUID(),
+                fallTick,
+                heightFromGround
+        ));
     }
 
     /**

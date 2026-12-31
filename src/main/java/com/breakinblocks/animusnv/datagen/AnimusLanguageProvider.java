@@ -813,5 +813,46 @@ public class AnimusLanguageProvider extends LanguageProvider implements Modonomi
         add("tooltip.neovitae.sigil.storm.desc", "Calls down lightning and disturbs fish");
         add("tooltip.neovitae.sigil.temporal_dominance.desc", "Accelerates block entities, doubling speed with each use");
         add("tooltip.neovitae.sigil.transposition.desc", "Right-click to store and place blocks");
+
+        add("block.animusnv.crucible_rectifier", "Crucible Rectifier");
+        add("item.animusnv.sigil_crimson_thirst", "Sigil of the Crimson Thirst");
+        add("item.animusnv.sigil_sympathy", "Sigil of Sympathy");
+        add("tooltip.neovitae.sigil.crimson_thirst.desc", "Turns EV into blood for a thirsty vampire");
+        add("tooltip.neovitae.sigil.sympathy.desc", "Casts the sigil in your off hand on whoever your taglock is bound to");
+        add("tooltip.animusnv.crucible_rectifier.desc", "Joins a Blood Crucible to your Anima. Place it touching the crucible.");
+        add("tooltip.animusnv.crucible_rectifier.without_orb", "Empty: pours the crucible into a nearby Ara Vitae");
+        add("tooltip.animusnv.crucible_rectifier.with_orb", "Holding a bound Orb: fills the crucible with EV from the Orb's network");
+        add("text.component.animusnv.sympathy.no_sigil", "Hold a sigil that can reach through a taglock in your off hand");
+        add("text.component.animusnv.sympathy.unbound", "The sigil in your off hand is not bound to anyone");
+        add("text.component.animusnv.sympathy.no_taglock", "You carry no filled taglock");
+        add("text.component.animusnv.sympathy.out_of_reach", "The taglock's owner is out of reach");
+        add("text.component.animusnv.sympathy.protected", "Something protects the taglock's owner");
+        add("text.component.animusnv.sympathy.no_ev", "There is not enough EV to reach that far");
+        add("text.component.animusnv.sympathy.no_effect", "The sigil had no effect");
+        add("text.component.animusnv.sympathy.cast", "Your sigil reaches %s");
+        add("witchery.curse.thin_blood.name", "the Curse of Thin Blood");
+        add("sentient_upgrade.animusnv.umbral_ward", "Umbral Ward");
+        add("animusnv.upgrade.umbral_ward", "Umbral Ward");
+        add("animusnv.upgrade.umbral_ward.level.1", "Blocks Vampire Sunburn, 500 EV per second");
+        add("animusnv.upgrade.umbral_ward.level.2", "Blocks Vampire Sunburn, 400 EV per second");
+        add("animusnv.upgrade.umbral_ward.level.3", "Blocks Vampire Sunburn, 300 EV per second");
+        add("animusnv.upgrade.umbral_ward.level.4", "Blocks Vampire Sunburn, 200 EV per second");
+        add("animusnv.upgrade.umbral_ward.level.5", "Blocks Vampire Sunburn, 100 EV per second");
+        add("ritual.animusnv.ritual_verdant_altar", "Ritual of the Verdant Altar");
+        add("ritual.animusnv.ritual_verdant_altar.info", "Burns Raw Spiritus from the chunk to refill the power of a Witches' Altar in range. Stops spending once the altar is full.");
+        add("ritual.animusnv.ritual_verdant_altar.altar.info", "Area to search for a Witches' Altar");
+        add("ritual.animusnv.ritual_withered_altar", "Ritual of the Withered Altar");
+        add("ritual.animusnv.ritual_withered_altar.info", "Drains the power of a Witches' Altar in range and gathers it in the chunk as Raw Spiritus. Stops drawing once the chunk is full.");
+        add("ritual.animusnv.ritual_withered_altar.altar.info", "Area to search for a Witches' Altar");
+        add("ritual.animusnv.ritual_severed_hexes", "Ritual of Severed Hexes");
+        add("ritual.animusnv.ritual_severed_hexes.info", "Cuts every Witchery curse from the players in range, then ends. It will not start unless a cursed player is in range.");
+        add("ritual.animusnv.ritual_severed_hexes.effect.info", "Area in which players are freed of their curses");
+        add("ritual.animusnv.ritual_severed_hexes.success", "Curses severed: %s");
+        add("guide.animusnv.entry.crucible_rectifier", "Crucible Rectifier");
+        add("guide.animusnv.entry.vampiric_vitaemancy", "Vampiric Vitaemancy");
+        add("guide.animusnv.entry.altar_exchange", "Verdant and Withered Altars");
+        add("guide.animusnv.entry.severed_hexes", "Ritual of Severed Hexes");
+        add("guide.animusnv.entry.thin_blood", "Curse of Thin Blood");
+        add("guide.animusnv.entry.sigil_sympathy", "Sigil of Sympathy");
     }
 }
