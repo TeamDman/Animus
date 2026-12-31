@@ -2,6 +2,7 @@
   "values": {
     "sporebound:embercap_colony": {
       "mushroom": "sporebound:embercap",
+      "spores": "sporebound:embercap_spores",
       "grows_on": [
         "minecraft:coal_block",
         "minecraft:magma_block",
@@ -14,10 +15,13 @@
       },
       "growth_chance": 1.0,
       "spread_chance": 0.04,
-      "max_nearby": 4
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
     },
     "sporebound:red_mushroom_colony": {
       "mushroom": "minecraft:red_mushroom",
+      "spores": "sporebound:red_mushroom_spores",
       "grows_on": [
         "minecraft:mud",
         "animusnv:mycelial_rune"
@@ -28,10 +32,13 @@
       },
       "growth_chance": 1.0,
       "spread_chance": 0.04,
-      "max_nearby": 4
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
     },
     "sporebound:brown_mushroom_colony": {
       "mushroom": "minecraft:brown_mushroom",
+      "spores": "sporebound:brown_mushroom_spores",
       "grows_on": [
         "minecraft:mud",
         "animusnv:mycelial_rune"
@@ -42,10 +49,13 @@
       },
       "growth_chance": 1.0,
       "spread_chance": 0.04,
-      "max_nearby": 4
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
     },
     "sporebound:rotcap_colony": {
       "mushroom": "sporebound:rotcap",
+      "spores": "sporebound:rotcap_spores",
       "grows_on": [
         "minecraft:podzol",
         "minecraft:coarse_dirt",
@@ -57,10 +67,13 @@
       },
       "growth_chance": 1.0,
       "spread_chance": 0.04,
-      "max_nearby": 4
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
     },
     "sporebound:stonegill_colony": {
       "mushroom": "sporebound:stonegill",
+      "spores": "sporebound:stonegill_spores",
       "grows_on": [
         "minecraft:clay",
         "minecraft:cobblestone",
@@ -72,10 +85,13 @@
       },
       "growth_chance": 1.0,
       "spread_chance": 0.04,
-      "max_nearby": 4
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
     },
     "sporebound:windcap_colony": {
       "mushroom": "sporebound:windcap",
+      "spores": "sporebound:windcap_spores",
       "grows_on": [
         "minecraft:gravel",
         "minecraft:white_wool",
@@ -87,10 +103,49 @@
       },
       "growth_chance": 1.0,
       "spread_chance": 0.04,
-      "max_nearby": 4
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
+    },
+    "sporebound:palehood_colony": {
+      "mushroom": "sporebound:palehood",
+      "spores": "sporebound:palehood_spores",
+      "grows_on": [
+        "minecraft:moss_block",
+        "minecraft:pale_moss_block",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
+    },
+    "sporebound:glowveil_colony": {
+      "mushroom": "sporebound:glowveil",
+      "spores": "sporebound:glowveil_spores",
+      "grows_on": [
+        "minecraft:glowstone",
+        "minecraft:amethyst_block",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
     },
     "animusnv:bloodcap_colony": {
       "mushroom": "animusnv:bloodcap",
+      "spores": "animusnv:bloodcap_spores",
       "grows_on": [
         "animusnv:blood_wood",
         "animusnv:blood_wood_stripped",
@@ -102,7 +157,9 @@
       },
       "growth_chance": 1.0,
       "spread_chance": 0.04,
-      "max_nearby": 4
+      "max_nearby": 4,
+      "growth_per_point": 0.2,
+      "gain_per_point": 0.2
     }
   }
 }

@@ -224,6 +224,7 @@ public class AnimusLanguageProvider extends LanguageProvider implements Modonomi
         add("item.animusnv.blood_apple", "Blood Apple");
         add("item.animusnv.bloodcap", "Bloodcap");
         add("item.animusnv.bloodcap_powder", "Bloodcap Powder");
+        add("item.animusnv.bloodcap_spores", "Bloodcap Spores");
         add("item.animusnv.concentrated_spores", "Concentrated Spores");
         add("block.animusnv.bloodcap_colony", "Bloodcap Colony");
         add("block.animusnv.mycelial_rune", "Mycelial Rune");

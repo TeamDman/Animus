@@ -1,5 +1,18 @@
 {
-  "type": "sporebound:imprinting",
-  "reagent": "animusnv:bloodcap_powder",
-  "spell": "animusnv:spiritus_snare"
+  "type": "sporebound:inscribing",
+  "base": "sporebound:blank_rune",
+  "reagents": [
+    "animusnv:bloodcap_powder",
+    "animusnv:bloodcap_powder",
+    "minecraft:cobweb"
+  ],
+  "result": {
+    "id": "sporebound:rune",
+    "components": {
+      "sporebound:rune": {
+        "spell": "animusnv:spiritus_snare"
+      }
+    }
+  },
+  "ticks": 200
 }

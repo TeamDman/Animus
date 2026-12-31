@@ -2,11 +2,11 @@
   "type": "sporebound:crossbreeding",
   "parents": [
     {
-      "item": "sporebound:rotcap",
+      "item": "sporebound:rotcap_spores",
       "count": 1
     },
     {
-      "item": "sporebound:embercap",
+      "item": "sporebound:embercap_spores",
       "count": 1
     }
   ],
@@ -16,8 +16,9 @@
     }
   },
   "result": {
-    "item": "animusnv:bloodcap",
+    "item": "animusnv:bloodcap_spores",
     "count": 1
   },
-  "duration_ticks": 1200
+  "duration_ticks": 900,
+  "chance": 0.25
 }

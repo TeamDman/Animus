@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "sporebound:item/spores",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -2143648
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -10152395
+      }
+    ]
+  }
+}

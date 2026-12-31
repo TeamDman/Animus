@@ -177,6 +177,7 @@ repositories {
 
 // Sporebound 1.0.2 has no public Maven artifact. Compile against its two API
 // signatures by default, or use the actual mod for development and GameTests.
+// The signatures now match Sporebound 1.0.6, the minimum supported version.
 def sporeboundJar = providers.gradleProperty('sporeboundJar')
 sourceSets {
     sporeboundApi {

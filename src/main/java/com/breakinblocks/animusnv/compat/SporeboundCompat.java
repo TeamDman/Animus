@@ -7,17 +7,25 @@ import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.altar.rune.EnumAltarRuneType;
 import com.mojang.serialization.MapCodec;
 import dev.traverse.sporebound.api.SpellEffect;
+import dev.traverse.sporebound.breeding.SporeItem;
+import dev.traverse.sporebound.breeding.SporeStats;
 import dev.traverse.sporebound.cultivation.ColonyBlock;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -29,11 +37,12 @@ public final class SporeboundCompat {
             DeferredRegister.create(SpellEffect.REGISTRY_KEY, Constants.Mod.MODID);
     private static final DeferredBlock<Block> RUNE = BLOCKS.registerBlock("mycelial_rune",
             Block::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS));
+    private static final DeferredBlock<ColonyBlock> COLONY = BLOCKS.registerBlock("bloodcap_colony",
+            ColonyBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM).randomTicks());
 
     public static void register(IEventBus bus) {
-        BLOCKS.registerBlock("bloodcap_colony", ColonyBlock::new,
-                () -> BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM).randomTicks());
         ITEMS.registerSimpleItem("bloodcap");
+        ITEMS.registerItem("bloodcap_spores", SporeItem::new, SporeboundCompat::withSporeStats);
         ITEMS.registerSimpleItem("bloodcap_powder");
         ITEMS.registerSimpleItem("concentrated_spores");
         ITEMS.registerSimpleBlockItem("mycelial_rune", RUNE);
@@ -43,7 +52,23 @@ public final class SporeboundCompat {
         SPELLS.register(bus);
         bus.addListener(SporeboundCompat::addPacks);
         bus.addListener(SporeboundCompat::commonSetup);
+        bus.addListener(SporeboundCompat::addColonyBlock);
         bus.addListener(SporeboundCompat::populateTab);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Item.Properties withSporeStats(Item.Properties properties) {
+        var type = (DataComponentType<SporeStats>) BuiltInRegistries.DATA_COMPONENT_TYPE
+                .getValueOrThrow(ResourceKey.create(Registries.DATA_COMPONENT_TYPE, sporebound("spore_stats")));
+        return properties.component(type, SporeStats.ZERO);
+    }
+
+    private static void addColonyBlock(BlockEntityTypeAddBlocksEvent event) {
+        event.modify(ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, sporebound("colony")), COLONY.get());
+    }
+
+    private static Identifier sporebound(String path) {
+        return Identifier.fromNamespaceAndPath("sporebound", path);
     }
 
     private static void addPacks(AddPackFindersEvent event) {
