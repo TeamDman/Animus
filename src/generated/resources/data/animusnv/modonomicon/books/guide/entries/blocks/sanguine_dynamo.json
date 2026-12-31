@@ -14,6 +14,9 @@
     "id": "animusnv:sanguine_dynamo"
   },
   "id": "animusnv:blocks/sanguine_dynamo",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.blocks.sanguine_dynamo.name",
   "sort_number": 7,
   "x": -1,

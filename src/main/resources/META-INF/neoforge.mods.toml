@@ -116,6 +116,13 @@ description = '''${mod_description}'''
     ordering = "AFTER"
     side = "BOTH"
 
+[[dependencies.animusnv]]
+    modId = "witchery"
+    type = "optional"
+    versionRange = "[0.6.8,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
 # =============================================================================
 # Mixins
 # =============================================================================
@@ -126,4 +133,8 @@ config = "animusnv.mixins.json"
 [[mixins]]
 config = "animusnv.ironsartifice.mixins.json"
 requiredMods = ["irons_artifice"]
+
+[[mixins]]
+config = "animusnv.witchery.mixins.json"
+requiredMods = ["witchery"]
 

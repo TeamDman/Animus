@@ -8,7 +8,9 @@ import com.breakinblocks.animusnv.registry.AnimusBlockEntities;
 import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
 import com.breakinblocks.animusnv.client.renderers.AnimusArrowRenderer;
 import com.breakinblocks.animusnv.compat.EvilCraftCompat;
+import com.breakinblocks.animusnv.compat.WitcheryCompat;
 import com.breakinblocks.animusnv.compat.evilcraft.SanguineRectifierRenderer;
+import com.breakinblocks.animusnv.compat.witchery.CrucibleRectifierRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -30,12 +32,23 @@ public class AnimusClientSetup {
         if (ModList.get().isLoaded("evilcraft")) {
             registerEvilCraftRenderers(event);
         }
+
+        if (ModList.get().isLoaded("witchery")) {
+            registerWitcheryRenderers(event);
+        }
     }
 
     private static void registerEvilCraftRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(
             EvilCraftCompat.SANGUINE_RECTIFIER_BE.get(),
             SanguineRectifierRenderer::new
+        );
+    }
+
+    private static void registerWitcheryRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(
+            WitcheryCompat.CRUCIBLE_RECTIFIER_BE.get(),
+            CrucibleRectifierRenderer::new
         );
     }
 

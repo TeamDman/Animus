@@ -1,0 +1,31 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "animusnv:compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "witchery",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "witchery"
+      ]
+    }
+  },
+  "description": "book.animusnv.guide.compatibility.altar_exchange.description",
+  "icon": {
+    "id": "minecraft:oak_sapling"
+  },
+  "id": "animusnv:compatibility/altar_exchange",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.animusnv.guide.compatibility.altar_exchange.name",
+  "sort_number": 13,
+  "x": -1,
+  "y": 1
+}

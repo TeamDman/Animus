@@ -21,8 +21,11 @@
     "id": "minecraft:glass_bottle"
   },
   "id": "animusnv:compatibility/ars_vitae",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.ars_vitae.name",
   "sort_number": 3,
   "x": -1,
-  "y": 1
+  "y": 0
 }

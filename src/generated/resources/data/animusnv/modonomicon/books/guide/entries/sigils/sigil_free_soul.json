@@ -14,6 +14,9 @@
     "id": "animusnv:sigil_free_soul"
   },
   "id": "animusnv:sigils/sigil_free_soul",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.sigils.sigil_free_soul.name",
   "sort_number": 5,
   "x": -4,

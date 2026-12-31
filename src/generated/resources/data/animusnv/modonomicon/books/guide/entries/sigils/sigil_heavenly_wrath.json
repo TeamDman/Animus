@@ -14,6 +14,9 @@
     "id": "animusnv:sigil_heavenly_wrath"
   },
   "id": "animusnv:sigils/sigil_heavenly_wrath",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.sigils.sigil_heavenly_wrath.name",
   "sort_number": 6,
   "x": -2,

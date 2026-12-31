@@ -1,0 +1,12 @@
+{
+  "type": "modonomicon:multiblock",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "verdant_multiblock",
+  "multiblock_id": "neovitae:ritual/ritual_verdant_altar",
+  "multiblock_name": "Ritual of the Verdant Altar",
+  "show_visualize_button": true,
+  "sort_number": 0,
+  "text": "book.animusnv.guide.compatibility.altar_exchange.verdant_multiblock.text"
+}

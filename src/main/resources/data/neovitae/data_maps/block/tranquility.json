@@ -1,0 +1,202 @@
+{
+  "values": {
+    "witchery:alder_sapling": {
+      "value": {
+        "type": "tree"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:belladonna": {
+      "value": {
+        "type": "crop"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:blood_poppy": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:critter_snare": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:disturbed_cotton": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:ender_bramble": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:garlic": {
+      "value": {
+        "type": "crop"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:grassper": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:hawthorn_sapling": {
+      "value": {
+        "type": "tree"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:mandrake": {
+      "value": {
+        "type": "crop"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:rowan_sapling": {
+      "value": {
+        "type": "tree"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:snowbell": {
+      "value": {
+        "type": "crop"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:spanish_moss": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:water_artichoke": {
+      "value": {
+        "type": "crop"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:wild_bramble": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:wispy_cotton": {
+      "value": {
+        "type": "plant"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:wolfsbane": {
+      "value": {
+        "type": "crop"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    },
+    "witchery:wormwood": {
+      "value": {
+        "type": "crop"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ]
+    }
+  }
+}

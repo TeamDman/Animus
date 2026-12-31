@@ -14,6 +14,9 @@
     "id": "animusnv:sigil_transposition"
   },
   "id": "animusnv:intro/welcome",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.intro.welcome.name",
   "sort_number": 0,
   "x": 0,

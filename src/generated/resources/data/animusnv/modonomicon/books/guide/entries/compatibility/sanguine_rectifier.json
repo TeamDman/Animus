@@ -21,8 +21,11 @@
     "id": "minecraft:cauldron"
   },
   "id": "animusnv:compatibility/sanguine_rectifier",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.sanguine_rectifier.name",
   "sort_number": 9,
   "x": -3,
-  "y": 1
+  "y": 0
 }

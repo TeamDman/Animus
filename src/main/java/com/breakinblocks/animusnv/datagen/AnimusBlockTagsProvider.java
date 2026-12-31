@@ -87,7 +87,8 @@ public class AnimusBlockTagsProvider extends BlockTagsProvider {
             .add(AnimusBlocks.BLOCK_WILLFUL_STONE_BLACK.get())
             .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "arcane_rune")))
             .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "rune_unleashed_nature")))
-            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "sanguine_rectifier")));
+            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "sanguine_rectifier")))
+            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "crucible_rectifier")));
 
         this.tag(BlockTags.NEEDS_STONE_TOOL)
             .add(AnimusBlocks.BLOCK_ANTILIFE.get())
@@ -96,6 +97,7 @@ public class AnimusBlockTagsProvider extends BlockTagsProvider {
             .add(AnimusBlocks.BLOCK_WILLFUL_STONE.get())
             .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "arcane_rune")))
             .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "rune_unleashed_nature")))
-            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "sanguine_rectifier")));
+            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "sanguine_rectifier")))
+            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "crucible_rectifier")));
     }
 }

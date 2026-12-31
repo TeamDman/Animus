@@ -21,8 +21,11 @@
     "id": "minecraft:iron_ingot"
   },
   "id": "animusnv:compatibility/manasteel_soul",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.manasteel_soul.name",
   "sort_number": 7,
   "x": 1,
-  "y": 0
+  "y": -1
 }

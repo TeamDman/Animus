@@ -1,0 +1,12 @@
+{
+  "type": "modonomicon:multiblock",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "withered_multiblock",
+  "multiblock_id": "neovitae:ritual/ritual_withered_altar",
+  "multiblock_name": "Ritual of the Withered Altar",
+  "show_visualize_button": true,
+  "sort_number": 2,
+  "text": "book.animusnv.guide.compatibility.altar_exchange.withered_multiblock.text"
+}

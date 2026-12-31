@@ -1,0 +1,12 @@
+{
+  "type": "modonomicon:multiblock",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "multiblock",
+  "multiblock_id": "neovitae:ritual/ritual_severed_hexes",
+  "multiblock_name": "Ritual of Severed Hexes",
+  "show_visualize_button": true,
+  "sort_number": 0,
+  "text": "book.animusnv.guide.compatibility.severed_hexes.multiblock.text"
+}

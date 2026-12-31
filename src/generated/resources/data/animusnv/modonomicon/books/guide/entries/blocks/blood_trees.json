@@ -14,6 +14,9 @@
     "id": "animusnv:blood_sapling"
   },
   "id": "animusnv:blocks/blood_trees",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.blocks.blood_trees.name",
   "sort_number": 5,
   "x": 1,

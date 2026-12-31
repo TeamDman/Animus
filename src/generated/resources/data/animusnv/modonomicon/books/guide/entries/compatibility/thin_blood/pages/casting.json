@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "casting",
+  "show_title_separator": true,
+  "sort_number": 1,
+  "text": "book.animusnv.guide.compatibility.thin_blood.casting.text",
+  "title": "book.animusnv.guide.compatibility.thin_blood.casting.title"
+}

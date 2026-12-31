@@ -14,6 +14,9 @@
     "id": "minecraft:glowstone"
   },
   "id": "animusnv:imperfect_rituals/clear_skies",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.imperfect_rituals.clear_skies.name",
   "sort_number": 1,
   "x": -1,

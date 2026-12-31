@@ -21,8 +21,11 @@
     "id": "minecraft:oak_sapling"
   },
   "id": "animusnv:compatibility/rune_unleashed_nature",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.rune_unleashed_nature.name",
   "sort_number": 1,
   "x": -1,
-  "y": -1
+  "y": -2
 }

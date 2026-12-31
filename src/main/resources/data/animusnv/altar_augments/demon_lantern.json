@@ -1,0 +1,7 @@
+{
+  "block": "neovitae:demon_lantern",
+  "category": "light",
+  "bonus": {
+    "light_bonus": 2.0
+  }
+}

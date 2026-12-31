@@ -19,8 +19,11 @@
   "description": "book.animusnv.guide.compatibility.artifice_modifiers.description",
   "icon": "animusnv:textures/item/blood_bullet_modifier.png",
   "id": "animusnv:compatibility/artifice_modifiers",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.artifice_modifiers.name",
   "sort_number": 10,
   "x": 1,
-  "y": 1
+  "y": 0
 }

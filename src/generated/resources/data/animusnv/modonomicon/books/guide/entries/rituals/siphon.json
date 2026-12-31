@@ -14,6 +14,9 @@
     "id": "minecraft:bucket"
   },
   "id": "animusnv:rituals/siphon",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.siphon.name",
   "sort_number": 8,
   "x": -3,

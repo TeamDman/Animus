@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "thirst",
+  "show_title_separator": true,
+  "sort_number": 2,
+  "text": "book.animusnv.guide.compatibility.vampiric_vitaemancy.thirst.text",
+  "title": "book.animusnv.guide.compatibility.vampiric_vitaemancy.thirst.title"
+}

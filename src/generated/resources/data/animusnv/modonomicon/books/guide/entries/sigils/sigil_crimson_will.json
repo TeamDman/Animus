@@ -12,6 +12,9 @@
   "description": "book.animusnv.guide.sigils.sigil_crimson_will.description",
   "icon": "animusnv:textures/item/sigil_crimson_will.png",
   "id": "animusnv:sigils/sigil_crimson_will",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.sigils.sigil_crimson_will.name",
   "sort_number": 3,
   "x": 2,

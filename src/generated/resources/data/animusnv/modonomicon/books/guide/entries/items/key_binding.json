@@ -14,6 +14,9 @@
     "id": "animusnv:key_binding"
   },
   "id": "animusnv:items/key_binding",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.items.key_binding.name",
   "sort_number": 3,
   "x": 3,

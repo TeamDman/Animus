@@ -3,6 +3,46 @@
     "minecraft:ender_dragon",
     "minecraft:wither",
     "minecraft:elder_guardian",
-    "minecraft:warden"
+    "minecraft:warden",
+    {
+      "id": "witchery:baba_yaga",
+      "required": false
+    },
+    {
+      "id": "witchery:death",
+      "required": false
+    },
+    {
+      "id": "witchery:gulg",
+      "required": false
+    },
+    {
+      "id": "witchery:horned_huntsman",
+      "required": false
+    },
+    {
+      "id": "witchery:leonard",
+      "required": false
+    },
+    {
+      "id": "witchery:lilith",
+      "required": false
+    },
+    {
+      "id": "witchery:mog",
+      "required": false
+    },
+    {
+      "id": "witchery:sleeping_player",
+      "required": false
+    },
+    {
+      "id": "witchery:soul_shell_player",
+      "required": false
+    },
+    {
+      "id": "witchery:elle",
+      "required": false
+    }
   ]
 }

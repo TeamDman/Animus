@@ -21,8 +21,11 @@
     "id": "minecraft:amethyst_shard"
   },
   "id": "animusnv:compatibility/magi",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.compatibility.magi.name",
   "sort_number": 2,
   "x": 1,
-  "y": -1
+  "y": -2
 }

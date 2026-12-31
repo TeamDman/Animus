@@ -14,6 +14,9 @@
     "id": "minecraft:bookshelf"
   },
   "id": "animusnv:imperfect_rituals/regression",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.imperfect_rituals.regression.name",
   "sort_number": 6,
   "x": 1,

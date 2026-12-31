@@ -1041,6 +1041,115 @@ public class AnimusConfig {
         }
     }
 
+    public static class Witchery {
+        public final ModConfigSpec.IntValue rectifierEvPerBlood;
+        public final ModConfigSpec.DoubleValue rectifierBloodToEv;
+        public final ModConfigSpec.IntValue rectifierTransferRate;
+        public final ModConfigSpec.IntValue rectifierSearchRange;
+        public final ModConfigSpec.IntValue selfSacrificeBloodPerHealth;
+        public final ModConfigSpec.IntValue selfSacrificeBloodReserve;
+        public final ModConfigSpec.IntValue crimsonThirstEvPerBlood;
+        public final ModConfigSpec.IntValue crimsonThirstBloodPerSecond;
+        public final ModConfigSpec.IntValue umbralWardEvPerSecond;
+        public final ModConfigSpec.IntValue verdantAltarPowerPerSpiritus;
+        public final ModConfigSpec.DoubleValue verdantAltarSpiritusPerCycle;
+        public final ModConfigSpec.IntValue witheredAltarPowerPerSpiritus;
+        public final ModConfigSpec.DoubleValue witheredAltarSpiritusPerCycle;
+        public final ModConfigSpec.IntValue thinBloodExtraCostPercent;
+        public final ModConfigSpec.IntValue sympathyRange;
+        public final ModConfigSpec.DoubleValue sympathyCostMultiplier;
+        public final ModConfigSpec.BooleanValue sympathyAffectsPlayers;
+
+        public Witchery(ModConfigSpec.Builder builder) {
+            builder.comment("Just Another Witchery Remake Integration").push("witchery");
+
+            builder.comment("Crucible Rectifier").push("crucibleRectifier");
+            rectifierEvPerBlood = builder
+                .comment(
+                    "EV spent per unit of blood poured into a Blood Crucible",
+                    "Set to 0 to disable turning EV into crucible blood. A bottle of blood is 300 units.",
+                    "Keep this above bloodToEv, or the two directions can be chained for free EV."
+                )
+                .defineInRange("evPerBlood", 5, 0, 1000);
+            rectifierBloodToEv = builder
+                .comment("EV gained in the Ara Vitae per unit of crucible blood. Set to 0 to disable.")
+                .defineInRange("bloodToEv", 1.0, 0.0, 1000.0);
+            rectifierTransferRate = builder
+                .comment("Units of blood moved every half second, before the Ara Vitae's speed runes are applied")
+                .defineInRange("transferRate", 30, 1, 4800);
+            rectifierSearchRange = builder
+                .comment("Ara Vitae search range in blocks (cube radius)")
+                .defineInRange("searchRange", 10, 3, 32);
+            builder.pop();
+
+            builder.comment("Vampires").push("vampires");
+            selfSacrificeBloodPerHealth = builder
+                .comment(
+                    "Blood a vampire spends to undo each point of health lost to a self-sacrifice",
+                    "Set to 0 to make vampires pay in health like everyone else",
+                    "Witchery's own healing charges vampires 75 blood per point of health"
+                )
+                .defineInRange("selfSacrificeBloodPerHealth", 75, 0, 10000);
+            selfSacrificeBloodReserve = builder
+                .comment("Blood that self-sacrifice never spends. Vampires who run dry burn far faster in sunlight.")
+                .defineInRange("selfSacrificeBloodReserve", 300, 0, 100000);
+            crimsonThirstEvPerBlood = builder
+                .comment("EV the Sigil of the Crimson Thirst spends per unit of blood restored")
+                .defineInRange("crimsonThirstEvPerBlood", 5, 1, 1000);
+            crimsonThirstBloodPerSecond = builder
+                .comment("Most blood the Sigil of the Crimson Thirst restores each second")
+                .defineInRange("crimsonThirstBloodPerSecond", 40, 1, 10000);
+            umbralWardEvPerSecond = builder
+                .comment(
+                    "EV that level 1 of the Umbral Ward upgrade spends per second of sunlight",
+                    "Each later level costs a fifth of this less, down to a fifth at level 5"
+                )
+                .defineInRange("umbralWardEvPerSecond", 500, 0, 1000000);
+            builder.pop();
+
+            builder.comment("Altar rituals").push("altarRituals");
+            verdantAltarPowerPerSpiritus = builder
+                .comment(
+                    "Altar power the Ritual of the Verdant Altar creates from each point of Raw Spiritus",
+                    "Keep this below the Withered Altar's powerPerSpiritus, or the two rituals can be chained for free Spiritus."
+                )
+                .defineInRange("verdantPowerPerSpiritus", 50, 1, 100000);
+            verdantAltarSpiritusPerCycle = builder
+                .comment("Most Raw Spiritus the Ritual of the Verdant Altar burns per cycle")
+                .defineInRange("verdantSpiritusPerCycle", 2.0, 0.01, 10000.0);
+            witheredAltarPowerPerSpiritus = builder
+                .comment("Altar power the Ritual of the Withered Altar spends to create each point of Raw Spiritus")
+                .defineInRange("witheredPowerPerSpiritus", 200, 1, 100000);
+            witheredAltarSpiritusPerCycle = builder
+                .comment("Most Raw Spiritus the Ritual of the Withered Altar creates per cycle")
+                .defineInRange("witheredSpiritusPerCycle", 1.0, 0.01, 10000.0);
+            builder.pop();
+
+            builder.comment("Curse of Thin Blood").push("thinBlood");
+            thinBloodExtraCostPercent = builder
+                .comment("Extra EV, as a percentage, that the victim's network loses whenever EV is spent from it")
+                .defineInRange("extraCostPercent", 50, 0, 1000);
+            builder.pop();
+
+            builder.comment("Sigil of Sympathy").push("sympathy");
+            sympathyRange = builder
+                .comment("Furthest distance in blocks to the taglocked target. The target must be in the same dimension.")
+                .defineInRange("range", 256, 1, 10000);
+            sympathyCostMultiplier = builder
+                .comment("Multiplier on the normal EV cost of the sigil being cast through the taglock")
+                .defineInRange("costMultiplier", 2.0, 0.0, 100.0);
+            sympathyAffectsPlayers = builder
+                .comment(
+                    "Allow harmful sigils to be cast on taglocked players",
+                    "PvP must also be enabled on the server, and the target must be somewhere the caster may build"
+                )
+                .define("affectsPlayers", false);
+            builder.pop();
+
+            builder.pop();
+        }
+    }
+
     public static General general;
     public static Rituals rituals;
     public static Sigils sigils;
@@ -1053,6 +1162,7 @@ public class AnimusConfig {
     public static SanguineRectifier sanguineRectifier;
     public static SanguineDynamo sanguineDynamo;
     public static IronsArtifice ironsArtifice;
+    public static Witchery witchery;
 
     static {
         BUILDER.comment("Animus Configuration").push("animusnv");
@@ -1069,6 +1179,7 @@ public class AnimusConfig {
         sanguineRectifier = new SanguineRectifier(BUILDER);
         sanguineDynamo = new SanguineDynamo(BUILDER);
         ironsArtifice = new IronsArtifice(BUILDER);
+        witchery = new Witchery(BUILDER);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

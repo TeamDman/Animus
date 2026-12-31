@@ -14,6 +14,9 @@
     "id": "minecraft:white_bed"
   },
   "id": "animusnv:rituals/serenity",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.serenity.name",
   "sort_number": 6,
   "x": -7,

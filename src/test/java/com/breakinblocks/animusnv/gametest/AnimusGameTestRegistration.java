@@ -53,6 +53,7 @@ public class AnimusGameTestRegistration {
         registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusSourceTests");
         registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusSpellTests");
         registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusArtificeTests");
+        registerOptional(r, "com.breakinblocks.animusnv.gametest.AnimusWitcheryTests");
     }
 
     private static void registerOptional(AnimusTestRegistrar r, String className) {

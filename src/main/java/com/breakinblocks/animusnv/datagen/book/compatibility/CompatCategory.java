@@ -19,7 +19,9 @@ public class CompatCategory extends CategoryProvider {
         return new String[]{
                 "__a_b_c_d__",
                 "__e_f_g_h__",
-                "__i_j_k____"
+                "__i_j_k_l__",
+                "__m_n_o_p__",
+                "__q________"
         };
     }
 
@@ -52,6 +54,18 @@ public class CompatCategory extends CategoryProvider {
                 .withCondition(BookModLoadedConditionModel.create().withModId("evilcraft")));
         var artificeModifiers = this.add(new ArtificeModifiersEntry(this).generate('k')
                 .withCondition(BookModLoadedConditionModel.create().withModId("irons_artifice")));
+        var crucibleRectifier = this.add(new CrucibleRectifierEntry(this).generate('l')
+                .withCondition(BookModLoadedConditionModel.create().withModId("witchery")));
+        var vampiricVitaemancy = this.add(new VampiricVitaemancyEntry(this).generate('m')
+                .withCondition(BookModLoadedConditionModel.create().withModId("witchery")));
+        var altarExchange = this.add(new AltarExchangeEntry(this).generate('n')
+                .withCondition(BookModLoadedConditionModel.create().withModId("witchery")));
+        var severedHexes = this.add(new SeveredHexesEntry(this).generate('o')
+                .withCondition(BookModLoadedConditionModel.create().withModId("witchery")));
+        var thinBlood = this.add(new ThinBloodEntry(this).generate('p')
+                .withCondition(BookModLoadedConditionModel.create().withModId("witchery")));
+        var sympathy = this.add(new SigilSympathyEntry(this).generate('q')
+                .withCondition(BookModLoadedConditionModel.create().withModId("witchery")));
     }
 
     @Override

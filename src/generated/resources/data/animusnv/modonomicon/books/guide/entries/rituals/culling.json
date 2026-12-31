@@ -14,6 +14,9 @@
     "id": "minecraft:wither_skeleton_skull"
   },
   "id": "animusnv:rituals/culling",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.culling.name",
   "sort_number": 13,
   "x": -3,

@@ -14,6 +14,9 @@
     "id": "animusnv:hand_of_death"
   },
   "id": "animusnv:items/hand_of_death",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.items.hand_of_death.name",
   "sort_number": 10,
   "x": 1,

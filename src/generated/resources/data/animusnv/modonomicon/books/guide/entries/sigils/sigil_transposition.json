@@ -14,6 +14,9 @@
     "id": "animusnv:sigil_transposition"
   },
   "id": "animusnv:sigils/sigil_transposition",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.sigils.sigil_transposition.name",
   "sort_number": 13,
   "x": 2,

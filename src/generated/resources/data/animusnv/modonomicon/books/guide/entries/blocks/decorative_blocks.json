@@ -14,6 +14,9 @@
     "id": "animusnv:blood_wood_planks"
   },
   "id": "animusnv:blocks/decorative_blocks",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.blocks.decorative_blocks.name",
   "sort_number": 6,
   "x": 1,

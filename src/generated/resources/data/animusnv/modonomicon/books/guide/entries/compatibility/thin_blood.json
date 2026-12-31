@@ -1,0 +1,31 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "animusnv:compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "witchery",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "witchery"
+      ]
+    }
+  },
+  "description": "book.animusnv.guide.compatibility.thin_blood.description",
+  "icon": {
+    "id": "minecraft:ghast_tear"
+  },
+  "id": "animusnv:compatibility/thin_blood",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.animusnv.guide.compatibility.thin_blood.name",
+  "sort_number": 15,
+  "x": 3,
+  "y": 1
+}

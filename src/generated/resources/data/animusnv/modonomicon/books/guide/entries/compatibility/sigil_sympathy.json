@@ -1,0 +1,31 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "animusnv:compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "witchery",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "witchery"
+      ]
+    }
+  },
+  "description": "book.animusnv.guide.compatibility.sigil_sympathy.description",
+  "icon": {
+    "id": "minecraft:string"
+  },
+  "id": "animusnv:compatibility/sigil_sympathy",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.animusnv.guide.compatibility.sigil_sympathy.name",
+  "sort_number": 16,
+  "x": -3,
+  "y": 2
+}

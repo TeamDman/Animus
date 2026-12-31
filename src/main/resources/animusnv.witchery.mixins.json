@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.breakinblocks.animusnv.mixin.witchery",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AnimaMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

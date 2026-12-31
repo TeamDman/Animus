@@ -14,6 +14,9 @@
     "id": "minecraft:water_bucket"
   },
   "id": "animusnv:rituals/relentless_tides",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.rituals.relentless_tides.name",
   "sort_number": 9,
   "x": -1,

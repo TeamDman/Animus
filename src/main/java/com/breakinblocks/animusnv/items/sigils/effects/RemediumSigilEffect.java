@@ -4,8 +4,10 @@ import com.mojang.serialization.MapCodec;
 import com.breakinblocks.animusnv.util.SigilStateTracker;
 import net.minecraft.core.Holder;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -15,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public record RemediumSigilEffect() implements ISigilEffect {
+public record RemediumSigilEffect() implements ISigilEffect, ISympatheticSigilEffect {
     public static final MapCodec<RemediumSigilEffect> CODEC = MapCodec.unit(RemediumSigilEffect::new);
 
     private static final SigilStateTracker TRACKER = new SigilStateTracker("remedium");
@@ -43,8 +45,26 @@ public record RemediumSigilEffect() implements ISigilEffect {
             return;
         }
 
+        if (!cleanse(player)) {
+            return;
+        }
+
+        TRACKER.updateTime(player.getUUID(), currentTime);
+    }
+
+    @Override
+    public boolean castThroughTaglock(ServerLevel level, Player caster, LivingEntity target) {
+        return cleanse(target);
+    }
+
+    @Override
+    public boolean isHarmful() {
+        return false;
+    }
+
+    private static boolean cleanse(LivingEntity target) {
         List<Holder<MobEffect>> negativeEffects = new ArrayList<>();
-        for (MobEffectInstance effectInstance : player.getActiveEffects()) {
+        for (MobEffectInstance effectInstance : target.getActiveEffects()) {
             Holder<MobEffect> effect = effectInstance.getEffect();
             if (!effect.value().isBeneficial()) {
                 negativeEffects.add(effect);
@@ -52,14 +72,14 @@ public record RemediumSigilEffect() implements ISigilEffect {
         }
 
         if (negativeEffects.isEmpty()) {
-            return;
+            return false;
         }
 
         for (Holder<MobEffect> effect : negativeEffects) {
-            player.removeEffect(effect);
+            target.removeEffect(effect);
         }
 
-        TRACKER.updateTime(player.getUUID(), currentTime);
+        return true;
     }
 
     @Override

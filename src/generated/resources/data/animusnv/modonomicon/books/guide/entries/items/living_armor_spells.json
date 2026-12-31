@@ -14,6 +14,9 @@
     "id": "minecraft:diamond_chestplate"
   },
   "id": "animusnv:items/living_armor_spells",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.animusnv.guide.items.living_armor_spells.name",
   "sort_number": 8,
   "x": -3,

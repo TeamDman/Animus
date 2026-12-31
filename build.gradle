@@ -96,12 +96,19 @@ def compatSources = [
                 'com/breakinblocks/animusnv/compat/IronsArtificeCompatLoader.java',
                 'com/breakinblocks/animusnv/mixin/ironsartifice/**',
         ]],
+        witchery   : ['animus_compat_witchery', [
+                'com/breakinblocks/animusnv/compat/witchery/**',
+                'com/breakinblocks/animusnv/compat/WitcheryCompat.java',
+                'com/breakinblocks/animusnv/compat/WitcheryCompatLoader.java',
+                'com/breakinblocks/animusnv/mixin/witchery/**',
+        ]],
 ]
 
 def compatTestSources = [
         arsnouveau : ['com/breakinblocks/animusnv/gametest/AnimusSourceTests.java'],
         ironsspells: ['com/breakinblocks/animusnv/gametest/AnimusSpellTests.java'],
         ironsartifice: ['com/breakinblocks/animusnv/gametest/AnimusArtificeTests.java'],
+        witchery   : ['com/breakinblocks/animusnv/gametest/AnimusWitcheryTests.java'],
 ]
 
 def disabledCompat = compatSources.findAll { _, spec -> !project.findProperty(spec[0]).toBoolean() }
@@ -209,6 +216,12 @@ dependencies {
     compileOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
     runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
     runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
+
+    compileOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
+    runtimeOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
+    compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
+    runtimeOnly "maven.modrinth:kotlin-for-forge:${kotlinforforge_version}"
+    runtimeOnly "maven.modrinth:lithostitched:${lithostitched_version}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -282,7 +295,7 @@ publishMods {
         clientRequired = true
         serverRequired = true
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice")
+        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
     }
 
     modrinth {
@@ -290,7 +303,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice")
+        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
     }
 }
 

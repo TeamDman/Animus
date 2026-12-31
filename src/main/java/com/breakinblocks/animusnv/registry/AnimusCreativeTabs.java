@@ -47,6 +47,12 @@ public class AnimusCreativeTabs {
         "vengeance_bullet_modifier"
     };
 
+    private static final String[] WITCHERY_COMPAT_ITEMS = {
+        "crucible_rectifier",
+        "sigil_crimson_thirst",
+        "sigil_sympathy"
+    };
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ANIMUS_TAB = CREATIVE_TABS.register("animusnv_tab",
         () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + Constants.Mod.MODID))
@@ -98,6 +104,16 @@ public class AnimusCreativeTabs {
 
                 if (ModList.get().isLoaded("irons_artifice") && ModList.get().isLoaded("evilcraft")) {
                     for (String itemName : IRONS_ARTIFICE_EVILCRAFT_COMPAT_ITEMS) {
+                        Item item = BuiltInRegistries.ITEM.getValue(
+                            Identifier.fromNamespaceAndPath(Constants.Mod.MODID, itemName));
+                        if (item != null && item != Items.AIR) {
+                            output.accept(new ItemStack(item));
+                        }
+                    }
+                }
+
+                if (ModList.get().isLoaded("witchery")) {
+                    for (String itemName : WITCHERY_COMPAT_ITEMS) {
                         Item item = BuiltInRegistries.ITEM.getValue(
                             Identifier.fromNamespaceAndPath(Constants.Mod.MODID, itemName));
                         if (item != null && item != Items.AIR) {

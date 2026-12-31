@@ -1,3 +1,16 @@
 {
-  "values": []
+  "values": [
+    {
+      "id": "witchery:sleeping_player",
+      "required": false
+    },
+    {
+      "id": "witchery:soul_shell_player",
+      "required": false
+    },
+    {
+      "id": "witchery:elle",
+      "required": false
+    }
+  ]
 }
