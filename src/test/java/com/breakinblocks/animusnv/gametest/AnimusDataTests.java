@@ -5,6 +5,8 @@ import com.breakinblocks.animusnv.advancements.AnimusCriteriaTriggers;
 import com.breakinblocks.animusnv.advancements.AltarTierTrigger;
 import com.breakinblocks.animusnv.registry.AnimusCreativeTabs;
 import com.breakinblocks.animusnv.registry.AnimusItems;
+import com.breakinblocks.neovitae.common.datamap.NVDataMaps;
+import com.breakinblocks.neovitae.ritual.RitualRegistry;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriterionTrigger;
@@ -51,6 +53,18 @@ public class AnimusDataTests {
         var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
         helper.assertTrue((table != LootTable.EMPTY) == BuiltInRegistries.ITEM.containsKey(id),
                 "rectifier loot table loads exactly when its item exists");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void every_imperfect_ritual_has_stats(GameTestHelper helper) {
+        var rituals = helper.getLevel().registryAccess().registryOrThrow(RitualRegistry.IMPERFECT_RITUAL_REGISTRY_KEY);
+        var keys = rituals.registryKeySet().stream()
+                .filter(key -> key.location().getNamespace().equals(Constants.Mod.MODID)).toList();
+        helper.assertTrue(keys.size() >= 8, "imperfect rituals are registered");
+        for (var key : keys) {
+            helper.assertTrue(rituals.getData(NVDataMaps.IMPERFECT_RITUAL_STATS, key) != null, "stats load for " + key.location());
+        }
         helper.succeed();
     }
 
