@@ -19,9 +19,13 @@ import dev.traverse.sporebound.cultivation.ColonyBlock;
 import dev.traverse.sporebound.cultivation.ColonyEntity;
 import dev.traverse.sporebound.cultivation.ColonyGrowth;
 import dev.traverse.sporebound.cultivation.CrossbreedingRecipe;
+import dev.traverse.sporebound.processing.BasinEntity;
+import dev.traverse.sporebound.processing.DryingRecipe;
 import dev.traverse.sporebound.processing.InfusingRecipe;
 import dev.traverse.sporebound.rune.InscribingRecipe;
 import dev.traverse.sporebound.rune.Rune;
+import dev.traverse.sporebound.spell.Imbued;
+import dev.traverse.sporebound.spell.Modifier;
 import dev.traverse.sporebound.spell.Spell;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +37,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.levelgen.feature.AbstractHugeMushroomFeature;
@@ -47,6 +52,9 @@ public final class SporeboundTests {
         r.add("mycelial_rune_grows_mushrooms", SporeboundTests::mushrooms);
         r.add("bloodcap_fuel_and_snare", SporeboundTests::fuelAndSnare);
         r.add("bloodcap_spores_keep_their_stats", SporeboundTests::spores);
+        r.add("bloodcap_gain_raises_sacrifice_yield", SporeboundTests::breedingBonus);
+        r.add("sanguine_modifier_strengthens_spells", SporeboundTests::sanguine);
+        r.add("bloodcap_drying_and_forge_heat", SporeboundTests::dryingAndHeat);
     }
 
     private static Recipe<?> recipe(GameTestHelper h, String name) {
@@ -78,6 +86,69 @@ public final class SporeboundTests {
         }
         recipe(h, "reagent_growth");
         recipe(h, "bloodcap_powder");
+        h.succeed();
+    }
+
+    private static void breedingBonus(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(pos, NVBlocks.ARA_VITAE.block().get().defaultBlockState());
+        var altar = (AraVitaeTile) level.getBlockEntity(pos);
+        BlockPos slot = null;
+        for (var component : NVMultiblock.TIER_LIST[1].components()) {
+            if (component.isUpgrade()) {
+                slot = pos.offset(component.pos());
+                break;
+            }
+        }
+        level.setBlockAndUpdate(slot, BuiltInRegistries.BLOCK.getValue(Constants.rl("mycelial_rune")).defaultBlockState());
+        var plant = slot.above();
+        var colony = (ColonyBlock) BuiltInRegistries.BLOCK.getValue(Constants.rl("bloodcap_colony"));
+        h.assertTrue(colony.plant(level, plant, new SporeStats(0, 5, 0), true), "Bloodcaps plant on the rune");
+        assertSacrificeBonus(h, altar, pos, 0.10f, "A young colony adds nothing");
+        level.setBlockAndUpdate(plant, colony.defaultBlockState().setValue(ColonyBlock.AGE, 3));
+        assertSacrificeBonus(h, altar, pos, 0.15f, "Five Gain adds 5%");
+        ColonyBlock.pick(level, plant, null);
+        assertSacrificeBonus(h, altar, pos, 0.10f, "Picking the colony removes the bonus");
+        level.removeBlock(plant, false);
+        var other = (ColonyBlock) BuiltInRegistries.BLOCK.getValue(Identifier.parse("sporebound:rotcap_colony"));
+        h.assertTrue(other.plant(level, plant, new SporeStats(0, 5, 0), true), "Rotcaps plant on the rune");
+        level.setBlockAndUpdate(plant, other.defaultBlockState().setValue(ColonyBlock.AGE, 3));
+        assertSacrificeBonus(h, altar, pos, 0.10f, "Other mushrooms add nothing");
+        h.succeed();
+    }
+
+    private static void assertSacrificeBonus(GameTestHelper h, AraVitaeTile altar, BlockPos pos, float expected, String message) {
+        var scan = AltarUtil.scanForRunes(1, h.getLevel(), pos);
+        altar.calculateStats(scan.runeCounts(), scan.runeInstances());
+        h.assertTrue(Math.abs(altar.getSacrificeBonus() - expected) < 0.0001f, message + ", got " + altar.getSacrificeBonus());
+    }
+
+    private static void sanguine(GameTestHelper h) {
+        var level = h.getLevel();
+        var id = Constants.rl("sanguine");
+        var modifier = Modifier.find(level.registryAccess(), id);
+        h.assertTrue(modifier != null && modifier.harm() == 10 && modifier.fuelMultiplier() == 3, "Sanguine modifier loads");
+        var inscribing = (InscribingRecipe) recipe(h, "sanguine_rune");
+        var input = new InscribingRecipe.Input(stack("sporebound:blank_rune"), List.of(stack("neovitae:tabula_robur"),
+                stack("animusnv:blood_apple"), stack("animusnv:bloodcap_powder"), stack("animusnv:bloodcap_powder")));
+        h.assertTrue(inscribing.matches(input, level) && Rune.of(inscribing.assemble(input)).modifier()
+                .filter(id::equals).isPresent(), "Inscribing yields the Sanguine rune");
+        var ready = new Imbued(Constants.rl("spiritus_snare"), List.of(id)).ready(level.registryAccess());
+        h.assertTrue(ready != null && ready.cost() == 6 && ready.harm() == 10, "Sanguine triples cost and adds ten damage");
+        h.succeed();
+    }
+
+    private static void dryingAndHeat(GameTestHelper h) {
+        var level = h.getLevel();
+        var drying = (DryingRecipe) recipe(h, "dried_bloodcap");
+        var input = new SingleRecipeInput(stack("animusnv:bloodcap"));
+        h.assertTrue(drying.matches(input, level) && drying.assemble(input).is(stack("animusnv:dried_bloodcap").getItem()),
+                "A Bloodcap dries into a Dried Bloodcap");
+        var pos = h.absolutePos(new BlockPos(2, 2, 2));
+        h.assertTrue(!BasinEntity.heatedFromBelow(level, pos.above()), "No heat without a source");
+        level.setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.getValue(Identifier.parse("neovitae:hellfire_forge")).defaultBlockState());
+        h.assertTrue(BasinEntity.heatedFromBelow(level, pos.above()), "The Hellfire Forge heats the block above");
         h.succeed();
     }
 
@@ -183,8 +254,15 @@ public final class SporeboundTests {
         var hit = new EntityHitResult(target);
         h.assertTrue(spell.cost() == 2 && spell.effect().canAffect(level, caster, hit), "Native staff spell accepts a living target");
         h.assertTrue(!spell.effect().canAffect(level, caster, new EntityHitResult(caster)), "Snare ignores the caster");
-        h.assertTrue(!spell.effect().canAffectSelf(level, caster, spell.palette(), false)
-                && !spell.effect().canAffectSelf(level, caster, spell.palette(), true), "Self modifier cannot snare the caster");
+        h.assertTrue(spell.effect().canAffectSelf(level, caster, spell.palette(), false), "Self modifier can ward the caster");
+        spell.effect().affectSelf(level, caster, spell.palette(), false);
+        var ward = caster.getEffect(NVMobEffects.HARD_CLOAK);
+        h.assertTrue(ward != null && ward.getDuration() == 600 && !caster.hasEffect(NVMobEffects.SPIRITUS_SNARE),
+                "Self cast grants Hard Cloak without snaring the caster");
+        h.assertTrue(!spell.effect().canAffectSelf(level, caster, spell.palette(), false), "A fresh ward is not recast");
+        h.assertTrue(spell.effect().canAffectSelf(level, caster, spell.palette(), true), "Expansive can extend the ward");
+        spell.effect().affectSelf(level, caster, spell.palette(), true);
+        h.assertTrue(caster.getEffect(NVMobEffects.HARD_CLOAK).getDuration() == 1800, "Expansive ward lasts longer");
         spell.effect().affect(level, caster, hit, spell.palette());
         var effect = target.getEffect(NVMobEffects.SPIRITUS_SNARE);
         h.assertTrue(effect != null && effect.getDuration() == 60 && effect.getAmplifier() == 0, "Target receives Spiritus Snare I");

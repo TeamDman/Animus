@@ -13,6 +13,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 public final class SpiritusSnareSpell implements SpellEffect {
+    private static final int WARD_TICKS = 600;
+    private static final int LASTING_WARD_TICKS = 1800;
     public static final MapCodec<SpiritusSnareSpell> CODEC = MapCodec.unit(SpiritusSnareSpell::new);
 
     @Override
@@ -37,10 +39,17 @@ public final class SpiritusSnareSpell implements SpellEffect {
 
     @Override
     public boolean canAffectSelf(Level level, Player player, SporePalette palette, boolean lasting) {
-        return false;
+        MobEffectInstance ward = player.getEffect(NVMobEffects.HARD_CLOAK);
+        return ward == null || ward.getAmplifier() == 0 && !ward.isInfiniteDuration()
+                && ward.getDuration() <= wardTicks(lasting) / 2;
     }
 
     @Override
     public void affectSelf(ServerLevel level, Player player, SporePalette palette, boolean lasting) {
+        player.addEffect(new MobEffectInstance(NVMobEffects.HARD_CLOAK, wardTicks(lasting), 0, false, false, true), player);
+    }
+
+    private static int wardTicks(boolean lasting) {
+        return lasting ? LASTING_WARD_TICKS : WARD_TICKS;
     }
 }

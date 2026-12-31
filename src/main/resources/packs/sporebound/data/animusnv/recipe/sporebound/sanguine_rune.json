@@ -1,0 +1,19 @@
+{
+  "type": "sporebound:inscribing",
+  "base": "sporebound:blank_rune",
+  "reagents": [
+    "animusnv:bloodcap_powder",
+    "animusnv:bloodcap_powder",
+    "animusnv:blood_apple",
+    "neovitae:tabula_robur"
+  ],
+  "result": {
+    "id": "sporebound:rune",
+    "components": {
+      "sporebound:rune": {
+        "modifier": "animusnv:sanguine"
+      }
+    }
+  },
+  "ticks": 200
+}

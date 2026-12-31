@@ -1,0 +1,7 @@
+{
+  "type": "sporebound:drying",
+  "ingredient": "animusnv:bloodcap",
+  "result": "animusnv:dried_bloodcap",
+  "ticks": 1200,
+  "heated_ticks": 600
+}

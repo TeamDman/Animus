@@ -1,10 +1,12 @@
 package com.breakinblocks.animusnv.compat;
 
 import com.breakinblocks.animusnv.Constants;
+import com.breakinblocks.animusnv.compat.sporebound.MycelialRuneBonus;
 import com.breakinblocks.animusnv.compat.sporebound.SpiritusSnareSpell;
 import com.breakinblocks.animusnv.registry.AnimusCreativeTabs;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.altar.rune.EnumAltarRuneType;
+import com.breakinblocks.neovitae.api.event.AltarRuneEvent;
 import com.mojang.serialization.MapCodec;
 import dev.traverse.sporebound.api.SpellEffect;
 import dev.traverse.sporebound.breeding.SporeItem;
@@ -18,12 +20,18 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -44,6 +52,10 @@ public final class SporeboundCompat {
         ITEMS.registerSimpleItem("bloodcap");
         ITEMS.registerItem("bloodcap_spores", SporeItem::new, SporeboundCompat::withSporeStats);
         ITEMS.registerSimpleItem("bloodcap_powder");
+        ITEMS.registerItem("dried_bloodcap", Item::new, properties -> properties.food(
+                new FoodProperties(3, 0.9f, false),
+                Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(
+                        new MobEffectInstance(MobEffects.REGENERATION, 100, 0))).build()));
         ITEMS.registerSimpleItem("concentrated_spores");
         ITEMS.registerSimpleBlockItem("mycelial_rune", RUNE);
         SPELLS.register("spiritus_snare", () -> SpiritusSnareSpell.CODEC);
@@ -54,6 +66,8 @@ public final class SporeboundCompat {
         bus.addListener(SporeboundCompat::commonSetup);
         bus.addListener(SporeboundCompat::addColonyBlock);
         bus.addListener(SporeboundCompat::populateTab);
+        NeoForge.EVENT_BUS.addListener((AltarRuneEvent.CalculateStats event) ->
+                MycelialRuneBonus.apply(event, RUNE.get(), COLONY.get()));
     }
 
     @SuppressWarnings("unchecked")

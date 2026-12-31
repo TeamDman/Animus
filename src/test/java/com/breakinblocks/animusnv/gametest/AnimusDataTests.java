@@ -84,6 +84,8 @@ public final class AnimusDataTests {
             assertDustElements(helper, elements, "blood_wood_stripped", "trees", "life");
             if (ModList.get().isLoaded("sporebound")) {
                 assertDustElements(helper, elements, "bloodcap", "fungus", "life");
+                assertDustElements(helper, elements, "bloodcap_spores", "fungus", "life");
+                assertDustElements(helper, elements, "dried_bloodcap", "fungus", "life");
                 assertDustElements(helper, elements, "mycelial_rune", "fungus", "order");
             }
         }

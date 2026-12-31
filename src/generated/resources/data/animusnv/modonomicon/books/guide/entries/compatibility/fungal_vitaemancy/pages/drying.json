@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "drying",
+  "show_title_separator": true,
+  "sort_number": 6,
+  "text": "book.animusnv.guide.compatibility.fungal_vitaemancy.drying.text",
+  "title": "book.animusnv.guide.compatibility.fungal_vitaemancy.drying.title"
+}
