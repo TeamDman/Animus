@@ -105,7 +105,7 @@ dependencies {
     runtimeOnly "curse.maven:modonomicon-538392:7771524"
 
     compileOnly "curse.maven:jei-238222:${jei_cursemaven_id}"
-    runtimeOnly "curse.maven:jei-238222:${jei_cursemaven_id}"
+    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:${jei_runtime_version}"
 
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
@@ -155,6 +155,9 @@ dependencies {
     compileOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
     runtimeOnly "maven.modrinth:irons-artifice:${irons_artifice_version}"
     runtimeOnly "maven.modrinth:irons-lib:${irons_lib_version}"
+
+    compileOnly "curse.maven:thaumaturge-1628024:${thaumaturge_cursemaven_id}"
+    runtimeOnly "curse.maven:thaumaturge-1628024:${thaumaturge_cursemaven_id}"
 
     compileOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
     runtimeOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
@@ -234,7 +237,7 @@ publishMods {
         clientRequired = true
         serverRequired = true
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
+        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "thaumaturge")
     }
 
     modrinth {
@@ -242,7 +245,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
+        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "thaumaturge")
     }
 }
 

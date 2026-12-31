@@ -1,0 +1,54 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "thaumaturge"
+  },
+  "description": "book.animusnv.guide.compatibility.sentient_thaumaturgy.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:spyglass"
+  },
+  "name": "book.animusnv.guide.compatibility.sentient_thaumaturgy.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.sentient_thaumaturgy.revealing.text",
+      "title": "book.animusnv.guide.compatibility.sentient_thaumaturgy.revealing.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.sentient_thaumaturgy.conduit.text",
+      "title": "book.animusnv.guide.compatibility.sentient_thaumaturgy.conduit.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.sentient_thaumaturgy.ward.text",
+      "title": "book.animusnv.guide.compatibility.sentient_thaumaturgy.ward.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 19,
+  "x": 3,
+  "y": 1
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "animusnv:item/staff_rod_blood_wood"
+  }
+}

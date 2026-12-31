@@ -1,0 +1,348 @@
+{
+  "values": {
+    "neovitae:daemonium_ignis": {
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_corrodis": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_cruoris": {
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_glaciaris": {
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_pestis": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_voraxis": {
+      "value": [
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_doloris": {
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_fervidis": {
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_animaris": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 25
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:daemonium_rancoris": {
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:slime_vitae": {
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:blood_shield": {
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:necromancy_summon": {
+      "value": [
+        {
+          "aspect": "thaumaturge:exanimis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:necromancy_summon_husk": {
+      "value": [
+        {
+          "aspect": "thaumaturge:exanimis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:necromancy_summon_skeleton": {
+      "value": [
+        {
+          "aspect": "thaumaturge:exanimis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:necromancy_summon_stray": {
+      "value": [
+        {
+          "aspect": "thaumaturge:exanimis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    }
+  }
+}

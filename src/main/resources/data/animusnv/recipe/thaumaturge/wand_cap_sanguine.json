@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_cap_thaumium_inert"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "neovitae:tabula_robur"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "neovitae:weak_blood_shard"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "animusnv:vitae_wand_cap"
+  },
+  "result": {
+    "count": 1,
+    "id": "animusnv:wand_cap_sanguine"
+  }
+}

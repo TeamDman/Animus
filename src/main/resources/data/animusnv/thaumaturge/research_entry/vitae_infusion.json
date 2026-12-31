@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "animusnv:vitaemancy",
+  "name": "research.animusnv.vitae_infusion.title",
+  "parents": [
+    "animusnv:vitae_basics",
+    "thaumaturge:infusion"
+  ],
+  "column": 2,
+  "row": 1,
+  "icons": [
+    "neovitae:rune_blank"
+  ],
+  "stages": [
+    {
+      "text": "research.animusnv.vitae_infusion.stage_0"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

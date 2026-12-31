@@ -1,0 +1,54 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "thaumaturge"
+  },
+  "description": "book.animusnv.guide.compatibility.vitae_infusion.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:gold_block"
+  },
+  "name": "book.animusnv.guide.compatibility.vitae_infusion.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.vitae_infusion.stabilise.text",
+      "title": "book.animusnv.guide.compatibility.vitae_infusion.stabilise.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.vitae_infusion.recipes.text",
+      "title": "book.animusnv.guide.compatibility.vitae_infusion.recipes.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.vitae_infusion.golem.text",
+      "title": "book.animusnv.guide.compatibility.vitae_infusion.golem.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 21,
+  "x": -1,
+  "y": 2
+}

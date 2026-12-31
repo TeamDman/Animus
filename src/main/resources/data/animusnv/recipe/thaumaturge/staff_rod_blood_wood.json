@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [],
+  "key": {
+    "R": {
+      "item": "animusnv:wand_rod_blood_wood"
+    },
+    "S": {
+      "item": "thaumaturge:primal_charm"
+    }
+  },
+  "pattern": [
+    "  S",
+    " R ",
+    "R  "
+  ],
+  "research": {
+    "entry": "animusnv:vitae_wand_rod"
+  },
+  "result": {
+    "count": 1,
+    "id": "animusnv:staff_rod_blood_wood"
+  },
+  "vis": 24
+}

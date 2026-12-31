@@ -20,7 +20,8 @@ public class CompatCategory extends CategoryProvider {
                 "__e_f_g_h__",
                 "__i_j_k_l__",
                 "__m_n_o_p__",
-                "__q________"
+                "__q_r_s_t__",
+                "__u_v______"
         };
     }
 
@@ -48,6 +49,11 @@ public class CompatCategory extends CategoryProvider {
         var severedHexes = this.add(new SeveredHexesEntry(this).generate('o'));
         var thinBlood = this.add(new ThinBloodEntry(this).generate('p'));
         var sympathy = this.add(new SigilSympathyEntry(this).generate('q'));
+        var auraRituals = this.add(new AuraRitualsEntry(this).generate('r'));
+        var cleansing = this.add(new CleansingEntry(this).generate('s'));
+        var sentientThaumaturgy = this.add(new SentientThaumaturgyEntry(this).generate('t'));
+        var bloodWand = this.add(new BloodWandEntry(this).generate('u'));
+        var vitaeInfusion = this.add(new VitaeInfusionEntry(this).generate('v'));
     }
 
     @Override

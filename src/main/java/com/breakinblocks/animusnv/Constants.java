@@ -407,6 +407,8 @@ public class Constants {
         public static final String VERDANT_ALTAR = "ritual_verdant_altar";
         public static final String WITHERED_ALTAR = "ritual_withered_altar";
         public static final String SEVERED_HEXES = "ritual_severed_hexes";
+        public static final String BLEEDING_AURA = "ritual_bleeding_aura";
+        public static final String CLEANSING = "ritual_cleansing";
 
         public static final String ENHANCEMENT = "ritual_enhancement";
         public static final String REDUCTION = "ritual_reduction";

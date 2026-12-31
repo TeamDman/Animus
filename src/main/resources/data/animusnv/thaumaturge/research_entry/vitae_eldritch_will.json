@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "animusnv:vitaemancy",
+  "name": "research.animusnv.vitae_eldritch_will.title",
+  "parents": [
+    "animusnv:vitae_bleeding_aura"
+  ],
+  "column": -4,
+  "row": -1,
+  "icons": [
+    "neovitae:spiritus_gem_petty"
+  ],
+  "stages": [
+    {
+      "text": "research.animusnv.vitae_eldritch_will.stage_0"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

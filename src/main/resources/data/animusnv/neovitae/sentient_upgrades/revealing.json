@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "effects": {},
+  "levels": {
+    "exp_to_level": {
+      "600": 1
+    },
+    "level_to_cost": {
+      "1": 10
+    }
+  }
+}

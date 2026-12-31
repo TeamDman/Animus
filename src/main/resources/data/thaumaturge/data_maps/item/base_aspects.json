@@ -1,0 +1,1844 @@
+{
+  "values": {
+    "animusnv:blood_wood": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:blood_wood_stripped": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 8
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:blood_leaves": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:blood_sapling": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:blood_core": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 25
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:blood_apple": {
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:mob_soul": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:antilife_bucket": {
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:living_terra_bucket": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:activation_crystal_fragile": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:key_binding": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:weak_blood_shard": {
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:raw_crystal_shard": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:raw_demonite": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:ingot_hellforged": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:animated_spiritus_bucket": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:base_spiritus_soul_raw": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 3
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:base_spiritus_soul_ruina": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 3
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:base_spiritus_soul_nihilum": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 3
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:base_spiritus_soul_vindicta": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 3
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:base_spiritus_soul_invictus": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 3
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:raw_spiritus_crystal": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_ruina_crystal": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_nihilum_crystal": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_vindicta_crystal": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_invictus_crystal": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_ruina_shard": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_nihilum_shard": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_vindicta_shard": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spiritus_invictus_shard": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:iron_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:iron_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:gold_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:gold_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:copper_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:copper_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:diamond_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:diamond_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:emerald_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:emerald_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:lapis_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:lapis_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:quartz_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:quartz_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:amethyst_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:auram",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:amethyst_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:auram",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:netherite_scrap_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:netherite_scrap_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:demonite_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:demonite_gravel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:amethyst_dust": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:auram",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:netherite_scrap_dust": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:hellforged_dust": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:corrupted_dust": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:corrupted_tiny_dust": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 2
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:prismatic_demonite": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:hellforged_parts": {
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:venomgland_sac": {
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:hollow_gut": {
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:gore_clotted_fang": {
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:tainted_flesh": {
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:ectoplasmic_residue": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:exanimis",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:cinder_heart_fragment": {
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:frozen_marrow_shard": {
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:permafrost_core": {
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 25
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:blight_marrow": {
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:blight_whetstone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:bottled_spite": {
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:revenant_plate": {
+      "value": [
+        {
+          "aspect": "thaumaturge:exanimis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:vitae_morsel": {
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:animus_mote": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:spirit_cache": {
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:weak_tau": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:strong_tau": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:tau_oil": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:primitive_crystalline_resonator": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:auram",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:air_ritual_stone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:water_ritual_stone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:fire_ritual_stone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:earth_ritual_stone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:tenebrae_ritual_stone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:deus_ritual_stone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:inverted_master_ritual_stone": {
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:blood_stained_glass_pane": {
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 1
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:simple_key": {
+      "value": [
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:standard_key": {
+      "value": [
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:mine_key": {
+      "value": [
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:mine_entrance_key": {
+      "value": [
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "neovitae:boss_key": {
+      "value": [
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 25
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:bloodwood_seed": {
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        }
+      ],
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "dynamictrees"
+        }
+      ]
+    }
+  }
+}

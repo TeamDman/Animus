@@ -1,0 +1,54 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "thaumaturge"
+  },
+  "description": "book.animusnv.guide.compatibility.blood_wand.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:stick"
+  },
+  "name": "book.animusnv.guide.compatibility.blood_wand.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_wand.rod.text",
+      "title": "book.animusnv.guide.compatibility.blood_wand.rod.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_wand.limits.text",
+      "title": "book.animusnv.guide.compatibility.blood_wand.limits.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_wand.cap.text",
+      "title": "book.animusnv.guide.compatibility.blood_wand.cap.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 20,
+  "x": -3,
+  "y": 2
+}

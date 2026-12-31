@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "animusnv:vitaemancy",
+  "name": "research.animusnv.vitae_wand_rod.title",
+  "parents": [
+    "animusnv:vitae_wand_cap",
+    "thaumaturge:rod_silverwood"
+  ],
+  "column": 4,
+  "row": -1,
+  "icons": [
+    "animusnv:wand_rod_blood_wood"
+  ],
+  "stages": [
+    {
+      "text": "research.animusnv.vitae_wand_rod.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.animusnv.vitae_wand_rod.stage_1",
+      "recipes": [
+        "animusnv:thaumaturge/wand_rod_blood_wood",
+        "animusnv:thaumaturge/staff_rod_blood_wood"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    }
+  ],
+  "complexity": 3
+}

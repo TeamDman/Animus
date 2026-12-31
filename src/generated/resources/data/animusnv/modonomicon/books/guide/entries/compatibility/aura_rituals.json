@@ -1,0 +1,65 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "thaumaturge"
+  },
+  "description": "book.animusnv.guide.compatibility.aura_rituals.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:amethyst_cluster"
+  },
+  "name": "book.animusnv.guide.compatibility.aura_rituals.name",
+  "pages": [
+    {
+      "type": "modonomicon:multiblock",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "multiblock_id": "neovitae:ritual/ritual_bleeding_aura",
+      "multiblock_name": "Ritual of the Bleeding Aura",
+      "show_visualize_button": true,
+      "text": "book.animusnv.guide.compatibility.aura_rituals.multiblock_ritual_bleeding_aura.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.aura_rituals.bleeding.text",
+      "title": "book.animusnv.guide.compatibility.aura_rituals.bleeding.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:multiblock",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "multiblock_id": "neovitae:ritual/ritual_eldritch_will",
+      "multiblock_name": "Ritual of Eldritch Will",
+      "show_visualize_button": true,
+      "text": "book.animusnv.guide.compatibility.aura_rituals.multiblock_ritual_eldritch_will.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.aura_rituals.eldritch.text",
+      "title": "book.animusnv.guide.compatibility.aura_rituals.eldritch.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 17,
+  "x": -1,
+  "y": 1
+}

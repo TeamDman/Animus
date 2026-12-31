@@ -1,0 +1,54 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "thaumaturge"
+  },
+  "description": "book.animusnv.guide.compatibility.cleansing.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:glow_berries"
+  },
+  "name": "book.animusnv.guide.compatibility.cleansing.name",
+  "pages": [
+    {
+      "type": "modonomicon:multiblock",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "multiblock_id": "neovitae:ritual/ritual_cleansing",
+      "multiblock_name": "Ritual of Cleansing",
+      "show_visualize_button": true,
+      "text": "book.animusnv.guide.compatibility.cleansing.multiblock_ritual_cleansing.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.cleansing.intro.text",
+      "title": "book.animusnv.guide.compatibility.cleansing.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.cleansing.after.text",
+      "title": "book.animusnv.guide.compatibility.cleansing.after.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 18,
+  "x": 1,
+  "y": 1
+}

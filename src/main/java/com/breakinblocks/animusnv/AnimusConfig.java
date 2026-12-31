@@ -1045,6 +1045,97 @@ public class AnimusConfig {
         }
     }
 
+    public static class Thaumaturge {
+        public final ModConfigSpec.IntValue wandEvPerVis;
+        public final ModConfigSpec.IntValue wandRefillCentivisPerSecond;
+        public final ModConfigSpec.IntValue wardEvPerPoint;
+        public final ModConfigSpec.IntValue wardRechargeTicks;
+        public final ModConfigSpec.IntValue eldritchWillEvCost;
+        public final ModConfigSpec.DoubleValue eldritchWillFluxPerCycle;
+        public final ModConfigSpec.DoubleValue eldritchWillSpiritusPerFlux;
+        public final ModConfigSpec.IntValue eldritchWillChunkRadius;
+        public final ModConfigSpec.DoubleValue bleedingAuraVisPerCycle;
+        public final ModConfigSpec.IntValue bleedingAuraEvPerVis;
+        public final ModConfigSpec.DoubleValue bleedingAuraFluxPerVis;
+        public final ModConfigSpec.DoubleValue cleansingSpiritusPerSeed;
+        public final ModConfigSpec.DoubleValue cleansingSpiritusPerCycle;
+        public final ModConfigSpec.IntValue golemEvPerHealth;
+        public final ModConfigSpec.IntValue golemMaxEvPerKill;
+        public final ModConfigSpec.IntValue golemEvLimit;
+
+        public Thaumaturge(ModConfigSpec.Builder builder) {
+            builder.comment("Thaumaturge Integration").push("thaumaturge");
+
+            builder.comment("Blood Wood wand and staff").push("bloodWand");
+            wandEvPerVis = builder
+                .comment("EV spent for each point of vis, both when refilling and when a cast needs more vis than the wand holds")
+                .defineInRange("evPerVis", 50, 0, 100000);
+            wandRefillCentivisPerSecond = builder
+                .comment("Vis refilled each second while carried, in hundredths. 100 is one point of vis. Set to 0 to only spend EV when casting.")
+                .defineInRange("refillPerSecond", 100, 0, 100000);
+            builder.pop();
+
+            builder.comment("Runic Ward upgrade for Sentient Armor").push("runicWard");
+            wardEvPerPoint = builder
+                .comment("EV spent for each point of shielding restored")
+                .defineInRange("evPerPoint", 100, 0, 100000);
+            wardRechargeTicks = builder
+                .comment("Ticks between restored points. Recharging pauses for 4 seconds after taking damage.")
+                .defineInRange("rechargeTicks", 20, 1, 1200);
+            builder.pop();
+
+            builder.comment("Ritual of Eldritch Will").push("eldritchWill");
+            eldritchWillEvCost = builder
+                .comment("EV spent each cycle that drains flux")
+                .defineInRange("evPerCycle", 100, 0, 1000000);
+            eldritchWillFluxPerCycle = builder
+                .comment("Most flux drained each cycle")
+                .defineInRange("fluxPerCycle", 2.0, 0.01, 500.0);
+            eldritchWillSpiritusPerFlux = builder
+                .comment("Raw Spiritus gained for each point of flux")
+                .defineInRange("spiritusPerFlux", 1.0, 0.001, 100.0);
+            eldritchWillChunkRadius = builder
+                .comment("How many chunks out from the ritual flux is drained. 0 is only the ritual's own chunk, 1 is a 3x3 area.")
+                .defineInRange("chunkRadius", 1, 0, 1);
+            builder.pop();
+
+            builder.comment("Ritual of the Bleeding Aura").push("bleedingAura");
+            bleedingAuraVisPerCycle = builder
+                .comment("Most vis added to the chunk each cycle")
+                .defineInRange("visPerCycle", 1.0, 0.01, 500.0);
+            bleedingAuraEvPerVis = builder
+                .comment("EV spent for each point of vis")
+                .defineInRange("evPerVis", 200, 0, 1000000);
+            bleedingAuraFluxPerVis = builder
+                .comment("Flux added for each point of vis")
+                .defineInRange("fluxPerVis", 0.1, 0.0, 10.0);
+            builder.pop();
+
+            builder.comment("Ritual of Cleansing").push("cleansing");
+            cleansingSpiritusPerSeed = builder
+                .comment("Raw Spiritus spent to destroy a taint seed. A prime taint seed costs four times as much.")
+                .defineInRange("spiritusPerSeed", 20.0, 0.0, 10000.0);
+            cleansingSpiritusPerCycle = builder
+                .comment("Raw Spiritus spent each cycle while cleaning up leftover taint")
+                .defineInRange("spiritusPerCycle", 1.0, 0.0, 10000.0);
+            builder.pop();
+
+            builder.comment("Blood Wood golems").push("bloodGolem");
+            golemEvPerHealth = builder
+                .comment("EV given to the golem's owner for each point of max health of whatever it kills")
+                .defineInRange("evPerHealth", 5, 0, 10000);
+            golemMaxEvPerKill = builder
+                .comment("Most EV from a single kill")
+                .defineInRange("maxEvPerKill", 500, 0, 1000000);
+            golemEvLimit = builder
+                .comment("Golem kills stop adding EV once the owner's Anima holds this much")
+                .defineInRange("evLimit", 100000, 0, Integer.MAX_VALUE);
+            builder.pop();
+
+            builder.pop();
+        }
+    }
+
     public static class Witchery {
         public final ModConfigSpec.IntValue rectifierEvPerBlood;
         public final ModConfigSpec.DoubleValue rectifierBloodToEv;
@@ -1167,6 +1258,7 @@ public class AnimusConfig {
     public static SanguineDynamo sanguineDynamo;
     public static IronsArtifice ironsArtifice;
     public static Witchery witchery;
+    public static Thaumaturge thaumaturge;
 
     static {
         BUILDER.comment("Animus Configuration").push("animusnv");
@@ -1184,6 +1276,7 @@ public class AnimusConfig {
         sanguineDynamo = new SanguineDynamo(BUILDER);
         ironsArtifice = new IronsArtifice(BUILDER);
         witchery = new Witchery(BUILDER);
+        thaumaturge = new Thaumaturge(BUILDER);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

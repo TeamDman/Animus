@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#neovitae:altar/runes",
+      "required": false
+    }
+  ]
+}

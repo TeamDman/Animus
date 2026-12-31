@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "animusnv:vitaemancy",
+  "name": "research.animusnv.vitae_weapon.title",
+  "parents": [
+    "animusnv:vitae_infusion"
+  ],
+  "column": 4,
+  "row": 1,
+  "icons": [
+    "animusnv:hand_of_death"
+  ],
+  "stages": [
+    {
+      "text": "research.animusnv.vitae_weapon.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.animusnv.vitae_weapon.stage_1",
+      "recipes": [
+        "animusnv:thaumaturge/hand_of_death"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

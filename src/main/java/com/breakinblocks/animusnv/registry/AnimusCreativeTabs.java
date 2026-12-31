@@ -53,6 +53,12 @@ public class AnimusCreativeTabs {
         "sigil_sympathy"
     };
 
+    private static final String[] THAUMATURGE_COMPAT_ITEMS = {
+        "wand_rod_blood_wood",
+        "staff_rod_blood_wood",
+        "wand_cap_sanguine"
+    };
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ANIMUS_TAB = CREATIVE_TABS.register("animusnv_tab",
         () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + Constants.Mod.MODID))
@@ -114,6 +120,16 @@ public class AnimusCreativeTabs {
 
                 if (ModList.get().isLoaded("witchery")) {
                     for (String itemName : WITCHERY_COMPAT_ITEMS) {
+                        Item item = BuiltInRegistries.ITEM.get(
+                            ResourceLocation.fromNamespaceAndPath(Constants.Mod.MODID, itemName));
+                        if (item != null && item != Items.AIR) {
+                            output.accept(new ItemStack(item));
+                        }
+                    }
+                }
+
+                if (ModList.get().isLoaded("thaumaturge")) {
+                    for (String itemName : THAUMATURGE_COMPAT_ITEMS) {
                         Item item = BuiltInRegistries.ITEM.get(
                             ResourceLocation.fromNamespaceAndPath(Constants.Mod.MODID, itemName));
                         if (item != null && item != Items.AIR) {
