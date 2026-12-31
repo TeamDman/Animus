@@ -2,10 +2,16 @@
   "background_u_index": 0,
   "background_v_index": 0,
   "category": "sigils",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "irons_spellbooks"
+  },
   "description": "book.animusnv.guide.sigils.sigil_crimson_will.description",
   "hide_while_locked": false,
   "icon": {
-    "item": "animusnv:sigil_crimson_will"
+    "height": 16,
+    "texture": "animusnv:textures/item/sigil_crimson_will.png",
+    "width": 16
   },
   "name": "book.animusnv.guide.sigils.sigil_crimson_will.name",
   "pages": [
