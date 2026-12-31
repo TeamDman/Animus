@@ -1,0 +1,108 @@
+{
+  "values": {
+    "sporebound:embercap_colony": {
+      "mushroom": "sporebound:embercap",
+      "grows_on": [
+        "minecraft:coal_block",
+        "minecraft:magma_block",
+        "minecraft:netherrack",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4
+    },
+    "sporebound:red_mushroom_colony": {
+      "mushroom": "minecraft:red_mushroom",
+      "grows_on": [
+        "minecraft:mud",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4
+    },
+    "sporebound:brown_mushroom_colony": {
+      "mushroom": "minecraft:brown_mushroom",
+      "grows_on": [
+        "minecraft:mud",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4
+    },
+    "sporebound:rotcap_colony": {
+      "mushroom": "sporebound:rotcap",
+      "grows_on": [
+        "minecraft:podzol",
+        "minecraft:coarse_dirt",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4
+    },
+    "sporebound:stonegill_colony": {
+      "mushroom": "sporebound:stonegill",
+      "grows_on": [
+        "minecraft:clay",
+        "minecraft:cobblestone",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4
+    },
+    "sporebound:windcap_colony": {
+      "mushroom": "sporebound:windcap",
+      "grows_on": [
+        "minecraft:gravel",
+        "minecraft:white_wool",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4
+    },
+    "animusnv:bloodcap_colony": {
+      "mushroom": "animusnv:bloodcap",
+      "grows_on": [
+        "animusnv:blood_wood",
+        "animusnv:blood_wood_stripped",
+        "animusnv:mycelial_rune"
+      ],
+      "harvest": {
+        "min": 2,
+        "max": 3
+      },
+      "growth_chance": 1.0,
+      "spread_chance": 0.04,
+      "max_nearby": 4
+    }
+  }
+}

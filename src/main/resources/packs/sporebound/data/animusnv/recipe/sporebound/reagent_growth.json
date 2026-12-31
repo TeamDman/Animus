@@ -1,0 +1,15 @@
+{
+  "type": "neovitae:alchemytable",
+  "input": [
+    "sporebound:rotcap",
+    "animusnv:bloodcap",
+    "minecraft:sugar_cane",
+    "minecraft:sugar"
+  ],
+  "output": {
+    "id": "neovitae:reagent_growth"
+  },
+  "syphon": 2000,
+  "ticks": 200,
+  "upgradeLevel": 2
+}

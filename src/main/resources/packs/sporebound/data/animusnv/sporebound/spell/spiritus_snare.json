@@ -1,0 +1,12 @@
+{
+  "cost": 2,
+  "cooldown": 30,
+  "palette": {
+    "core": "#ffe6b2",
+    "glow": "#df4a60",
+    "deep": "#651635"
+  },
+  "effect": {
+    "type": "animusnv:spiritus_snare"
+  }
+}

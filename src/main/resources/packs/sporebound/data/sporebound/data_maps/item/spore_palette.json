@@ -1,0 +1,19 @@
+{
+  "values": {
+    "animusnv:bloodcap": {
+      "core": "#ffe6b2",
+      "glow": "#df4a60",
+      "deep": "#651635"
+    },
+    "animusnv:bloodcap_powder": {
+      "core": "#ffe6b2",
+      "glow": "#df4a60",
+      "deep": "#651635"
+    },
+    "animusnv:concentrated_spores": {
+      "core": "#ffe6b2",
+      "glow": "#df4a60",
+      "deep": "#651635"
+    }
+  }
+}

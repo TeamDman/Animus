@@ -175,7 +175,23 @@ repositories {
     }
 }
 
+// Sporebound 1.0.2 has no public Maven artifact. Compile against its two API
+// signatures by default, or use the actual mod for development and GameTests.
+def sporeboundJar = providers.gradleProperty('sporeboundJar')
+sourceSets {
+    sporeboundApi {
+        compileClasspath = configurations.compileClasspath
+    }
+}
+
 dependencies {
+    if (sporeboundJar.isPresent()) {
+        implementation files(sporeboundJar.get())
+        sourceSets.test.java.srcDir 'src/sporeboundTest/java'
+    } else {
+        sourceSets.main.compileClasspath += sourceSets.sporeboundApi.output.classesDirs
+    }
+
     implementation "com.breakinblocks.neovitae:neovitae:${neovitae_version}"
 
     compileOnly("com.klikli_dev:modonomicon-${minecraft_version}-neoforge:${modonomicon_version}") { transitive = false }

@@ -1,0 +1,10 @@
+{
+  "type": "sporebound:infusing",
+  "ingredients": [
+    "neovitae:rune_sacrifice",
+    "sporebound:mycelite",
+    "animusnv:bloodcap_powder"
+  ],
+  "result": "animusnv:mycelial_rune",
+  "stirs": 12
+}

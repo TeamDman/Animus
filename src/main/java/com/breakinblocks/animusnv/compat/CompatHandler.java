@@ -30,6 +30,9 @@ public class CompatHandler {
      * (JVM would fail verifying compat class references even inside false branches).
      */
     public static void registerDeferredRegisters(IEventBus modEventBus) {
+        if (ModList.get().isLoaded("sporebound")) {
+            SporeboundCompat.register(modEventBus);
+        }
         if (ModList.get().isLoaded("evilcraft")) {
             registerEvilCraftDeferred(modEventBus);
         }

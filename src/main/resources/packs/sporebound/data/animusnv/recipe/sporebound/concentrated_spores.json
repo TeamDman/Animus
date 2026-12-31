@@ -1,0 +1,10 @@
+{
+  "type": "sporebound:infusing",
+  "ingredients": [
+    "sporebound:spore_dust",
+    "animusnv:bloodcap_powder",
+    "animusnv:blood_apple"
+  ],
+  "result": "animusnv:concentrated_spores",
+  "stirs": 8
+}

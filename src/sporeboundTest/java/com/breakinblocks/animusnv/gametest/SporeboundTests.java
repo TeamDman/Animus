@@ -1,0 +1,154 @@
+package com.breakinblocks.animusnv.gametest;
+
+import com.breakinblocks.animusnv.Constants;
+import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
+import com.breakinblocks.animusnv.registry.AnimusBlocks;
+import com.breakinblocks.animusnv.rituals.RitualNaturesLeach;
+import com.breakinblocks.neovitae.common.block.NVBlocks;
+import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
+import com.breakinblocks.neovitae.common.datamap.TranquilityHelper;
+import com.breakinblocks.neovitae.common.effect.NVMobEffects;
+import com.breakinblocks.neovitae.common.structure.NVMultiblock;
+import com.breakinblocks.neovitae.incense.EnumTranquilityType;
+import com.breakinblocks.neovitae.util.AltarUtil;
+import dev.traverse.sporebound.api.SporePower;
+import dev.traverse.sporebound.cultivation.ColonyBlock;
+import dev.traverse.sporebound.cultivation.ColonyGrowth;
+import dev.traverse.sporebound.cultivation.CrossbreedingRecipe;
+import dev.traverse.sporebound.processing.InfusingRecipe;
+import dev.traverse.sporebound.spell.Spell;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.levelgen.feature.AbstractHugeMushroomFeature;
+import net.minecraft.world.phys.EntityHitResult;
+
+import java.util.List;
+
+public final class SporeboundTests {
+    public static void register(AnimusTestRegistrar r) {
+        r.add("bloodcap_cultivation_and_tranquility", SporeboundTests::cultivation);
+        r.add("mycelial_rune_updates_altar", SporeboundTests::altar);
+        r.add("mycelial_rune_grows_mushrooms", SporeboundTests::mushrooms);
+        r.add("bloodcap_fuel_and_snare", SporeboundTests::fuelAndSnare);
+    }
+
+    private static Recipe<?> recipe(GameTestHelper h, String name) {
+        return h.getLevel().getServer().getRecipeManager()
+                .byKey(ResourceKey.create(Registries.RECIPE, Constants.rl("sporebound/" + name)))
+                .orElseThrow().value();
+    }
+
+    private static ItemStack stack(String id) {
+        return BuiltInRegistries.ITEM.getValue(Identifier.parse(id)).getDefaultInstance();
+    }
+
+    private static void cultivation(GameTestHelper h) {
+        var breed = (CrossbreedingRecipe) recipe(h, "bloodcap");
+        var parents = new CrossbreedingRecipe.Input(stack("sporebound:rotcap"), stack("sporebound:embercap"));
+        var level = h.getLevel();
+        var bed = h.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(bed.below(), AnimusBlocks.BLOCK_BLOOD_WOOD.get().defaultBlockState());
+        h.assertTrue(!breed.fits(level, bed), "Breeding requires stripped Blood Wood");
+        level.setBlockAndUpdate(bed.below(), AnimusBlocks.BLOCK_BLOOD_WOOD_STRIPPED.get().defaultBlockState());
+        h.assertTrue(breed.fits(level, bed) && breed.matches(parents, level), "Rotcap and Embercap breed on stripped wood");
+        var colony = BuiltInRegistries.BLOCK.getValue(Constants.rl("bloodcap_colony"));
+        h.assertTrue(breed.assemble(parents).is(ColonyGrowth.of(colony).mushroom()), "Offspring plants the new colony");
+        for (var id : List.of("animusnv:bloodcap_colony", "sporebound:rotcap_colony")) {
+            var block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(id));
+            h.assertTrue(!RitualNaturesLeach.isConsumable(block), "Nature's Leach preserves " + id);
+            h.assertTrue(TranquilityHelper.getTranquilityValue(block).type() == EnumTranquilityType.CROP,
+                    "Incense altar recognizes " + id);
+        }
+        recipe(h, "reagent_growth");
+        recipe(h, "bloodcap_powder");
+        h.succeed();
+    }
+
+    private static void mushrooms(GameTestHelper h) {
+        var level = h.getLevel();
+        var soil = h.absolutePos(new BlockPos(2, 2, 2));
+        var plant = soil.above();
+        var rune = BuiltInRegistries.BLOCK.getValue(Constants.rl("mycelial_rune")).defaultBlockState();
+        level.setBlockAndUpdate(soil, rune);
+        h.assertTrue(rune.is(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT), "Mushrooms tolerate full daylight on the rune");
+        for (var kind : List.of("red", "brown")) {
+            var vanilla = kind.equals("red") ? Blocks.RED_MUSHROOM : Blocks.BROWN_MUSHROOM;
+            h.assertTrue(vanilla.defaultBlockState().canSurvive(level, plant), "Supports vanilla " + kind + " mushrooms");
+            var feature = level.registryAccess().lookupOrThrow(Registries.FEATURE)
+                    .getValue(Identifier.withDefaultNamespace("huge_" + kind + "_mushroom"));
+            h.assertTrue(feature instanceof AbstractHugeMushroomFeature huge && huge.canPlaceOn().test(level, soil),
+                    "The huge " + kind + " mushroom accepts the rune");
+        }
+        for (var id : List.of("sporebound:embercap_colony", "sporebound:rotcap_colony", "sporebound:stonegill_colony",
+                "sporebound:windcap_colony", "sporebound:red_mushroom_colony", "sporebound:brown_mushroom_colony",
+                "animusnv:bloodcap_colony")) {
+            var colony = (ColonyBlock) BuiltInRegistries.BLOCK.getValue(Identifier.parse(id));
+            var initial = colony.defaultBlockState();
+            h.assertTrue(initial.canSurvive(level, plant), id + " accepts the rune");
+            level.setBlockAndUpdate(plant, initial);
+            for (int age = 1; age <= 3; age++) {
+                colony.performBonemeal(level, level.getRandom(), plant, level.getBlockState(plant), BonemealSource.INTERACTION);
+                h.assertTrue(level.getBlockState(plant).getValue(ColonyBlock.AGE) == age, id + " grew to age " + age);
+            }
+        }
+        h.assertTrue(level.getBlockState(soil).equals(rune), "Growth preserves the altar rune");
+        h.succeed();
+    }
+
+    private static void altar(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(pos, NVBlocks.ARA_VITAE.block().get().defaultBlockState());
+        var altar = (AraVitaeTile) level.getBlockEntity(pos);
+        int baseCapacity = altar.getMainCapacity();
+        var recipe = (InfusingRecipe) recipe(h, "mycelial_rune");
+        var ingredients = new InfusingRecipe.Input(List.of(stack("neovitae:rune_sacrifice"),
+                stack("sporebound:mycelite"), stack("animusnv:bloodcap_powder")));
+        h.assertTrue(recipe.matches(ingredients, level) && recipe.assemble(ingredients).is(stack("animusnv:mycelial_rune").getItem()),
+                "A sacrifice rune infuses into a Mycelial Rune");
+        var rune = BuiltInRegistries.BLOCK.getValue(Constants.rl("mycelial_rune"));
+        for (var component : NVMultiblock.TIER_LIST[1].components()) {
+            if (component.isUpgrade()) {
+                level.setBlockAndUpdate(pos.offset(component.pos()), rune.defaultBlockState());
+                break;
+            }
+        }
+        var scan = AltarUtil.scanForRunes(1, level, pos);
+        h.assertTrue(scan.getTotalRuneCount() == 1, "Altar finds the hybrid rune in a real upgrade position");
+        altar.calculateStats(scan.runeCounts(), scan.runeInstances());
+        h.assertTrue(altar.getMainCapacity() == Math.round(baseCapacity * 1.1f), "Rune adds 10% capacity");
+        altar.addSacrificeEV(100, true);
+        h.assertTrue(altar.getMainTank() == 110, "100 EV sacrificed yields 110 EV");
+        h.succeed();
+    }
+
+    private static void fuelAndSnare(GameTestHelper h) {
+        var level = h.getLevel();
+        var fuel = (InfusingRecipe) recipe(h, "concentrated_spores");
+        var ingredients = new InfusingRecipe.Input(List.of(stack("sporebound:spore_dust"),
+                stack("animusnv:bloodcap_powder"), stack("animusnv:blood_apple")));
+        h.assertTrue(fuel.matches(ingredients, level) && SporePower.fuelValue(fuel.assemble(ingredients)) == 8,
+                "Infusion yields eight points of pouch fuel");
+        recipe(h, "spiritus_snare");
+        var spell = Spell.find(level.registryAccess(), Constants.rl("spiritus_snare"));
+        var caster = RegressionTestSupport.player(level);
+        var target = h.spawn(EntityTypes.COW, new BlockPos(2, 2, 2));
+        var hit = new EntityHitResult(target);
+        h.assertTrue(spell.cost() == 2 && spell.effect().canAffect(level, caster, hit), "Native staff spell accepts a living target");
+        h.assertTrue(!spell.effect().canAffect(level, caster, new EntityHitResult(caster)), "Snare ignores the caster");
+        spell.effect().affect(level, caster, hit);
+        var effect = target.getEffect(NVMobEffects.SPIRITUS_SNARE);
+        h.assertTrue(effect != null && effect.getDuration() == 60 && effect.getAmplifier() == 0, "Target receives Spiritus Snare I");
+        h.succeed();
+    }
+}

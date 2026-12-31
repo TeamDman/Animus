@@ -1,0 +1,23 @@
+{
+  "type": "sporebound:crossbreeding",
+  "parents": [
+    {
+      "item": "sporebound:rotcap",
+      "count": 1
+    },
+    {
+      "item": "sporebound:embercap",
+      "count": 1
+    }
+  ],
+  "below": {
+    "block": {
+      "blocks": "animusnv:blood_wood_stripped"
+    }
+  },
+  "result": {
+    "item": "animusnv:bloodcap",
+    "count": 1
+  },
+  "duration_ticks": 1200
+}

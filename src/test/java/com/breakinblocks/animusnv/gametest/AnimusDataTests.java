@@ -40,6 +40,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.fml.ModList;
 
 import java.util.List;
 import java.util.Optional;
@@ -51,6 +52,7 @@ public final class AnimusDataTests {
     }
 
     public static void register(AnimusTestRegistrar r) {
+        r.add("bloodcap_content_matches_sporebound_presence", AnimusDataTests::bloodcapContentMatchesSporeboundPresence);
         r.add("rectifier_loot_matches_item_registration", AnimusDataTests::rectifierLootMatchesItemRegistration);
         r.add("blood_wood_strips_along_each_axis", AnimusDataTests::bloodWoodStripsAlongEachAxis);
         r.add("hand_of_death_is_hellforgeable", AnimusDataTests::handOfDeathIsHellforgeable);
@@ -61,6 +63,16 @@ public final class AnimusDataTests {
         r.add("altar_tier_trigger_awards_and_stops_checking", AnimusDataTests::altarTierTriggerAwardsAndStopsChecking);
         r.add("javelins_have_melee_attributes", AnimusDataTests::javelinsHaveMeleeAttributes);
         r.add("transcendent_orb_in_creative_tab", AnimusDataTests::transcendentOrbInCreativeTab);
+    }
+
+    private static void bloodcapContentMatchesSporeboundPresence(GameTestHelper helper) {
+        boolean active = ModList.get().isLoaded("sporebound");
+        helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Constants.rl("bloodcap")) == active,
+                "Bloodcap registration follows the optional mod");
+        var recipe = ResourceKey.create(Registries.RECIPE, Constants.rl("sporebound/reagent_growth"));
+        helper.assertTrue(helper.getLevel().getServer().getRecipeManager().byKey(recipe).isPresent() == active,
+                "Fungal alchemy follows the optional pack");
+        helper.succeed();
     }
 
     private static void rectifierLootMatchesItemRegistration(GameTestHelper helper) {

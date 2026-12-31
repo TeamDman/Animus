@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Bloodcap cultivation and fungal Vitaemancy",
+    "min_format": [
+      97,
+      1
+    ],
+    "max_format": [
+      121,
+      0
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "sporebound:grinding",
+  "ingredient": "animusnv:bloodcap",
+  "result": "animusnv:bloodcap_powder",
+  "count": 1,
+  "batch": 8,
+  "strokes": 5
+}

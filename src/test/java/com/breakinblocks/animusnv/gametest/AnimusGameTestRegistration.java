@@ -47,6 +47,9 @@ public class AnimusGameTestRegistration {
         AnimusRitualTests.register(r);
         AnimusRitualRangeTests.register(r);
         AnimusDataTests.register(r);
+        if (ModList.get().isLoaded("sporebound")) {
+            registerOptional(r, "com.breakinblocks.animusnv.gametest.SporeboundTests");
+        }
         AnimusRegressionTests.register(r);
         AnimusTransactionTests.register(r);
         AnimusLifecycleTests.register(r);

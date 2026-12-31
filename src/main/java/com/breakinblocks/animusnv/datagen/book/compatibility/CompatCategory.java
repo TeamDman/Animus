@@ -19,7 +19,7 @@ public class CompatCategory extends CategoryProvider {
         return new String[]{
                 "__a_b_c_d__",
                 "__e_f_g_h__",
-                "__i_j_k____"
+                "__i_j_k_l__"
         };
     }
 
@@ -52,6 +52,8 @@ public class CompatCategory extends CategoryProvider {
                 .withCondition(BookModLoadedConditionModel.create().withModId("evilcraft")));
         var artificeModifiers = this.add(new ArtificeModifiersEntry(this).generate('k')
                 .withCondition(BookModLoadedConditionModel.create().withModId("irons_artifice")));
+        this.add(new FungalVitaemancyEntry(this).generate('l')
+                .withCondition(BookModLoadedConditionModel.create().withModId("sporebound")));
     }
 
     @Override
