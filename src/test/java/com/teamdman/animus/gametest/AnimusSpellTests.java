@@ -1,6 +1,8 @@
 package com.teamdman.animus.gametest;
 
 import com.teamdman.animus.AnimusConfig;
+import com.teamdman.animus.compat.IronsSpellsCompat;
+import com.teamdman.animus.compat.ironsspells.ItemBloodInfusedSpellbook;
 import com.teamdman.animus.compat.ironsspells.SpellCastingHandler;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
 import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
@@ -8,6 +10,8 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
+import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable;
 import io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -141,6 +145,30 @@ public class AnimusSpellTests {
             "Unfunded cast passed eligibility");
         helper.assertTrue(MinecraftForge.EVENT_BUS.post(pre(caster, CastSource.SPELLBOOK)), "Unfunded reservation was accepted");
         helper.assertTrue(caster.data().getMana() == 0 && caster.network().getCurrentEssence() == 0, "Failed cast changed resources");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void upgradingLargerInfusedSpellbookNeverLosesSlots(GameTestHelper helper) {
+        ItemStack book = new ItemStack(IronsSpellsCompat.BLOOD_INFUSED_SPELLBOOK.get());
+        ISpellContainerMutable full = ISpellContainer.create(12, true, true).mutableCopy();
+        SpellRegistry.getEnabledSpells().stream().limit(12).forEach(spell -> full.addSpell(spell, 1, false));
+        helper.assertTrue(full.getActiveSpellCount() == 12, "Book does not start full");
+        ISpellContainer.set(book, full.toImmutable());
+        for (int tier = 1; tier <= 6; tier++) {
+            ItemBloodInfusedSpellbook.setInfusionTier(book, tier);
+            ISpellContainer container = ISpellContainer.get(book);
+            helper.assertTrue(container.getMaxSpellCount() == 12, "Tier " + tier + " has " + container.getMaxSpellCount() + " slots instead of 12");
+            helper.assertTrue(container.getActiveSpellCount() == 12, "Tier " + tier + " lost spells");
+            helper.assertTrue(ItemBloodInfusedSpellbook.getMaxSpellSlots(book) == 12, "Tier " + tier + " reports the wrong slot count");
+        }
+        ItemStack small = new ItemStack(IronsSpellsCompat.BLOOD_INFUSED_SPELLBOOK.get());
+        ISpellContainer.set(small, ISpellContainer.create(5, true, true));
+        int[] slots = {6, 7, 8, 10, 11, 12};
+        for (int tier = 1; tier <= 6; tier++) {
+            ItemBloodInfusedSpellbook.setInfusionTier(small, tier);
+            helper.assertTrue(ISpellContainer.get(small).getMaxSpellCount() == slots[tier - 1], "Tier " + tier + " did not grow a small book");
+        }
         helper.succeed();
     }
 }

@@ -75,7 +75,8 @@ public class ItemBloodInfusedSpellbook extends SpellBook implements IBindable {
      * Get max spell slots based on infusion tier
      */
     public static int getMaxSpellSlots(ItemStack stack) {
-        return calculateSlots(getInfusionTier(stack));
+        int tierSlots = calculateSlots(getInfusionTier(stack));
+        return ISpellContainer.isSpellContainer(stack) ? Math.max(tierSlots, ISpellContainer.get(stack).getMaxSpellCount()) : tierSlots;
     }
 
     /**
@@ -139,13 +140,14 @@ public class ItemBloodInfusedSpellbook extends SpellBook implements IBindable {
 
     /**
      * Update the SpellContainer's maxSpellCount to match the infusion tier
+     * A book that already has more slots keeps them
      */
     public static void updateSpellContainerSlots(ItemStack stack, int tier) {
         int newSlotCount = calculateSlots(tier);
 
         // Get or create the spell container and update its max count
         ISpellContainer container = ISpellContainer.getOrCreate(stack);
-        if (container.getMaxSpellCount() != newSlotCount) {
+        if (container.getMaxSpellCount() < newSlotCount) {
             // Create a mutable copy, update it, then save back
             ISpellContainerMutable mutableContainer = container.mutableCopy();
             mutableContainer.setMaxSpellCount(newSlotCount);
@@ -273,7 +275,7 @@ public class ItemBloodInfusedSpellbook extends SpellBook implements IBindable {
                 tooltip.add(Component.literal(""));
                 tooltip.add(Component.literal("Next Tier Bonus:")
                     .withStyle(ChatFormatting.AQUA));
-                tooltip.add(Component.literal("  " + getNextTierBonus(tier + 1))
+                tooltip.add(Component.literal("  " + getNextTierBonus(stack, tier + 1))
                     .withStyle(ChatFormatting.GRAY));
 
                 tooltip.add(Component.literal(""));
@@ -315,8 +317,8 @@ public class ItemBloodInfusedSpellbook extends SpellBook implements IBindable {
     /**
      * Get the bonus description for a given tier
      */
-    private static String getNextTierBonus(int tier) {
-        int slots = calculateSlots(tier);
+    private static String getNextTierBonus(ItemStack stack, int tier) {
+        int slots = Math.max(calculateSlots(tier), getMaxSpellSlots(stack));
         int mana = getMaxManaBonusForTier(tier);
         String base = slots + " Spell Slots, +" + mana + " Max Mana";
         return switch (tier) {
