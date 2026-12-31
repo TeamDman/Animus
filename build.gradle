@@ -210,8 +210,9 @@ dependencies {
     // Irons Spells n Spellbooks - optional soft dependency for spell/LP integration
     // compileOnly allows using spell APIs and event system
     // Runtime detection via ModList.get().isLoaded("irons_spellbooks") handles graceful degradation
-    compileOnly fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:7402504")
-    runtimeOnly fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:7402504")
+    compileOnly fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:10427296")
+    runtimeOnly fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:10427296")
+    runtimeOnly fg.deobf("maven.modrinth:irons-lib:1.20.1-2.5.0")
 
     // FTB Teams - soft dependency for team binding support (not required at runtime)
     compileOnly fg.deobf("dev.ftb.mods:ftb-teams-forge:2001.3.1")
