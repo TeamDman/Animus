@@ -7,7 +7,14 @@
   },
   "category": "animusnv:sigils",
   "condition": {
-    "type": "modonomicon:none"
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "irons_spellbooks",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "irons_spellbooks"
+      ]
+    }
   },
   "description": "book.animusnv.guide.sigils.sigil_crimson_will.description",
   "icon": "animusnv:textures/item/sigil_crimson_will.png",

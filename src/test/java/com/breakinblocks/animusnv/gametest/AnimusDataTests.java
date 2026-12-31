@@ -6,6 +6,7 @@ import com.breakinblocks.animusnv.advancements.AnimusCriteriaTriggers;
 import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
 import com.breakinblocks.animusnv.registry.AnimusCreativeTabs;
 import com.breakinblocks.animusnv.registry.AnimusItems;
+import com.google.gson.JsonParser;
 import com.klikli_dev.modonomicon.data.BookDataManager;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
 import com.breakinblocks.neovitae.common.item.NVItems;
@@ -32,13 +33,18 @@ import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -59,6 +65,35 @@ public final class AnimusDataTests {
         r.add("altar_tier_trigger_awards_and_stops_checking", AnimusDataTests::altarTierTriggerAwardsAndStopsChecking);
         r.add("javelins_have_melee_attributes", AnimusDataTests::javelinsHaveMeleeAttributes);
         r.add("transcendent_orb_in_creative_tab", AnimusDataTests::transcendentOrbInCreativeTab);
+        r.add("every_guide_entry_loads", AnimusDataTests::everyGuideEntryLoads);
+    }
+
+    private static void everyGuideEntryLoads(GameTestHelper helper) {
+        var guide = BookDataManager.get().getBook(Identifier.fromNamespaceAndPath(Constants.Mod.MODID, "guide"));
+        String root = "modonomicon/books/guide/entries/";
+        var files = helper.getLevel().getServer().getResourceManager().listResources("modonomicon/books/guide/entries",
+                file -> file.getNamespace().equals(Constants.Mod.MODID) && file.getPath().endsWith(".json")
+                        && !file.getPath().contains("/pages/"));
+        helper.assertTrue(files.size() > 50, "guide entries are found, got " + files.size());
+        List<Identifier> missing = new ArrayList<>();
+        files.forEach((file, resource) -> {
+            var entry = file.withPath(path -> path.substring(root.length(), path.length() - ".json".length()));
+            if (guide.getCategories().values().stream().noneMatch(category -> category.getEntries().containsKey(entry))
+                    && !requiresMissingMod(resource)) {
+                missing.add(entry);
+            }
+        });
+        helper.assertTrue(missing.isEmpty(), "guide entries failed to load: " + missing);
+        helper.succeed();
+    }
+
+    private static boolean requiresMissingMod(Resource resource) {
+        try (var reader = resource.openAsReader()) {
+            var condition = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("condition");
+            return condition != null && condition.has("mod_id") && !ModList.get().isLoaded(condition.get("mod_id").getAsString());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     private static void rectifierLootMatchesItemRegistration(GameTestHelper helper) {
