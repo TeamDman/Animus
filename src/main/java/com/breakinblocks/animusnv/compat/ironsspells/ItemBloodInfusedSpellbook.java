@@ -69,7 +69,9 @@ public class ItemBloodInfusedSpellbook extends SpellBook {
     }
 
     public static int getMaxSpellSlots(ItemStack stack) {
-        return calculateSlots(getInfusionTier(stack));
+        SpellbookSkillContainer container = SpellbookContainer.get(stack);
+        int tierSlots = calculateSlots(getInfusionTier(stack));
+        return container == null ? tierSlots : Math.max(tierSlots, container.getMaxSkillCount());
     }
 
     public static double getEVCostReduction(ItemStack stack) {
@@ -112,7 +114,7 @@ public class ItemBloodInfusedSpellbook extends SpellBook {
         SpellbookSkillContainer container = SpellbookContainer.get(stack);
         if (container == null) {
             SpellbookContainer.set(stack, SpellbookSkillContainer.create(newSlotCount));
-        } else if (container.getMaxSkillCount() != newSlotCount) {
+        } else if (container.getMaxSkillCount() < newSlotCount) {
             var mutable = container.mutableCopy();
             mutable.setMaxSkillCount(newSlotCount);
             SpellbookContainer.set(stack, mutable.toImmutable());
@@ -191,7 +193,7 @@ public class ItemBloodInfusedSpellbook extends SpellBook {
                 tooltip.add(Component.literal(""));
                 tooltip.add(Component.literal("Next Tier Bonus:")
                     .withStyle(ChatFormatting.AQUA));
-                tooltip.add(Component.literal("  " + getNextTierBonus(tier + 1))
+                tooltip.add(Component.literal("  " + getNextTierBonus(stack, tier + 1))
                     .withStyle(ChatFormatting.GRAY));
 
                 tooltip.add(Component.literal(""));
@@ -231,8 +233,8 @@ public class ItemBloodInfusedSpellbook extends SpellBook {
         }
     }
 
-    private static String getNextTierBonus(int tier) {
-        int slots = calculateSlots(tier);
+    private static String getNextTierBonus(ItemStack stack, int tier) {
+        int slots = Math.max(calculateSlots(tier), getMaxSpellSlots(stack));
         int mana = getMaxManaBonusForTier(tier);
         String base = slots + " Spell Slots, +" + mana + " Max Mana";
         return switch (tier) {

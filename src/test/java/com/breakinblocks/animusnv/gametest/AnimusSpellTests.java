@@ -15,8 +15,10 @@ import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.item.IActivatable;
 import io.redspace.ironsspellbooks.data.MagicData;
 import io.redspace.ironsspellbooks.item.spell_containers.SpellbookContainer;
+import io.redspace.ironsspellbooks.item.spell_containers.SpellbookSkillContainer;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.spells.SpellCastSources;
 import io.redspace.ironsspellbooks.spells.SpellcastingComponentTypes;
 import io.redspace.skillcasting.cast.CastContext;
@@ -27,6 +29,7 @@ import io.redspace.skillcasting.cast.SkillcastingManager;
 import io.redspace.skillcasting.event.BuildCastContextEvent;
 import io.redspace.skillcasting.event.SkillCastEvent;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
+import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import io.redspace.skillcasting.skill.AbstractSkill;
 import io.redspace.skillcasting.skill.SkillData;
 import com.mojang.authlib.GameProfile;
@@ -265,6 +268,30 @@ public class AnimusSpellTests {
             h.assertTrue(SkillcastingData.get(player).cooldowns().isOnCooldown(SpellRegistry.FIREBOLT_SPELL), "scroll cast starts the cooldown");
             h.succeed();
         });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void upgrading_a_larger_infused_spellbook_never_loses_slots(GameTestHelper h) {
+        var book = new ItemStack(IronsSpellsCompat.BLOOD_INFUSED_SPELLBOOK.get());
+        var full = SpellbookSkillContainer.create(12).mutableCopy();
+        SkillcastingRegistries.SKILL_REGISTRY.holders().filter(skill -> skill.value() instanceof AbstractSpell).limit(12)
+            .forEach(skill -> full.addSkill(new SkillData(skill, 1)));
+        h.assertTrue(full.getActiveSkillCount() == 12, "book starts full");
+        SpellbookContainer.set(book, full.toImmutable());
+        for (int tier = 1; tier <= 6; tier++) {
+            ItemBloodInfusedSpellbook.setInfusionTier(book, tier);
+            var container = SpellbookContainer.get(book);
+            h.assertTrue(container.getMaxSkillCount() == 12, "tier " + tier + " keeps twelve slots, got " + container.getMaxSkillCount());
+            h.assertTrue(container.getActiveSkillCount() == 12, "tier " + tier + " keeps every spell");
+            h.assertTrue(ItemBloodInfusedSpellbook.getMaxSpellSlots(book) == 12, "tier " + tier + " reports its real slot count");
+        }
+        var small = new ItemStack(IronsSpellsCompat.BLOOD_INFUSED_SPELLBOOK.get());
+        int[] slots = {6, 7, 8, 10, 11, 12};
+        for (int tier = 1; tier <= 6; tier++) {
+            ItemBloodInfusedSpellbook.setInfusionTier(small, tier);
+            h.assertTrue(SpellbookContainer.get(small).getMaxSkillCount() == slots[tier - 1], "tier " + tier + " still grows a small book");
+        }
+        h.succeed();
     }
 
     @GameTest(template = TEMPLATE)
