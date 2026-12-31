@@ -3,11 +3,11 @@ package com.breakinblocks.animusnv.compat.ironsspells;
 import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.compat.IronsSpellsCompat;
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
-import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.item.Scroll;
+import io.redspace.ironsspellbooks.item.spell_containers.ScrollContainer;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.SpellRarity;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -89,12 +89,8 @@ public class SanguineScrollAltarHandler {
             return;
         }
 
-        SpellData spellData = ISpellContainer.get(mainHand).getSpellAtIndex(0);
-        AbstractSpell spell = spellData.getSpell();
-        int spellLevel = spellData.getLevel();
-        String spellId = spell.getSpellId();
-
-        if (spellId == null || spellId.isEmpty()) {
+        SkillData spellData = ScrollContainer.getScrollData(mainHand);
+        if (spellData == null) {
             player.displayClientMessage(
                 Component.literal("Scroll contains no spell")
                     .withStyle(ChatFormatting.RED),
@@ -103,7 +99,7 @@ public class SanguineScrollAltarHandler {
             return;
         }
 
-        if (spell == null) {
+        if (!(spellData.getSkill() instanceof AbstractSpell spell)) {
             player.displayClientMessage(
                 Component.literal("Invalid spell on scroll")
                     .withStyle(ChatFormatting.RED),
@@ -111,6 +107,9 @@ public class SanguineScrollAltarHandler {
             );
             return;
         }
+
+        int spellLevel = spellData.getLevel();
+        String spellId = spell.getSkillId().toString();
 
         int baseCost = getEVCostForRarity(spell.getRarity(spellLevel));
         int levelMultiplier = spellLevel;

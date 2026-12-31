@@ -22,11 +22,11 @@ public class IronsSpellsMixinPlugin implements IMixinConfigPlugin {
                 classLoader = getClass().getClassLoader();
             }
 
-            var resource = classLoader.getResource("io/redspace/ironsspellbooks/api/spells/AbstractSpell.class");
+            var resource = classLoader.getResource("io/redspace/ironsspellbooks/spells/AbstractSpell.class");
             if (resource != null) {
                 ironsSpellsLoaded = true;
             } else {
-                Class.forName("io.redspace.ironsspellbooks.api.spells.AbstractSpell", false, classLoader);
+                Class.forName("io.redspace.ironsspellbooks.spells.AbstractSpell", false, classLoader);
                 ironsSpellsLoaded = true;
             }
         } catch (ClassNotFoundException e) {
@@ -41,7 +41,7 @@ public class IronsSpellsMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.contains("AbstractSpellMixin")) {
+        if (mixinClassName.contains("AbstractSpellMixin") || mixinClassName.contains("SkillcastingManagerMixin")) {
             return ironsSpellsLoaded;
         }
         return true;

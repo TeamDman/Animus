@@ -3,9 +3,9 @@ package com.breakinblocks.animusnv.compat.ironsspells;
 import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.compat.SentientUpgradeHelper;
-import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.SpellRarity;
+import io.redspace.skillcasting.event.SkillCastEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,12 +28,13 @@ public class SentientArmorSpellHandler {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onSpellCast(SpellOnCastEvent event) {
+    public void onSpellCast(SkillCastEvent.PostCast event) {
         if (!AnimusConfig.ironsSpells.enableSentientArmorXP.get()) {
             return;
         }
 
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
+        if (!(event.getCastContext().caster().get() instanceof ServerPlayer player)
+            || !(event.getCastContext().skill().value() instanceof AbstractSpell spell)) {
             return;
         }
 
@@ -45,9 +46,9 @@ public class SentientArmorSpellHandler {
             return;
         }
 
-        int spellLevel = event.getSpellLevel();
+        int spellLevel = event.getCastContext().getSkillLevel();
 
-        SpellRarity rarity = SpellRegistry.getSpell(event.getSpellId()).getRarity(spellLevel);
+        SpellRarity rarity = spell.getRarity(spellLevel);
 
         int baseXP = AnimusConfig.ironsSpells.sentientArmorBaseXP.get();
         float xpToGrant = baseXP * spellLevel * getRarityMultiplier(rarity);

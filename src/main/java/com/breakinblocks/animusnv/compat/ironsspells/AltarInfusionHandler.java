@@ -18,6 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.TriState;
 import com.breakinblocks.neovitae.common.item.BloodOrbItem;
 import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
+import com.breakinblocks.neovitae.common.event.AraVitaeCraftEvent;
 
 /**
  * Handles Ara Vitae interactions for upgrading Blood-Infused Spellbooks.
@@ -56,6 +57,15 @@ public class AltarInfusionHandler {
         }
 
         handleSpellbookUpgrade(event, player, level, pos, hand, stack, altar);
+    }
+
+    @SubscribeEvent
+    public static void onInfusionCraft(AraVitaeCraftEvent.Crafting event) {
+        ItemStack output = event.getOutput();
+        if (output.getItem() instanceof ItemBloodInfusedSpellbook) {
+            ItemBloodInfusedSpellbook.inheritSpellSlots(event.getInput(), output);
+            event.setOutput(output);
+        }
     }
 
     private static void handleSpellbookUpgrade(PlayerInteractEvent.RightClickBlock event, Player player,

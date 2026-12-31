@@ -1,14 +1,21 @@
 package com.breakinblocks.animusnv.compat.ironsspells;
 
 import com.breakinblocks.animusnv.AnimusConfig;
+import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.registry.AnimusDataComponents;
 import com.breakinblocks.animusnv.util.AnimusRitualHelper;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.CastSource;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.SpellcastingComponentTypes;
+import io.redspace.ironsspellbooks.util.MinecraftInstanceHelper;
+import io.redspace.skillcasting.cast.CastSource;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.skillcasting.cast.SkillcastingData;
+import io.redspace.skillcasting.cast.SkillcastingManager;
+import io.redspace.skillcasting.registry.SkillRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -54,6 +61,8 @@ public class ItemSanguineScroll extends Item {
         }
     }
 
+    public static final String CAST_SOURCE = Constants.Mod.MODID + ":sanguine_scroll";
+
     private final SlateType slateType;
 
     public ItemSanguineScroll(SlateType slateType) {
@@ -78,6 +87,19 @@ public class ItemSanguineScroll extends Item {
 
     public static int getSpellLevel(ItemStack stack) {
         return stack.getOrDefault(AnimusDataComponents.SPELL_LEVEL.get(), 0);
+    }
+
+    private static AbstractSpell getSpell(String spellId) {
+        ResourceLocation id = ResourceLocation.tryParse(spellId);
+        return id == null ? null : SpellRegistry.getSpell(id);
+    }
+
+    public static int getEVCost(Player player, AbstractSpell spell, int spellLevel) {
+        int manaCost = SkillcastingManager.buildCastContext(CasterRef.entity(player), SkillRegistry.holder(spell),
+            spellLevel, CastSource.of(CAST_SOURCE, "")).getOrDefault(SpellcastingComponentTypes.MANA_COST, 0);
+        int evPerMana = AnimusConfig.ironsSpells.evPerMana.get();
+        double multiplier = AnimusConfig.ironsSpells.sanguineScrollEVMultiplier.get();
+        return (int) Math.min(Integer.MAX_VALUE, Math.ceil((double) manaCost * evPerMana * multiplier));
     }
 
     public static boolean hasSpell(ItemStack stack) {
@@ -105,7 +127,7 @@ public class ItemSanguineScroll extends Item {
         String spellId = getSpellId(stack);
         int spellLevel = getSpellLevel(stack);
 
-        AbstractSpell spell = SpellRegistry.getSpell(spellId);
+        AbstractSpell spell = getSpell(spellId);
         if (spell == null) {
             player.displayClientMessage(
                 Component.literal("Invalid spell data")
@@ -115,8 +137,7 @@ public class ItemSanguineScroll extends Item {
             return InteractionResultHolder.fail(stack);
         }
 
-        MagicData magicData = MagicData.getPlayerMagicData(player);
-        if (magicData.getPlayerCooldowns().isOnCooldown(spell)) {
+        if (SkillcastingData.get(player).cooldowns().isOnCooldown(spell)) {
             player.displayClientMessage(
                 Component.literal("Spell is on cooldown")
                     .withStyle(ChatFormatting.GOLD),
@@ -125,10 +146,7 @@ public class ItemSanguineScroll extends Item {
             return InteractionResultHolder.fail(stack);
         }
 
-        int manaCost = spell.getManaCost(spellLevel);
-        int evPerMana = AnimusConfig.ironsSpells.evPerMana.get();
-        double multiplier = AnimusConfig.ironsSpells.sanguineScrollEVMultiplier.get();
-        int evCost = (int) Math.min(Integer.MAX_VALUE, Math.ceil((double) manaCost * evPerMana * multiplier));
+        int evCost = getEVCost(player, spell, spellLevel);
 
         IAnima network = AnimusRitualHelper.getNetworkForBoundItem(player, stack);
         if (network == null || network.getCurrentEV() < evCost) {
@@ -142,14 +160,14 @@ public class ItemSanguineScroll extends Item {
 
         int reserved = network.syphon(AnimaTicket.create(evCost));
         boolean accepted = false;
+        EquipmentSlot slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
         try {
             if (reserved != evCost) return InteractionResultHolder.fail(stack);
-            accepted = spell.attemptInitiateCast(stack, spellLevel, level, player, CastSource.SCROLL, true, "sanguine_scroll");
+            accepted = SkillcastingManager.attemptInitiateCast(CasterRef.entity(player), SkillRegistry.holder(spell),
+                spellLevel, CastSource.of(CAST_SOURCE, slot));
             if (!accepted) return InteractionResultHolder.fail(stack);
 
-            magicData.getPlayerCooldowns().addCooldown(spell, spell.getSpellCooldown());
             if (level instanceof ServerLevel serverLevel) {
-                EquipmentSlot slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
                 stack.hurtAndBreak(1, serverLevel, player, (item) ->
                     player.onEquippedItemBroken(item, slot));
             }
@@ -192,7 +210,7 @@ public class ItemSanguineScroll extends Item {
             String spellId = getSpellId(stack);
             int spellLevel = getSpellLevel(stack);
 
-            AbstractSpell spell = SpellRegistry.getSpell(spellId);
+            AbstractSpell spell = getSpell(spellId);
             if (spell != null) {
                 tooltip.add(Component.literal("Spell: ")
                     .withStyle(ChatFormatting.GOLD)
@@ -202,14 +220,12 @@ public class ItemSanguineScroll extends Item {
                 tooltip.add(Component.literal("Level: " + spellLevel)
                     .withStyle(ChatFormatting.GRAY));
 
-                int manaCost = spell.getManaCost(spellLevel);
-                int evPerMana = AnimusConfig.ironsSpells.evPerMana.get();
-                double multiplier = AnimusConfig.ironsSpells.sanguineScrollEVMultiplier.get();
-                int evCost = (int) Math.min(Integer.MAX_VALUE, Math.ceil((double) manaCost * evPerMana * multiplier));
-
-                tooltip.add(Component.literal(""));
-                tooltip.add(Component.literal("Cost: " + evCost + " EV")
-                    .withStyle(ChatFormatting.RED));
+                Player player = MinecraftInstanceHelper.getPlayer();
+                if (player != null) {
+                    tooltip.add(Component.literal(""));
+                    tooltip.add(Component.literal("Cost: " + getEVCost(player, spell, spellLevel) + " EV")
+                        .withStyle(ChatFormatting.RED));
+                }
 
                 int damage = stack.getDamageValue();
                 int maxDamage = stack.getMaxDamage();

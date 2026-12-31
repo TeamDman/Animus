@@ -84,7 +84,7 @@ description = '''${mod_description}'''
 [[dependencies.animusnv]]
     modId = "irons_spellbooks"
     type = "optional"
-    versionRange = "*"
+    versionRange = "[1.21.1-4.0.0,1.21.1-5)"
     ordering = "AFTER"
     side = "BOTH"
 

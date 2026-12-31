@@ -2,39 +2,31 @@ package com.breakinblocks.animusnv.compat.ironsspells;
 
 import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.AnimusConfig;
-import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.compat.IronsSpellsCompat;
 import com.breakinblocks.animusnv.util.AnimusRitualHelper;
 import com.breakinblocks.animusnv.util.InventorySearchHelper;
-import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
-import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.spells.SpellcastingComponentTypes;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.event.BuildCastContextEvent;
+import io.redspace.skillcasting.event.SkillCastEvent;
+import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
 
 import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import top.theillusivec4.curios.api.CuriosApi;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.IAnima;
@@ -51,29 +43,66 @@ import com.breakinblocks.neovitae.common.item.sigil.ItemSigilHolding;
  * - Applies temporary attribute modifiers during spell casting
  * - Consumes EV based on spell mana cost
  * - Consumes Spiritus from player's Anima
+ *
+ * Since Iron's Spells 4.0 the bonus is stored on the cast itself instead of in attribute modifiers.
  */
 public class CrimsonWillSpellHandler {
-
-    private static final ResourceLocation SPELL_POWER_MODIFIER_ID =
-        ResourceLocation.fromNamespaceAndPath(Constants.Mod.MODID, "crimson_will_spell_power");
-    private static final ResourceLocation SUMMON_DAMAGE_MODIFIER_ID =
-        ResourceLocation.fromNamespaceAndPath(Constants.Mod.MODID, "crimson_will_summon_damage");
 
     private static final double BASE_SPELL_POWER_BONUS = 0.30;
     private static final double MAX_SPIRITUS_BONUS = 0.20;
     private static final double MAX_SPIRITUS_AMOUNT = 4096.0;
     private static final double SPIRITUS_CONSUMED_PER_CAST = 5.0;
 
-    private static final Set<UUID> playersWithModifiers = ConcurrentHashMap.newKeySet();
-
     public static void register() {
         NeoForge.EVENT_BUS.register(new CrimsonWillSpellHandler());
         Animus.LOGGER.debug("Registered Crimson Will Spell Handler for Iron's Spells");
     }
 
+    public static void empower(CastContext castContext) {
+        if (!(castContext.caster().get() instanceof Player player) || player.level().isClientSide()
+            || castContext.getRecastsRemaining() > 0) {
+            return;
+        }
+
+        ItemStack activeSigil = findActiveSigil(player);
+        if (activeSigil == null) {
+            return;
+        }
+
+        int evCost = getEVCost(castContext);
+        IAnima network = AnimusRitualHelper.getNetworkForBoundItem(player, activeSigil);
+        if (network == null || network.getCurrentEV() < evCost) {
+            return;
+        }
+
+        IPlayerSpiritusHandler playerSpiritus = NeoVitaeAPI.getInstance().getPlayerSpiritusHandler();
+        double currentSpiritus = playerSpiritus.getTotalSpiritus(SpiritusType.RAW, player);
+
+        // Sigil works at 0 will (just with lower bonus)
+        double spiritusMultiplier = Math.min(currentSpiritus / MAX_SPIRITUS_AMOUNT, 1.0);
+        double spiritusBonus = MAX_SPIRITUS_BONUS * spiritusMultiplier;
+        double totalBonus = BASE_SPELL_POWER_BONUS + spiritusBonus;
+
+        castContext.mutate(SpellcastingComponentTypes.SPELL_POWER_MULTIPLIER, power -> (float) (power * (1 + totalBonus)));
+        castContext.set(IronsSpellsCompat.CRIMSON_WILL_CHARGE, new CrimsonWillCharge(totalBonus, evCost));
+    }
+
+    @SubscribeEvent
+    public void onBuildCast(BuildCastContextEvent.Post event) {
+        if (event.context().skill().value() == SpellRegistry.SACRIFICE_SPELL.get()) {
+            event.context().find(IronsSpellsCompat.CRIMSON_WILL_CHARGE).ifPresent(charge ->
+                event.context().mutate(SkillcastingComponentTypes.DAMAGE, damage -> (float) (damage * (1 + charge.bonus()))));
+        }
+    }
+
+    private static int getEVCost(CastContext castContext) {
+        return castContext.getOrDefault(SpellcastingComponentTypes.MANA_COST, 0) * AnimusConfig.ironsSpells.crimsonWillEVPerMana.get();
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onSpellCast(SpellPreCastEvent event) {
-        if (!(event.getEntity() instanceof Player player)) {
+    public void onSpellCast(SkillCastEvent.PreCast event) {
+        CastContext castContext = event.getCastContext();
+        if (!(castContext.caster().get() instanceof Player player) || castContext.getRecastsRemaining() > 0) {
             return;
         }
 
@@ -86,12 +115,10 @@ public class CrimsonWillSpellHandler {
             return;
         }
 
-        int spellLevel = event.getSpellLevel();
-        int manaCost = SpellRegistry.getSpell(event.getSpellId()).getManaCost(spellLevel);
-
-        int evCost = manaCost * AnimusConfig.ironsSpells.crimsonWillEVPerMana.get();
+        CrimsonWillCharge charge = castContext.getOrNull(IronsSpellsCompat.CRIMSON_WILL_CHARGE);
+        int evCost = charge == null ? getEVCost(castContext) : charge.evCost();
         IAnima network = AnimusRitualHelper.getNetworkForBoundItem(player, activeSigil);
-        if (network == null || network.getCurrentEV() < evCost) {
+        if (charge == null || network == null || network.getCurrentEV() < evCost) {
             player.displayClientMessage(
                 Component.literal("Not enough EV! Need " + evCost + " EV")
                     .withStyle(ChatFormatting.RED),
@@ -102,14 +129,6 @@ public class CrimsonWillSpellHandler {
 
         IPlayerSpiritusHandler playerSpiritus = NeoVitaeAPI.getInstance().getPlayerSpiritusHandler();
         double currentSpiritus = playerSpiritus.getTotalSpiritus(SpiritusType.RAW, player);
-
-        // Sigil works at 0 will (just with lower bonus)
-        double spiritusMultiplier = Math.min(currentSpiritus / MAX_SPIRITUS_AMOUNT, 1.0);
-        double spiritusBonus = MAX_SPIRITUS_BONUS * spiritusMultiplier;
-        double totalBonus = BASE_SPELL_POWER_BONUS + spiritusBonus;
-
-        applyPowerModifiers(player, totalBonus);
-        playersWithModifiers.add(player.getUUID());
 
         network.syphon(AnimaTicket.create(evCost));
         if (currentSpiritus >= SPIRITUS_CONSUMED_PER_CAST) {
@@ -160,40 +179,10 @@ public class CrimsonWillSpellHandler {
         }
 
         Animus.LOGGER.debug("Crimson Will empowered spell: {} EV, {} will, {}% bonus",
-            evCost, SPIRITUS_CONSUMED_PER_CAST, (int)(totalBonus * 100));
+            evCost, SPIRITUS_CONSUMED_PER_CAST, (int)(charge.bonus() * 100));
     }
 
-    public static void finishCast(Player player) {
-        if (playersWithModifiers.remove(player.getUUID())) removePowerModifiers(player);
-    }
-
-    /**
-     * Clean up modifiers if SpellOnCastEvent never fires (e.g., player cancels cast).
-     */
-    @SubscribeEvent
-    public void onServerTick(ServerTickEvent.Post event) {
-        if (playersWithModifiers.isEmpty()) {
-            return;
-        }
-
-        for (UUID playerId : Set.copyOf(playersWithModifiers)) {
-            ServerPlayer player = event.getServer().getPlayerList().getPlayer(playerId);
-            if (player == null) {
-                playersWithModifiers.remove(playerId);
-                continue;
-            }
-
-            MagicData magicData = MagicData.getPlayerMagicData(player);
-            if (!magicData.isCasting()) {
-                if (playersWithModifiers.remove(playerId)) {
-                    removePowerModifiers(player);
-                    Animus.LOGGER.debug("Cleaned up Crimson Will modifiers for {} (casting cancelled)", player.getName().getString());
-                }
-            }
-        }
-    }
-
-    private ItemStack findActiveSigil(Player player) {
+    private static ItemStack findActiveSigil(Player player) {
         Predicate<ItemStack> isActiveCrimsonWill = stack -> {
             if (!stack.is(IronsSpellsCompat.SIGIL_CRIMSON_WILL.get())) return false;
             if (stack.getItem() instanceof IActivatable activatable) {
@@ -229,41 +218,5 @@ public class CrimsonWillSpellHandler {
         }
 
         return null;
-    }
-
-    private void applyPowerModifiers(Player player, double bonus) {
-        AttributeInstance spellPowerAttr = player.getAttribute(AttributeRegistry.SPELL_POWER);
-        if (spellPowerAttr != null) {
-            spellPowerAttr.removeModifier(SPELL_POWER_MODIFIER_ID);
-            AttributeModifier spellPowerMod = new AttributeModifier(
-                SPELL_POWER_MODIFIER_ID,
-                bonus,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-            );
-            spellPowerAttr.addTransientModifier(spellPowerMod);
-        }
-
-        AttributeInstance summonDamageAttr = player.getAttribute(AttributeRegistry.SUMMON_DAMAGE);
-        if (summonDamageAttr != null) {
-            summonDamageAttr.removeModifier(SUMMON_DAMAGE_MODIFIER_ID);
-            AttributeModifier summonDamageMod = new AttributeModifier(
-                SUMMON_DAMAGE_MODIFIER_ID,
-                bonus,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-            );
-            summonDamageAttr.addTransientModifier(summonDamageMod);
-        }
-    }
-
-    private static void removePowerModifiers(Player player) {
-        AttributeInstance spellPowerAttr = player.getAttribute(AttributeRegistry.SPELL_POWER);
-        if (spellPowerAttr != null) {
-            spellPowerAttr.removeModifier(SPELL_POWER_MODIFIER_ID);
-        }
-
-        AttributeInstance summonDamageAttr = player.getAttribute(AttributeRegistry.SUMMON_DAMAGE);
-        if (summonDamageAttr != null) {
-            summonDamageAttr.removeModifier(SUMMON_DAMAGE_MODIFIER_ID);
-        }
     }
 }

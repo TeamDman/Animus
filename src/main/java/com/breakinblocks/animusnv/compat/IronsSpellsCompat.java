@@ -4,6 +4,7 @@ import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.compat.ironsspells.AltarInfusionHandler;
 import com.breakinblocks.animusnv.compat.ironsspells.ArcaneChannelingHandler;
+import com.breakinblocks.animusnv.compat.ironsspells.CrimsonWillCharge;
 import com.breakinblocks.animusnv.compat.ironsspells.CrimsonWillSpellHandler;
 import com.breakinblocks.animusnv.compat.ironsspells.ItemBloodInfusedSpellbook;
 import com.breakinblocks.animusnv.compat.ironsspells.ItemSanguineScroll;
@@ -14,6 +15,9 @@ import com.breakinblocks.animusnv.compat.ironsspells.SentientArmorSpellHandler;
 import com.breakinblocks.animusnv.compat.ironsspells.RitualArcaneMastery;
 import com.breakinblocks.animusnv.compat.ironsspells.RitualIronHeart;
 import com.breakinblocks.animusnv.compat.ironsspells.SanguineScrollAltarHandler;
+import com.breakinblocks.animusnv.compat.ironsspells.SanguineScrollCastHandler;
+import io.redspace.skillcasting.component.ComponentType;
+import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -46,6 +50,12 @@ public class IronsSpellsCompat implements ICompatModule {
 
     public static final DeferredRegister<ImperfectRitual> IMPERFECT_RITUALS =
         DeferredRegister.create(RitualRegistry.IMPERFECT_RITUAL_REGISTRY_KEY, Constants.Mod.MODID);
+
+    public static final DeferredRegister<ComponentType<?>> CAST_COMPONENTS =
+        DeferredRegister.create(SkillcastingRegistries.COMPONENT_TYPE_REGISTRY_KEY, Constants.Mod.MODID);
+
+    public static final DeferredHolder<ComponentType<?>, ComponentType<CrimsonWillCharge>> CRIMSON_WILL_CHARGE =
+        CAST_COMPONENTS.register("crimson_will_charge", () -> ComponentType.<CrimsonWillCharge>builder().build());
 
     // Using lambda instead of method reference to defer class loading
     public static final DeferredHolder<Ritual, RitualArcaneMastery> ARCANE_MASTERY =
@@ -90,6 +100,7 @@ public class IronsSpellsCompat implements ICompatModule {
         ITEMS.register(modEventBus);
         RITUALS.register(modEventBus);
         IMPERFECT_RITUALS.register(modEventBus);
+        CAST_COMPONENTS.register(modEventBus);
         Animus.LOGGER.debug("Registered Irons Spells compatibility registries (items, rituals, imperfect rituals)");
     }
 
@@ -112,6 +123,7 @@ public class IronsSpellsCompat implements ICompatModule {
         Animus.LOGGER.debug("Registered Altar Infusion Handler");
 
         SanguineScrollAltarHandler.register();
+        SanguineScrollCastHandler.register();
         Animus.LOGGER.debug("Registered Sanguine Scroll Altar Handler");
 
         Animus.LOGGER.debug("Irons Spells n Spellbooks compatibility initialized successfully");

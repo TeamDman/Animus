@@ -50,7 +50,10 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+def malumRuntime = project.hasProperty('malum_runtime')
+
 sourceSets.test {
+    java.exclude malumRuntime ? '**/AnimusSpellTests.java' : '**/AnimusMalumScytheTests.java'
     compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
     runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
 }
@@ -61,6 +64,11 @@ repositories {
     maven { name = "Thehippomaster"; url = "https://maven.theillusivec4.top/" }
     maven { name = "GeckoLib"; url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/" }
     maven { name = "KosmX"; url = "https://maven.kosmx.dev/" }
+    maven {
+        name = "Redspace"
+        url = "https://code.redspace.io/releases"
+        content { includeGroup "io.redspace" }
+    }
     maven { name = "BreakInBlocks"; url = "https://maven.breakinblocks.com/releases" }
     maven { name = "BreakInBlocksSnapshots"; url = "https://maven.breakinblocks.com/snapshots" }
     maven {
@@ -105,8 +113,8 @@ dependencies {
     compileOnly "curse.maven:geckolib-388172:${geckolib_cursemaven_id}"
     runtimeOnly "curse.maven:geckolib-388172:${geckolib_cursemaven_id}"
 
-    compileOnly files('libs/player-animation-lib-2.0.1+1.21.1.jar')
-    runtimeOnly files('libs/player-animation-lib-2.0.1+1.21.1.jar')
+    compileOnly "dev.kosmx.player-anim:player-animation-lib-forge:${playeranimator_version}"
+    runtimeOnly "dev.kosmx.player-anim:player-animation-lib-forge:${playeranimator_version}"
 
     compileOnly "curse.maven:lodestone-616457:${lodestone_cursemaven_id}"
     runtimeOnly "curse.maven:lodestone-616457:${lodestone_cursemaven_id}"
@@ -117,11 +125,16 @@ dependencies {
     compileOnly "curse.maven:ars-nouveau-401955:${arsnouveau_cursemaven_id}"
     runtimeOnly "curse.maven:ars-nouveau-401955:${arsnouveau_cursemaven_id}"
 
-    compileOnly "curse.maven:irons-spells-n-spellbooks-855414:${ironsspells_cursemaven_id}"
-    runtimeOnly "curse.maven:irons-spells-n-spellbooks-855414:${ironsspells_cursemaven_id}"
+    compileOnly("io.redspace:irons_spellbooks:${ironsspells_version}") { transitive = false }
+    compileOnly("io.redspace:skillcasting:${skillcasting_version}") { transitive = false }
 
     compileOnly "curse.maven:malum-484064:${malum_cursemaven_id}"
-    runtimeOnly "curse.maven:malum-484064:${malum_cursemaven_id}"
+    if (malumRuntime) {
+        runtimeOnly "curse.maven:malum-484064:${malum_cursemaven_id}"
+    } else {
+        runtimeOnly("io.redspace:irons_spellbooks:${ironsspells_version}") { transitive = false }
+        runtimeOnly("io.redspace:skillcasting:${skillcasting_version}") { transitive = false }
+    }
 
     runtimeOnly "curse.maven:jade-324717:${jade_cursemaven_id}"
 

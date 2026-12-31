@@ -2,9 +2,10 @@ package com.breakinblocks.animusnv.compat.ironsspells;
 
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.compat.SentientUpgradeHelper;
-import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
-import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.spells.SpellcastingComponentTypes;
+import io.redspace.skillcasting.event.BuildCastContextEvent;
+import io.redspace.skillcasting.event.SkillCastEvent;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -58,9 +59,9 @@ public class ArcaneChannelingHandler {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onSpellCast(SpellOnCastEvent event) {
-        Player player = event.getEntity();
-        if (player == null) {
+    public void onBuildCast(BuildCastContextEvent.Post event) {
+        if (!(event.context().caster().get() instanceof Player player)
+            || event.context().getCastSource().isType(ItemSanguineScroll.CAST_SOURCE)) {
             return;
         }
 
@@ -71,16 +72,16 @@ public class ArcaneChannelingHandler {
 
         double reduction = getManaCostReduction(upgradeLevel);
         if (reduction > 0) {
-            int originalCost = event.getManaCost();
-            int reducedCost = (int) Math.max(1, originalCost * (1.0 - reduction));
-            event.setManaCost(reducedCost);
+            event.context().find(SpellcastingComponentTypes.MANA_COST).filter(cost -> cost > 0).ifPresent(originalCost -> {
+                int reducedCost = (int) Math.max(1, originalCost * (1.0 - reduction));
+                event.context().set(SpellcastingComponentTypes.MANA_COST, reducedCost);
+            });
         }
     }
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
-    public void onSpellPreCast(SpellPreCastEvent event) {
-        Player player = event.getEntity();
-        if (player == null) {
+    public void onSpellPreCast(SkillCastEvent.PreCast event) {
+        if (!(event.getCastContext().caster().get() instanceof Player player)) {
             return;
         }
 
@@ -113,7 +114,7 @@ public class ArcaneChannelingHandler {
         int upgradeLevel = SentientUpgradeHelper.getUpgradeLevel(player, UPGRADE_ID);
         double targetReduction = getCooldownReduction(upgradeLevel);
 
-        Holder<Attribute> cooldownAttr = AttributeRegistry.COOLDOWN_REDUCTION;
+        Holder<Attribute> cooldownAttr = SkillcastingAttributes.COOLDOWN_REDUCTION;
         AttributeInstance cooldownAttribute = player.getAttribute(cooldownAttr);
         if (cooldownAttribute == null) {
             return;

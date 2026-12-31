@@ -5,10 +5,10 @@ import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.registry.AnimusDataComponents;
 import com.breakinblocks.neovitae.common.item.BloodOrbItem;
 import net.minecraft.core.registries.BuiltInRegistries;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable;
 import io.redspace.ironsspellbooks.item.SpellBook;
+import io.redspace.ironsspellbooks.item.spell_containers.SpellbookContainer;
+import io.redspace.ironsspellbooks.item.spell_containers.SpellbookSkillContainer;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -41,7 +41,7 @@ public class ItemBloodInfusedSpellbook extends SpellBook {
     private static final ResourceLocation MANA_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(Constants.Mod.MODID, "blood_spellbook_mana");
 
     public ItemBloodInfusedSpellbook() {
-        super(5); // 5 base spell slots
+        super(5, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant()); // 5 base spell slots
     }
 
     public Rarity getRarity(ItemStack stack) {
@@ -53,13 +53,6 @@ public class ItemBloodInfusedSpellbook extends SpellBook {
             case 5, 6 -> Rarity.EPIC;
             default -> Rarity.COMMON;
         };
-    }
-
-    @Override
-    public int getMaxSpellSlots() {
-        // Base spellbook has dynamic slots based on rarity
-        // We'll override this in getMaxSpellSlots(ItemStack)
-        return 12; // Maximum at tier 6
     }
 
     private static int calculateSlots(int tier) {
@@ -116,11 +109,26 @@ public class ItemBloodInfusedSpellbook extends SpellBook {
 
     public static void updateSpellContainerSlots(ItemStack stack, int tier) {
         int newSlotCount = calculateSlots(tier);
-        ISpellContainer container = ISpellContainer.getOrCreate(stack);
-        if (container.getMaxSpellCount() != newSlotCount) {
-            ISpellContainerMutable mutable = container.mutableCopy();
-            mutable.setMaxSpellCount(newSlotCount);
-            ISpellContainer.set(stack, mutable.toImmutable());
+        SpellbookSkillContainer container = SpellbookContainer.get(stack);
+        if (container == null) {
+            SpellbookContainer.set(stack, SpellbookSkillContainer.create(newSlotCount));
+        } else if (container.getMaxSkillCount() != newSlotCount) {
+            var mutable = container.mutableCopy();
+            mutable.setMaxSkillCount(newSlotCount);
+            SpellbookContainer.set(stack, mutable.toImmutable());
+        }
+    }
+
+    public static void inheritSpellSlots(ItemStack source, ItemStack infused) {
+        SpellbookSkillContainer original = SpellbookContainer.get(source);
+        SpellbookSkillContainer container = SpellbookContainer.get(infused);
+        int slots = Math.max(getMaxSpellSlots(infused), original == null ? 0 : original.getMaxSkillCount());
+        if (container == null) {
+            SpellbookContainer.set(infused, SpellbookSkillContainer.create(slots));
+        } else if (container.getMaxSkillCount() < slots) {
+            var mutable = container.mutableCopy();
+            mutable.setMaxSkillCount(slots);
+            SpellbookContainer.set(infused, mutable.toImmutable());
         }
     }
 

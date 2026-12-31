@@ -7,7 +7,14 @@ import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.api.soul.IAnima;
 import com.breakinblocks.neovitae.common.item.BloodOrbItem;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.data.MagicData;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.cast.CastEndReason;
+import io.redspace.skillcasting.cast.CastType;
+import io.redspace.skillcasting.cast.SkillcastingManager;
+import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
@@ -24,8 +31,22 @@ public final class SpellCastingHandler {
         return payment(player, manaCost) != null;
     }
 
+    public static boolean payForCast(CastContext castContext) {
+        return !(castContext.caster().get() instanceof Player player)
+            || !(castContext.skill().value() instanceof AbstractSpell spell)
+            || payAndSupplyMana(player, spell.getManaCost(castContext));
+    }
+
+    public static void abortUnpaidCast(CastContext castContext) {
+        castContext.set(SkillcastingComponentTypes.IGNORE_COOLDOWN, Unit.INSTANCE);
+        castContext.remove(SkillcastingComponentTypes.RECAST_CONFIG);
+        if (castContext.skill().value().getCastType() == CastType.CONTINUOUS) {
+            SkillcastingManager.cancelCast(castContext.caster(), CastEndReason.INTERRUPTED);
+        }
+    }
+
     public static boolean payAndSupplyMana(Player player, int manaCost) {
-        MagicData data = MagicData.getPlayerMagicData(player);
+        MagicData data = MagicData.get(player);
         if (data.getMana() >= manaCost) return true;
         Payment payment = payment(player, manaCost);
         if (payment == null || player.level().isClientSide()) return false;
@@ -41,7 +62,7 @@ public final class SpellCastingHandler {
     @Nullable
     private static Payment payment(Player player, int manaCost) {
         if (!AnimusConfig.ironsSpells.enableEVCasting.get()) return null;
-        float currentMana = MagicData.getPlayerMagicData(player).getMana();
+        float currentMana = MagicData.get(player).getMana();
         if (currentMana >= manaCost) return null;
         ItemStack orb = findItem(player, stack -> stack.getItem() instanceof BloodOrbItem);
         if (orb.isEmpty() && AnimusConfig.ironsSpells.requireBloodOrb.get()) return null;

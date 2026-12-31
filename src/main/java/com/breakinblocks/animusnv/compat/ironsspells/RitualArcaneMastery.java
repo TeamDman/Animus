@@ -2,12 +2,12 @@ package com.breakinblocks.animusnv.compat.ironsspells;
 
 import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.Constants;
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
-import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.item.Scroll;
+import io.redspace.ironsspellbooks.item.spell_containers.ScrollContainer;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.SpellRarity;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -108,28 +108,16 @@ public class RitualArcaneMastery extends Ritual {
                 continue;
             }
 
-            ISpellContainer container = ISpellContainer.get(stack);
-            if (container == null || container.isEmpty()) {
-                continue;
-            }
-
-            SpellData spellData = container.getSpellAtIndex(0);
+            SkillData spellData = ScrollContainer.getScrollData(stack);
             if (spellData == null) {
                 continue;
             }
 
-            AbstractSpell spell = spellData.getSpell();
-            if (spell == null) {
+            if (!(spellData.getSkill() instanceof AbstractSpell spell)) {
                 continue;
             }
 
             int scrollLevel = spellData.getLevel();
-            String spellId = spell.getSpellId();
-
-            if (spellId == null || spellId.isEmpty()) {
-                continue;
-            }
-
             int maxLevel = spell.getMaxLevel();
             int targetLevel = Math.min(scrollLevel + 1, maxLevel);
 
@@ -150,7 +138,7 @@ public class RitualArcaneMastery extends Ritual {
 
             network.syphon(AnimaTicket.create(totalCost));
             ItemStack upgradedScroll = new ItemStack(ItemRegistry.SCROLL.get());
-            ISpellContainer.createScrollContainer(spell, targetLevel, upgradedScroll);
+            ScrollContainer.set(upgradedScroll, spell, targetLevel);
 
             if (!player.getInventory().add(upgradedScroll)) {
                 player.drop(upgradedScroll, false);

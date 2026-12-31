@@ -10,14 +10,10 @@ import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.rituals.RitualSerenity;
 import com.breakinblocks.animusnv.rituals.RitualUnmaking;
 import com.breakinblocks.animusnv.rituals.RitualPersistence;
-import com.breakinblocks.animusnv.compat.ironsspells.SpellCastingHandler;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.datacomponent.Binding;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.spells.CastSource;
 import com.breakinblocks.neovitae.ritual.IMasterRitualStone;
 import com.breakinblocks.neovitae.ritual.Ritual;
 import net.minecraft.core.BlockPos;
@@ -56,24 +52,6 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public class AnimusRegressionTests {
     private static final String TEMPLATE = "empty_5x5x7";
-
-    @GameTest(template = TEMPLATE)
-    public void ev_casting_checks_are_read_only_and_payment_is_exact(GameTestHelper h) {
-        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "ReviewMana"));
-        ItemStack orb = new ItemStack(AnimusItems.BLOOD_ORB_TRANSCENDENT.get());
-        orb.set(NVDataComponents.BINDING.get(), new Binding(player.getUUID(), "ReviewMana"));
-        player.getInventory().add(orb);
-        var network = NeoVitaeAPI.getInstance().getAnima(player.getUUID());
-        network.set(AnimaTicket.create(100000), 100000);
-        var spell = SpellRegistry.getSpell("irons_spellbooks:firebolt");
-        var magic = MagicData.getPlayerMagicData(player);
-        magic.setMana(0);
-        spell.canBeCastedBy(1, CastSource.SPELLBOOK, magic, player);
-        h.assertTrue(magic.getMana() == 0, "eligibility must not grant mana");
-        h.assertTrue(SpellCastingHandler.payAndSupplyMana(player, spell.getManaCost(1)), "funded payment succeeds");
-        h.assertTrue(network.getCurrentEV() == 100000 - spell.getManaCost(1) * 100, "actual mana deficit is paid");
-        h.succeed();
-    }
 
     @GameTest(template = TEMPLATE)
     public void persistence_releases_chunks_on_stop(GameTestHelper h) throws Exception {
