@@ -1,6 +1,7 @@
 package com.breakinblocks.animusnv.gametest;
 
 import com.breakinblocks.animusnv.Constants;
+import com.mojang.serialization.JsonOps;
 import com.breakinblocks.animusnv.advancements.AltarTierTrigger;
 import com.breakinblocks.animusnv.advancements.AnimusCriteriaTriggers;
 import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
@@ -41,6 +42,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.registries.RegistryManager;
+import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 import java.util.List;
 import java.util.Optional;
@@ -52,6 +55,7 @@ public final class AnimusDataTests {
     }
 
     public static void register(AnimusTestRegistrar r) {
+        r.add("dust_integration_matches_loaded_mods", AnimusDataTests::dustIntegrationMatchesLoadedMods);
         r.add("bloodcap_content_matches_sporebound_presence", AnimusDataTests::bloodcapContentMatchesSporeboundPresence);
         r.add("rectifier_loot_matches_item_registration", AnimusDataTests::rectifierLootMatchesItemRegistration);
         r.add("blood_wood_strips_along_each_axis", AnimusDataTests::bloodWoodStripsAlongEachAxis);
@@ -63,6 +67,38 @@ public final class AnimusDataTests {
         r.add("altar_tier_trigger_awards_and_stops_checking", AnimusDataTests::altarTierTriggerAwardsAndStopsChecking);
         r.add("javelins_have_melee_attributes", AnimusDataTests::javelinsHaveMeleeAttributes);
         r.add("transcendent_orb_in_creative_tab", AnimusDataTests::transcendentOrbInCreativeTab);
+    }
+
+    private static void dustIntegrationMatchesLoadedMods(GameTestHelper helper) {
+        boolean dust = ModList.get().isLoaded("dust");
+        var level = helper.getLevel();
+        var recipe = ResourceKey.create(Registries.RECIPE, Constants.rl("dust/reagent_growth"));
+        helper.assertTrue(level.getServer().getRecipeManager().byKey(recipe).isPresent() == dust,
+                "Crystal alchemy follows Dust availability");
+        if (dust) {
+            var crystal = BuiltInRegistries.BLOCK.get(Identifier.parse("dust:life_crystal_block")).orElseThrow();
+            helper.assertTrue(crystal.is(TagKey.create(Registries.BLOCK, Identifier.parse("neovitae:tranquility/earthen"))),
+                    "Life Crystal Block provides earthen tranquility");
+            var elements = RegistryManager.getDataMap(Registries.ITEM, Identifier.parse("dust:elements"));
+            assertDustElements(helper, elements, "blood_wood", "trees", "life");
+            assertDustElements(helper, elements, "blood_wood_stripped", "trees", "life");
+            if (ModList.get().isLoaded("sporebound")) {
+                assertDustElements(helper, elements, "bloodcap", "fungus", "life");
+                assertDustElements(helper, elements, "mycelial_rune", "fungus", "order");
+            }
+        }
+        helper.succeed();
+    }
+
+    private static <T> void assertDustElements(GameTestHelper helper, DataMapType<Item, T> map,
+            String item, String first, String second) {
+        var holder = BuiltInRegistries.ITEM.get(Constants.rl(item)).orElseThrow();
+        var composition = holder.getData(map);
+        helper.assertTrue(composition != null, item + " has a Dust composition");
+        var elements = map.codec().encodeStart(JsonOps.INSTANCE, composition).getOrThrow()
+                .getAsJsonObject().getAsJsonArray("elements");
+        helper.assertTrue(elements.asList().stream().map(element -> element.getAsString()).toList()
+                .equals(List.of("dust:" + first, "dust:" + second)), item + " has the expected elements");
     }
 
     private static void bloodcapContentMatchesSporeboundPresence(GameTestHelper helper) {

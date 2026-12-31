@@ -1,8 +1,14 @@
 package com.breakinblocks.animusnv.compat;
 
 import com.breakinblocks.animusnv.Animus;
+import com.breakinblocks.animusnv.Constants;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,6 +36,9 @@ public class CompatHandler {
      * (JVM would fail verifying compat class references even inside false branches).
      */
     public static void registerDeferredRegisters(IEventBus modEventBus) {
+        if (ModList.get().isLoaded("dust")) {
+            modEventBus.addListener(CompatHandler::addDustPack);
+        }
         if (ModList.get().isLoaded("sporebound")) {
             SporeboundCompat.register(modEventBus);
         }
@@ -48,6 +57,13 @@ public class CompatHandler {
 
     private static void registerEvilCraftDeferred(IEventBus modEventBus) {
         EvilCraftCompatLoader.registerDeferred(modEventBus);
+    }
+
+    private static void addDustPack(AddPackFindersEvent event) {
+        if (event.getPackType() == PackType.SERVER_DATA) {
+            event.addPackFinders(Constants.rl("packs/dust"), PackType.SERVER_DATA,
+                    Component.literal("Animus Dust integration"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+        }
     }
 
     private static void registerDynamicTreesDeferred(IEventBus modEventBus) {

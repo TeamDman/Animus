@@ -1,0 +1,18 @@
+{
+  "values": {
+    "animusnv:blood_wood": {
+      "elements": ["dust:trees", "dust:life"]
+    },
+    "animusnv:blood_wood_stripped": {
+      "elements": ["dust:trees", "dust:life"]
+    },
+    "animusnv:bloodcap": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "sporebound"}],
+      "elements": ["dust:fungus", "dust:life"]
+    },
+    "animusnv:mycelial_rune": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "sporebound"}],
+      "elements": ["dust:fungus", "dust:order"]
+    }
+  }
+}
