@@ -18,7 +18,7 @@ public class ItemsCategory extends CategoryProvider {
                 "___________",
                 "__e_f_g_h__",
                 "___________",
-                "__i_j_k____"
+                "__i_j_k_l__"
         };
     }
 
@@ -35,6 +35,7 @@ public class ItemsCategory extends CategoryProvider {
         var sentientArmorSpells = this.add(new SentientArmorSpellsEntry(this).generate('i'));
         var runicSentientScythe = this.add(new RunicSentientScytheEntry(this).generate('j'));
         var handOfDeath = this.add(new HandOfDeathEntry(this).generate('k'));
+        var hellforging = this.add(new HellforgingEntry(this).generate('l'));
     }
 
     @Override

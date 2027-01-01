@@ -18,7 +18,9 @@ import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.TooltipDisplay;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
+import com.breakinblocks.neovitae.common.item.soul.HellforgedHelper;
 import com.breakinblocks.neovitae.common.item.soul.SpiritusTooltipHelper;
 
 import java.util.ArrayList;
@@ -58,6 +60,7 @@ public class ItemSentientShield extends ShieldItem {
             .withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 
         SpiritusTooltipHelper.appendSpiritusInfo(stack, "sentientShield", tooltip, flag);
+        HellforgedGear.appendPerk(stack, tooltip, "tooltip.animusnv.hellforged.undisableable");
 
         if (flag.hasShiftDown()) {
             tooltip.accept(Component.translatable(Constants.Localizations.Tooltips.SENTIENT_SHIELD_SPIRITUS_BONUS)
@@ -70,6 +73,13 @@ public class ItemSentientShield extends ShieldItem {
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
         super.inventoryTick(stack, level, entity, slot);
+
+        BlocksAttacks blocking = stack.get(DataComponents.BLOCKS_ATTACKS);
+        if (blocking != null && blocking.disableCooldownScale() != 0.0F && HellforgedHelper.isHellforged(stack)) {
+            stack.set(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(
+                blocking.blockDelaySeconds(), 0.0F, blocking.damageReductions(), blocking.itemDamage(),
+                blocking.bypassedBy(), blocking.blockSound(), blocking.disableSound()));
+        }
 
         if (entity instanceof Player player) {
             SpiritusType newType = SpiritusTypeHelper.findSpiritusType(player);

@@ -34,7 +34,7 @@ description = '''${mod_description}'''
 [[dependencies.animusnv]]
     modId = "neovitae"
     type = "required"
-    versionRange = "[1.1.15,)"
+    versionRange = "[1.1.52,)"
     ordering = "AFTER"
     side = "BOTH"
 

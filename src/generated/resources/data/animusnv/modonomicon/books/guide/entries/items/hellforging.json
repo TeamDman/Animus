@@ -1,0 +1,24 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "animusnv:items",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.animusnv.guide.items.hellforging.description",
+  "icon": {
+    "id": "animusnv:sentient_bow"
+  },
+  "id": "animusnv:items/hellforging",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.animusnv.guide.items.hellforging.name",
+  "sort_number": 11,
+  "x": 3,
+  "y": 2
+}

@@ -4,6 +4,9 @@
     {
       "id": "animusnv:hand_of_death",
       "required": false
-    }
+    },
+    "animusnv:sentient_bow",
+    "animusnv:sentient_shield",
+    "animusnv:spear_sentient"
   ]
 }

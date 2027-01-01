@@ -688,6 +688,11 @@ public class AnimusLanguageProvider extends LanguageProvider implements Modonomi
         add("tooltip.animusnv.healing.info", "Heals 1 health every 10 seconds");
         add("tooltip.animusnv.healing.permanent", "WARNING: Cannot be moved or dropped!");
         add("tooltip.animusnv.healing.rate", "Each additional fragment reduces time by 0.25s");
+        add("tooltip.animusnv.hellforged.damage", "+%s%% damage");
+        add("tooltip.animusnv.hellforged.drain", "Uses %s%% less Spiritus");
+        add("tooltip.animusnv.hellforged.straight_arrows", "Arrows fly straight");
+        add("tooltip.animusnv.hellforged.straight_throw", "Flies straight when thrown");
+        add("tooltip.animusnv.hellforged.undisableable", "Cannot be disabled by attacks");
         add("tooltip.animusnv.hellforged_bow.charge", "Charge bonus: up to %sx damage at full charge");
         add("tooltip.animusnv.hellforged_bow.execute", "Execute: Instant kill below %s%% health");
         add("tooltip.animusnv.hellforged_bow.flavour", "Forged in the depths of the demon realm");
