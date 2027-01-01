@@ -285,6 +285,11 @@ public class EntityHellforgedArrow extends AbstractArrow {
     }
 
     @Override
+    protected float getWaterInertia() {
+        return this.getAirDrag();
+    }
+
+    @Override
     protected ItemStack getDefaultPickupItem() {
         return ItemStack.EMPTY;
     }

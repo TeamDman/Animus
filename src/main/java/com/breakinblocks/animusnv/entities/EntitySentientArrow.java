@@ -177,6 +177,11 @@ public class EntitySentientArrow extends AbstractArrow {
     }
 
     @Override
+    protected float getWaterInertia() {
+        return this.getAirDrag();
+    }
+
+    @Override
     protected ItemStack getDefaultPickupItem() {
         return ItemStack.EMPTY;
     }
