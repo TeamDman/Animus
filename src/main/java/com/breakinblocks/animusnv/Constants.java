@@ -94,6 +94,7 @@ public class Constants {
 
             public static final String BLOOD_CORE_SPREADING_ENABLED = "text.component.animusnv.blood_core.spreading_enabled";
             public static final String BLOOD_CORE_SPREADING_DISABLED = "text.component.animusnv.blood_core.spreading_disabled";
+            public static final String BLOOD_CORE_NO_EV = "text.component.animusnv.blood_core.no_ev";
 
             public static final String SPEAR_BOUND_SUCCESS = "text.component.animusnv.spear.bound_success";
             public static final String SPEAR_ACTIVATED = "text.component.animusnv.spear.activated";
