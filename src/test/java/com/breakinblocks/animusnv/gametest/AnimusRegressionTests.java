@@ -4,6 +4,7 @@ import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.blockentities.BlockEntityAntiLife;
 import com.breakinblocks.animusnv.compat.EvilCraftCompat;
 import com.breakinblocks.animusnv.compat.evilcraft.BlockEntitySanguineRectifier;
+import com.breakinblocks.animusnv.entities.EntityThrownSpear;
 import com.breakinblocks.animusnv.items.sigils.effects.FreeSoulSigilEffect;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
 import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
@@ -11,10 +12,12 @@ import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.rituals.RitualSerenity;
 import com.breakinblocks.animusnv.rituals.RitualUnmaking;
 import com.breakinblocks.animusnv.rituals.RitualPersistence;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.datacomponent.Binding;
+import com.breakinblocks.neovitae.common.item.soul.HellforgedHelper;
 import com.breakinblocks.neovitae.ritual.IMasterRitualStone;
 import com.breakinblocks.neovitae.ritual.Ritual;
 import net.minecraft.core.BlockPos;
@@ -171,6 +174,30 @@ public class AnimusRegressionTests {
         h.assertTrue(filled == 1000, "blood accepted");
         h.assertTrue(chunk.isUnsaved(), "fluid fill marks chunk unsaved");
         chunk.setUnsaved(true);
+        h.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void hellforged_javelin_is_never_lost(GameTestHelper h) {
+        ServerPlayer player = RegressionTestSupport.player(h.getLevel());
+        ItemStack stack = new ItemStack(AnimusItems.SPEAR_SENTIENT.get());
+        HellforgedHelper.apply(stack);
+        EntityThrownSpear spear = new EntityThrownSpear(h.getLevel(), player, stack);
+        spear.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(2, 4, 2))));
+        h.assertTrue(spear.isNoGravity(), "a Hellforged javelin starts out flying straight");
+
+        for (int i = 0; i <= HellforgedGear.STRAIGHT_FLIGHT_TICKS + 1; i++) {
+            spear.tickCount++;
+            spear.tick();
+        }
+        h.assertTrue(!spear.isRemoved(), "the javelin is still in the world");
+        h.assertTrue(!spear.isNoGravity(), "the javelin falls after its straight flight");
+
+        spear.pickup = AbstractArrow.Pickup.ALLOWED;
+        spear.setNoPhysics(true);
+        spear.playerTouch(player);
+        ItemStack returned = player.getInventory().getItem(player.getInventory().findSlotMatchingItem(spear.getSpearItem()));
+        h.assertTrue(HellforgedHelper.isHellforged(returned), "the player gets the Hellforged javelin back");
         h.succeed();
     }
 

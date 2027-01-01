@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.common.item.soul.SpiritusTooltipHelper;
 
@@ -38,6 +39,7 @@ public class ItemSentientShield extends ShieldItem {
             .withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 
         SpiritusTooltipHelper.appendSpiritusInfo(stack, "sentientShield", tooltip, flag);
+        HellforgedGear.appendPerk(stack, tooltip::add, "tooltip.animusnv.hellforged.undisableable");
 
         if (flag.hasShiftDown()) {
             tooltip.add(Component.translatable(Constants.Localizations.Tooltips.SENTIENT_SHIELD_SPIRITUS_BONUS)

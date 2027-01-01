@@ -22,7 +22,9 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
+import com.breakinblocks.neovitae.common.item.soul.HellforgedHelper;
 import com.breakinblocks.neovitae.common.item.soul.SpiritusTooltipHelper;
 
 import java.util.ArrayList;
@@ -60,6 +62,10 @@ public class ItemSentientBow extends BowItem {
         }
     }
 
+    public static double getSpiritusCostPerShot(ItemStack stack) {
+        return getSpiritusCostPerShot() * HellforgedHelper.drainMultiplier(stack);
+    }
+
     public ItemSentientBow() {
         super(new Item.Properties()
             .stacksTo(1)
@@ -73,6 +79,7 @@ public class ItemSentientBow extends BowItem {
             .withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 
         SpiritusTooltipHelper.appendSpiritusInfo(stack, "sentientBow", tooltip, flag);
+        HellforgedGear.appendWeaponPerks(stack, tooltip::add, "tooltip.animusnv.hellforged.straight_arrows");
 
         if (flag.hasShiftDown()) {
             tooltip.add(Component.translatable(Constants.Localizations.Tooltips.SENTIENT_BOW_INFO)
@@ -103,7 +110,7 @@ public class ItemSentientBow extends BowItem {
 
         SpiritusType type = getCurrentType(stack);
         double soulsRemaining = getTotalSpiritusOfType(player, type);
-        if (!player.getAbilities().instabuild && soulsRemaining < getSpiritusCostPerShot()) {
+        if (!player.getAbilities().instabuild && soulsRemaining < getSpiritusCostPerShot(stack)) {
             if (!level.isClientSide) {
                 player.displayClientMessage(
                     Component.translatable("text.component.animusnv.sentient_bow.no_spiritus")
@@ -127,7 +134,7 @@ public class ItemSentientBow extends BowItem {
         SpiritusType type = getCurrentType(stack);
         double soulsRemaining = getTotalSpiritusOfType(player, type);
 
-        if (soulsRemaining < getSpiritusCostPerShot()) {
+        if (soulsRemaining < getSpiritusCostPerShot(stack)) {
             if (!level.isClientSide) {
                 player.displayClientMessage(
                     Component.translatable("text.component.animusnv.sentient_bow.no_spiritus")
@@ -146,7 +153,7 @@ public class ItemSentientBow extends BowItem {
         }
 
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
-            drainSpiritusFromPlayer(player, type, getSpiritusCostPerShot());
+            drainSpiritusFromPlayer(player, type, getSpiritusCostPerShot(stack));
 
             int spiritusLevel = getLevel(stack, soulsRemaining);
             double bonusDamage = getDamageAdded(type, spiritusLevel);
@@ -169,6 +176,13 @@ public class ItemSentientBow extends BowItem {
                 .getOrThrow(Enchantments.FLAME));
             if (flameEnchant > 0) {
                 arrow.setRemainingFireTicks(100);
+            }
+
+            if (HellforgedHelper.isHellforged(stack)) {
+                double multiplier = HellforgedGear.damageMultiplier(stack);
+                arrow.setBaseDamage(arrow.getBaseDamage() * multiplier);
+                arrow.setBonusDamage(bonusDamage * multiplier);
+                arrow.setNoGravity(true);
             }
 
             if (power >= 1.0F) {

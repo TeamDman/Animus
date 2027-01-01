@@ -1,6 +1,7 @@
 package com.breakinblocks.animusnv.entities;
 
 import com.breakinblocks.animusnv.items.ItemSentientBow;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.animusnv.util.SpiritusWeaponStats;
 import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
 import net.minecraft.core.particles.ParticleTypes;
@@ -176,6 +177,11 @@ public class EntitySentientArrow extends AbstractArrow {
     @Override
     public void tick() {
         super.tick();
+
+        if (!this.level().isClientSide && this.isNoGravity() && this.tickCount > HellforgedGear.STRAIGHT_FLIGHT_TICKS) {
+            this.discard();
+            return;
+        }
 
         if (this.level().isClientSide && this.tickCount % 2 == 0) {
             this.level().addParticle(
