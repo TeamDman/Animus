@@ -312,7 +312,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "thaumaturge")
+        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
     }
 }
 
