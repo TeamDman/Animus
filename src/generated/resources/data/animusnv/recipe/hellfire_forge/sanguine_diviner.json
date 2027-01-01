@@ -1,0 +1,14 @@
+{
+  "type": "neovitae:hellfire_forge",
+  "drain": 10.0,
+  "inputs": [
+    "neovitae:sigil_divination",
+    "neovitae:tabula_robur",
+    "#c:ingots/gold",
+    "#minecraft:lightning_rods"
+  ],
+  "minDrain": 32.0,
+  "output": {
+    "id": "animusnv:sanguine_diviner"
+  }
+}
