@@ -20,13 +20,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import com.mojang.serialization.MapCodec;
 import org.jetbrains.annotations.Nullable;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.IAnima;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
+import com.breakinblocks.neovitae.util.helper.BlockProtectionHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,8 +62,7 @@ public class BlockAntiLife extends BaseEntityBlock {
         }
 
         // Check protection (e.g., FTB Chunks)
-        BlockEvent.BreakEvent breakEvent = new BlockEvent.BreakEvent(level, blockPos, state, player);
-        if (NeoForge.EVENT_BUS.post(breakEvent).isCanceled()) {
+        if (!BlockProtectionHelper.fireBreakEvent(level, blockPos, state, player)) {
             return InteractionResult.PASS;
         }
 
@@ -120,7 +118,7 @@ public class BlockAntiLife extends BaseEntityBlock {
                         || neighborState.is(Constants.Tags.DISALLOW_ANTILIFE)
                         || neighborState.getDestroySpeed(level, neighborPos) < 0
                         || neighborState.getDestroyProgress(owner, level, neighborPos) <= 0
-                        || NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, neighborPos, neighborState, owner)).isCanceled()) {
+                        || !BlockProtectionHelper.fireBreakEvent(level, neighborPos, neighborState, owner)) {
                         continue;
                     }
                     IAnima network = NeoVitaeAPI.getInstance().getAnima(owner.getUUID());

@@ -34,6 +34,7 @@ import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.neovitae.api.sigil.ISigilEffect;
 import com.breakinblocks.neovitae.api.soul.IAnima;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
+import com.breakinblocks.neovitae.util.helper.BlockProtectionHelper;
 import com.breakinblocks.animusnv.util.AnimusRitualHelper;
 
 import java.util.ArrayList;
@@ -568,7 +569,7 @@ public record EquivalencySigilEffect() implements ISigilEffect {
 
             BlockState newState = replacementBlock.defaultBlockState();
             if (!newState.canSurvive(level, pos)
-                || NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, currentState, player)).isCanceled()) {
+                || !BlockProtectionHelper.fireBreakEvent(level, pos, currentState, player)) {
                 return;
             }
 

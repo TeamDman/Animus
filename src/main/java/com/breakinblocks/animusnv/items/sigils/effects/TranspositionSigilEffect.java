@@ -29,10 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import com.breakinblocks.neovitae.api.sigil.ISigilEffect;
 import com.breakinblocks.neovitae.common.block.TeleposerBlock;
+import com.breakinblocks.neovitae.util.helper.BlockProtectionHelper;
 
 /**
  * Sigil of Transposition - moves blocks with their tile entities and teleports entities.
@@ -123,8 +122,7 @@ public record TranspositionSigilEffect() implements ISigilEffect {
             }
 
             // Check protection
-            BlockEvent.BreakEvent breakEvent = new BlockEvent.BreakEvent(level, clickedPos, clickedState, player);
-            if (NeoForge.EVENT_BUS.post(breakEvent).isCanceled()) {
+            if (!BlockProtectionHelper.fireBreakEvent(level, clickedPos, clickedState, player)) {
                 player.displayClientMessage(
                         Component.translatable(Constants.Localizations.Text.TRANSPOSITION_UNMOVABLE),
                         true
@@ -157,8 +155,7 @@ public record TranspositionSigilEffect() implements ISigilEffect {
                 return false;
             }
 
-            BlockEvent.BreakEvent breakEvent = new BlockEvent.BreakEvent(level, storedPos, oldState, player);
-            if (NeoForge.EVENT_BUS.post(breakEvent).isCanceled()) {
+            if (!BlockProtectionHelper.fireBreakEvent(level, storedPos, oldState, player)) {
                 stack.remove(AnimusDataComponents.TRANSPOSITION_POS.get());
                 level.playSound(null, newPos, SoundEvents.SHIELD_BLOCK, SoundSource.BLOCKS, 1.0F, 1.0F);
                 player.displayClientMessage(

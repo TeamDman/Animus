@@ -10,13 +10,16 @@ import com.breakinblocks.animusnv.rituals.RitualUnmaking;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.ritual.IMasterRitualStone;
+import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,11 +32,13 @@ import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.lang.reflect.Proxy;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -140,6 +145,40 @@ public class AnimusTransactionTests {
         h.getLevel().setBlockAndUpdate(pos.east(), Blocks.DIAMOND_BLOCK.defaultBlockState());
         block.tick(block.defaultBlockState(), h.getLevel(), pos, h.getLevel().getRandom());
         h.assertTrue(h.getLevel().getBlockState(pos.east()).is(Blocks.DIAMOND_BLOCK), "absent owner cannot spread");
+        h.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void antilife_spread_never_exposes_the_owners_tool(GameTestHelper h) {
+        BlockPos pos = h.absolutePos(new BlockPos(2, 2, 2));
+        ServerPlayer player = new ServerPlayer(h.getLevel().getServer(), h.getLevel(),
+                new GameProfile(UUID.randomUUID(), "AntiLifeOwner"), ClientInformation.createDefault());
+        player.connection = RegressionTestSupport.player(h.getLevel()).connection;
+        player.setGameMode(GameType.SURVIVAL);
+        player.moveTo(pos.getX(), pos.getY(), pos.getZ(), 0, 0);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+        NeoVitaeAPI.getInstance().getAnima(player.getUUID()).set(AnimaTicket.create(1000), 1000);
+        BlockAntiLife block = (BlockAntiLife) AnimusBlocks.BLOCK_ANTILIFE.get();
+        h.getLevel().setBlockAndUpdate(pos, block.defaultBlockState());
+        var be = (BlockEntityAntiLife) h.getLevel().getBlockEntity(pos);
+        be.setSeeking(Blocks.DIRT).setPlayerUUID(player.getUUID());
+        h.getLevel().setBlockAndUpdate(pos.east(), Blocks.DIRT.defaultBlockState());
+        List<Boolean> safe = new ArrayList<>();
+        Consumer<BlockEvent.BreakEvent> watch = event -> {
+            if (event.getPos().equals(pos.east())) {
+                safe.add(event.getPlayer() instanceof FakePlayer && event.getPlayer().getMainHandItem().isEmpty());
+            }
+        };
+        NeoForge.EVENT_BUS.addListener(BlockEvent.BreakEvent.class, watch);
+        h.getLevel().addNewPlayer(player);
+        try {
+            block.tick(block.defaultBlockState(), h.getLevel(), pos, h.getLevel().getRandom());
+        } finally {
+            h.getLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
+            NeoForge.EVENT_BUS.unregister(watch);
+        }
+        h.assertTrue(h.getLevel().getBlockState(pos.east()).is(block), "antilife spreads for a present owner");
+        h.assertTrue(safe.equals(List.of(true)), "spreading must post one break event as an empty handed fake player, got " + safe);
         h.succeed();
     }
 
