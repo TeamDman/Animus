@@ -217,14 +217,6 @@ public class AnimusRecipeProvider extends RecipeProvider {
             .drain(5)
             .save(output, loc("fragment_healing"));
 
-        AltarRecipeBuilder.build(AnimusItems.SANGUINE_DIVINER.get())
-            .from(NVItems.RITUAL_DIVINER.get())
-            .minTier(1)
-            .bloodNeeded(2500)
-            .consumption(5)
-            .drain(1)
-            .save(output, loc("sanguine_diviner"));
-
         AltarRecipeBuilder.build(AnimusItems.KEY_BINDING.get())
             .from(NVItems.SIMPLE_KEY.get())
             .minTier(1)
@@ -274,6 +266,15 @@ public class AnimusRecipeProvider extends RecipeProvider {
             .requires(NVItems.TABULA_ROBUR.get())
             .requires(Tags.Items.DUSTS_REDSTONE)
             .save(output, loc("willful_stone"));
+
+        HellfireForgeRecipeBuilder.build(AnimusItems.SANGUINE_DIVINER.get())
+            .minSpiritus(32.0)
+            .drain(10.0)
+            .requires(NVItems.SIGIL_DIVINATION.get())
+            .requires(NVItems.TABULA_ROBUR.get())
+            .requires(Tags.Items.INGOTS_GOLD)
+            .requires(Items.LIGHTNING_ROD)
+            .save(output, loc("sanguine_diviner"));
 
         HellfireForgeRecipeBuilder.build(AnimusItems.SENTIENT_SHIELD.get())
             .minSpiritus(64.0)
