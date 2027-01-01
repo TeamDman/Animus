@@ -4,7 +4,9 @@ import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.animusnv.items.ItemSpearBound;
 import com.breakinblocks.animusnv.items.ItemSpearSentient;
 import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
+import com.breakinblocks.neovitae.common.item.soul.HellforgedHelper;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -69,6 +71,9 @@ public class EntityThrownSpear extends AbstractArrow {
         }
         this.entityData.set(ID_LOYALTY, (byte)loyalty);
         this.entityData.set(ID_FOIL, stack.hasFoil());
+        if (stack.getItem() instanceof ItemSpearSentient && HellforgedHelper.isHellforged(stack)) {
+            this.setNoGravity(true);
+        }
 
         String variant = "iron";
         boolean activated = false;
@@ -114,6 +119,10 @@ public class EntityThrownSpear extends AbstractArrow {
 
     @Override
     public void tick() {
+        if (!this.level().isClientSide() && this.isNoGravity() && this.tickCount > HellforgedGear.STRAIGHT_FLIGHT_TICKS) {
+            this.setNoGravity(false);
+        }
+
         if (this.inGroundTime > 4) {
             this.dealtDamage = true;
         }
@@ -200,6 +209,9 @@ public class EntityThrownSpear extends AbstractArrow {
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
+        if (!this.level().isClientSide()) {
+            this.setNoGravity(false);
+        }
 
         boolean isBound = "bound".equals(this.getVariant());
         boolean isActivated = this.entityData.get(ID_ACTIVATED);
@@ -219,6 +231,9 @@ public class EntityThrownSpear extends AbstractArrow {
     protected void onHitEntity(EntityHitResult result) {
         Entity entity = result.getEntity();
         float damage = 8.0F;
+        if (this.spearItem.getItem() instanceof ItemSpearSentient) {
+            damage *= (float) HellforgedGear.damageMultiplier(this.spearItem);
+        }
 
         Entity owner = this.getOwner();
         DamageSource damageSource = this.damageSources().trident(this, owner == null ? this : owner);

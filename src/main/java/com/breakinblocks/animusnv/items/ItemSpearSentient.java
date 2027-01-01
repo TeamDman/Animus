@@ -28,7 +28,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
+import com.breakinblocks.neovitae.common.item.soul.HellforgedHelper;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.breakinblocks.neovitae.common.item.soul.SpiritusTooltipHelper;
 import com.breakinblocks.neovitae.spiritus.ISpiritus;
@@ -75,6 +77,7 @@ public class ItemSpearSentient extends ItemSpear {
             .withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 
         SpiritusTooltipHelper.appendSpiritusInfo(stack, "sentientSpear", tooltip, flag);
+        HellforgedGear.appendWeaponPerks(stack, tooltip, "tooltip.animusnv.hellforged.straight_throw");
 
         if (flag.hasShiftDown()) {
             tooltip.accept(Component.translatable(Constants.Localizations.Tooltips.SPEAR_SENTIENT_INFO)
@@ -157,7 +160,7 @@ public class ItemSpearSentient extends ItemSpear {
 
             // Will drops handled by getRandomSpiritusDrop()
             if (soulsRemaining >= 16.0) {
-                drainSpiritusFromPlayer(player, type, soulDrainPerSwing[Math.min(spiritusLevel, 4)]);
+                drainSpiritusFromPlayer(player, type, soulDrainPerSwing[Math.min(spiritusLevel, 4)] * HellforgedHelper.drainMultiplier(stack));
             }
         }
 
@@ -198,7 +201,7 @@ public class ItemSpearSentient extends ItemSpear {
 
                             if (soulsRemaining >= 16.0) {
                                 // Double will drain for throwing vs melee
-                                drainSpiritusFromPlayer(player, type, soulDrainPerSwing[Math.min(spiritusLevel, 4)] * 2.0);
+                                drainSpiritusFromPlayer(player, type, soulDrainPerSwing[Math.min(spiritusLevel, 4)] * 2.0 * HellforgedHelper.drainMultiplier(thrownSpear.getSpearItem()));
                             }
                         }
                     }

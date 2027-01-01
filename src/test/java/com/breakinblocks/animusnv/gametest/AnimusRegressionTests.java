@@ -3,6 +3,7 @@ package com.breakinblocks.animusnv.gametest;
 import com.breakinblocks.animusnv.blockentities.BlockEntityAntiLife;
 import com.breakinblocks.animusnv.compat.EvilCraftCompat;
 import com.breakinblocks.animusnv.compat.evilcraft.BlockEntitySanguineRectifier;
+import com.breakinblocks.animusnv.entities.EntityThrownSpear;
 import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
 import com.breakinblocks.animusnv.items.sigils.effects.FreeSoulSigilEffect;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
@@ -11,8 +12,10 @@ import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.rituals.RitualPersistence;
 import com.breakinblocks.animusnv.rituals.RitualSerenity;
 import com.breakinblocks.animusnv.rituals.RitualUnmaking;
+import com.breakinblocks.animusnv.util.HellforgedGear;
 import com.breakinblocks.animusnv.util.RitualZoneTracker;
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
+import com.breakinblocks.neovitae.common.item.soul.HellforgedHelper;
 import com.breakinblocks.neovitae.ritual.Ritual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -77,6 +80,7 @@ public final class AnimusRegressionTests {
         r.add("serenity_removes_zone_on_stop", AnimusRegressionTests::serenityRemovesZoneOnStop);
         r.add("antilife_target_round_trips", AnimusRegressionTests::antilifeTargetRoundTrips);
         r.add("rectifier_marks_committed_fluid_changes", AnimusRegressionTests::rectifierMarksCommittedFluidChanges);
+        r.add("hellforged_javelin_is_never_lost", AnimusRegressionTests::hellforgedJavelinIsNeverLost);
         r.add("bow_arrows_keep_speed_in_water", AnimusRegressionTests::bowArrowsKeepSpeedInWater);
         r.add("free_soul_logout_returns_to_origin", AnimusRegressionTests::freeSoulLogoutReturnsToOrigin);
         r.add("bows_and_spears_take_enchantments", AnimusRegressionTests::bowsAndSpearsTakeEnchantments);
@@ -286,6 +290,29 @@ public final class AnimusRegressionTests {
         h.assertTrue(tank.getAmountAsInt(0) == 600, "committed extraction stored");
         h.assertTrue(chunk.isUnsaved(), "committed extraction dirties the chunk");
         h.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        h.succeed();
+    }
+
+    private static void hellforgedJavelinIsNeverLost(GameTestHelper h) {
+        ServerPlayer player = RegressionTestSupport.player(h.getLevel());
+        ItemStack stack = new ItemStack(AnimusItems.SPEAR_SENTIENT.get());
+        HellforgedHelper.apply(stack, h.getLevel().registryAccess());
+        EntityThrownSpear spear = new EntityThrownSpear(h.getLevel(), player, stack);
+        spear.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(2, 4, 2))));
+        h.assertTrue(spear.isNoGravity(), "a Hellforged javelin starts out flying straight");
+
+        for (int i = 0; i <= HellforgedGear.STRAIGHT_FLIGHT_TICKS + 1; i++) {
+            spear.tickCount++;
+            spear.tick();
+        }
+        h.assertTrue(!spear.isRemoved(), "the javelin is still in the world");
+        h.assertTrue(!spear.isNoGravity(), "the javelin falls after its straight flight");
+
+        spear.pickup = AbstractArrow.Pickup.ALLOWED;
+        spear.setNoPhysics(true);
+        spear.playerTouch(player);
+        ItemStack returned = player.getInventory().getItem(player.getInventory().findSlotMatchingItem(spear.getSpearItem()));
+        h.assertTrue(HellforgedHelper.isHellforged(returned), "the player gets the Hellforged javelin back");
         h.succeed();
     }
 

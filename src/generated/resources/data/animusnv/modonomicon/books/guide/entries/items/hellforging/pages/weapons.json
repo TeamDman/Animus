@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "weapons",
+  "show_title_separator": true,
+  "sort_number": 2,
+  "text": "book.animusnv.guide.items.hellforging.weapons.text",
+  "title": "book.animusnv.guide.items.hellforging.weapons.title"
+}
