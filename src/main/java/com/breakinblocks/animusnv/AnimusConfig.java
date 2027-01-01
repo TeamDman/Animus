@@ -616,6 +616,7 @@ public class AnimusConfig {
     }
 
     public static class BloodCore {
+        public final ModConfigSpec.IntValue activationCost;
         public final ModConfigSpec.IntValue leafRegrowthSpeed;
         public final ModConfigSpec.IntValue treeSpreadRadius;
         public final ModConfigSpec.IntValue treeSpreadInterval;
@@ -627,6 +628,10 @@ public class AnimusConfig {
             debug = builder
                 .comment("Enable debug logging for Blood Core tree spreading")
                 .define("debug", false);
+
+            activationCost = builder
+                .comment("EV cost to activate a Blood Core. Deactivating is free. Default: 200")
+                .defineInRange("activationCost", 200, 0, 1000000);
 
             leafRegrowthSpeed = builder
                 .comment(

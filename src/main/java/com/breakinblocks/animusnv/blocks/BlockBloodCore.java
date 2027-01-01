@@ -1,9 +1,13 @@
 package com.breakinblocks.animusnv.blocks;
 
+import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.blockentities.BlockEntityBloodCore;
 import com.breakinblocks.animusnv.registry.AnimusBlockEntities;
 import com.breakinblocks.animusnv.registry.AnimusSounds;
+import com.breakinblocks.neovitae.api.NeoVitaeAPI;
+import com.breakinblocks.neovitae.api.soul.AnimaTicket;
+import com.breakinblocks.neovitae.api.soul.IAnima;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -64,6 +68,20 @@ public class BlockBloodCore extends Block implements EntityBlock, BonemealableBl
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof BlockEntityBloodCore bloodCore) {
                 boolean newSpreading = !bloodCore.isSpreading();
+                int cost = AnimusConfig.bloodCore.activationCost.get();
+                if (newSpreading && cost > 0) {
+                    IAnima network = NeoVitaeAPI.getInstance().getAnima(player.getUUID());
+                    if (network == null || network.getCurrentEV() < cost) {
+                        player.displayClientMessage(
+                            Component.translatable(Constants.Localizations.Text.BLOOD_CORE_NO_EV, cost)
+                                .withStyle(ChatFormatting.RED),
+                            true
+                        );
+                        return InteractionResult.SUCCESS;
+                    }
+                    network.syphon(AnimaTicket.create(cost));
+                }
+
                 bloodCore.setSpreading(newSpreading);
 
                 level.setBlock(pos, state.setValue(ACTIVE, newSpreading), 3);

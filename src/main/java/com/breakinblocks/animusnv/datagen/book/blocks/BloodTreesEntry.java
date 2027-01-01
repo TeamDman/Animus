@@ -49,7 +49,8 @@ public class BloodTreesEntry extends EntryProvider {
                 .withText(this.context().pageText()));
         this.pageTitle("Blood Core");
         this.pageText("The heart of every blood tree. When active (right-click to toggle), "
-                + "the core automatically spreads blood trees in the surrounding area.\\\n\\\n"
+                + "the core automatically spreads blood trees in the surrounding area. "
+                + "Activating it costs 200 EV, and turning it off is free.\\\n\\\n"
                 + "An active core:\n\n"
                 + "- Searches for grass or dirt nearby\n\n"
                 + "- Places Blood Saplings\n\n"

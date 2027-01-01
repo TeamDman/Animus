@@ -464,6 +464,7 @@ public class AnimusLanguageProvider extends LanguageProvider implements Modonomi
         add("ritual.neovitae.imperfect.ritual_warden", "Ritual of the Warden");
         add("text.component.animusnv.activation_crystal.shattered", "The crystal shatters after successfully activating the ritual!");
         add("text.component.animusnv.activation_crystal.unbound", "Crystal must be bound to activate rituals!");
+        add("text.component.animusnv.blood_core.no_ev", "Not enough EV to activate the Blood Core. Need %s EV");
         add("text.component.animusnv.blood_core.spreading_disabled", "Blood Core: Spreading disabled");
         add("text.component.animusnv.blood_core.spreading_enabled", "Blood Core: Spreading enabled");
         add("text.component.animusnv.chains.capture_failed", "This entity is too powerful to capture!");
