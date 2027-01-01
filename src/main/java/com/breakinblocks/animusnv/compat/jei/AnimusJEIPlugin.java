@@ -4,7 +4,6 @@ import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.compat.ironsspells.ItemBloodInfusedSpellbook;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
-import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.compat.CompatHandler;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.registry.AnimusRecipeSerializers;
@@ -16,7 +15,6 @@ import mezz.jei.api.registration.IIngredientAliasRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
@@ -283,23 +281,6 @@ public class AnimusJEIPlugin implements IModPlugin {
                     registration.addRecipeCatalyst(new ItemStack(item), AltarInfusionCategory.RECIPE_TYPE);
                 }
             }
-        }
-    }
-
-    @Override
-    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-        if (!ModList.get().isLoaded("malum")) {
-            var ingredientManager = jeiRuntime.getIngredientManager();
-
-            ingredientManager.removeIngredientsAtRuntime(
-                VanillaTypes.ITEM_STACK,
-                List.of(
-                    new ItemStack(AnimusItems.RUNIC_SENTIENT_SCYTHE.get()),
-                    new ItemStack(AnimusItems.HAND_OF_DEATH.get())
-                )
-            );
-
-            Animus.LOGGER.debug("JEI: Hidden Malum-dependent items (Malum not loaded)");
         }
     }
 }

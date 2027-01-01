@@ -26,12 +26,11 @@ public class RunicSentientScytheEntry extends EntryProvider {
                 .withText(this.context().pageText()));
         this.pageTitle("Runic Sentient Scythe");
         this.pageText("The [#](8B0000)Runic Sentient Scythe[#]() combines the demonic power of "
-                + "the Sentient Scythe with runic enhancements and Malum soul harvesting. "
-                + "This deadly weapon attacks [#](8B0000)30%% faster[#]() than its predecessor "
-                + "while reaping souls for the spirit altar.\\\n\\\n"
+                + "the Sentient Scythe with runic enhancements. "
+                + "This deadly weapon attacks [#](8B0000)30%% faster[#]() than its predecessor.\\\n\\\n"
                 + "[#](4A0080)Like the Sentient Scythe, this weapon scales with Spiritus in "
-                + "the chunk. It inherits all Spiritus effects while adding Malum's spirit "
-                + "harvesting capabilities.[#]()");
+                + "the chunk. It inherits all Spiritus effects, and can harvest "
+                + "spirits when Malum is installed.[#]()");
 
         this.page("speed", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -63,11 +62,7 @@ public class RunicSentientScytheEntry extends EntryProvider {
         this.pageText("The Runic Sentient Scythe is crafted at the [#](8B0000)Alchemy Array[#]() "
                 + "using:\n\n"
                 + "- [#](8B0000)Sentient Scythe[#]()\n\n"
-                + "- [#](8B0000)Malum Spirit Components[#]()\n\n"
-                + "- [#](4A0080)Essentia Vitae[#]()\\\n\\\n"
-                + "The crafting process infuses Malum's spirit magic into the Vitaemancy "
-                + "weapon. Consult the recipe for exact requirements.\\\n\\\n"
-                + "[#](2E8B57)Requires Malum to be installed.[#]()");
+                + "- [#](8B0000)Tabula Spiritus[#]()");
     }
 
     @Override
@@ -77,7 +72,7 @@ public class RunicSentientScytheEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A faster Sentient Scythe with Malum spirit harvesting. Requires Malum.";
+        return "A faster Sentient Scythe that harvests spirits when Malum is installed.";
     }
 
     @Override
