@@ -24,6 +24,7 @@ public class CompatHandler {
         COMPAT_MODULES.put("dynamictrees", () -> new DynamicTreesCompat());
         COMPAT_MODULES.put("irons_artifice", () -> new IronsArtificeCompat());
         COMPAT_MODULES.put("witchery", () -> new WitcheryCompat());
+        COMPAT_MODULES.put("thaumaturge", () -> new ThaumaturgeCompat());
     }
 
     /**
@@ -46,6 +47,10 @@ public class CompatHandler {
         if (ModList.get().isLoaded("witchery")) {
             registerWitcheryDeferred(modEventBus);
         }
+
+        if (ModList.get().isLoaded("thaumaturge")) {
+            registerThaumaturgeDeferred(modEventBus);
+        }
     }
 
     private static void registerEvilCraftDeferred(IEventBus modEventBus) {
@@ -62,6 +67,10 @@ public class CompatHandler {
 
     private static void registerWitcheryDeferred(IEventBus modEventBus) {
         WitcheryCompatLoader.registerDeferred(modEventBus);
+    }
+
+    private static void registerThaumaturgeDeferred(IEventBus modEventBus) {
+        ThaumaturgeCompatLoader.registerDeferred(modEventBus);
     }
 
     public static void init() {
@@ -117,6 +126,10 @@ public class CompatHandler {
 
     public static boolean isWitcheryLoaded() {
         return isModuleLoaded("witchery");
+    }
+
+    public static boolean isThaumaturgeLoaded() {
+        return isModuleLoaded("thaumaturge");
     }
 
 }

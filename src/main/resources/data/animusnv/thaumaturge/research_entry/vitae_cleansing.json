@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "animusnv:vitaemancy",
+  "name": "research.animusnv.vitae_cleansing.title",
+  "parents": [
+    "animusnv:vitae_eldritch_will"
+  ],
+  "column": -6,
+  "row": -1,
+  "icons": [
+    "thaumaturge:ethereal_bloom"
+  ],
+  "stages": [
+    {
+      "text": "research.animusnv.vitae_cleansing.stage_0"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

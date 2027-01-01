@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "animusnv:vitaemancy",
+  "name": "research.animusnv.vitae_golem.title",
+  "parents": [
+    "animusnv:vitae_basics",
+    "thaumaturge:mat_stud_wood"
+  ],
+  "column": 0,
+  "row": 2,
+  "icons": [
+    "animusnv:blood_wood_planks"
+  ],
+  "stages": [
+    {
+      "text": "research.animusnv.vitae_golem.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:golemancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.animusnv.vitae_golem.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

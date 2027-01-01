@@ -11,6 +11,38 @@
     {
       "id": "witchery:elle",
       "required": false
+    },
+    {
+      "id": "thaumaturge:taint_seed",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_seed_prime",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_warden",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_golem",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_hierophant",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_leader",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taintacle_giant",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:golem",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "revealing",
+  "show_title_separator": true,
+  "sort_number": 0,
+  "text": "book.animusnv.guide.compatibility.sentient_thaumaturgy.revealing.text",
+  "title": "book.animusnv.guide.compatibility.sentient_thaumaturgy.revealing.title"
+}

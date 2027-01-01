@@ -1,0 +1,31 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "animusnv:compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "thaumaturge",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "thaumaturge"
+      ]
+    }
+  },
+  "description": "book.animusnv.guide.compatibility.vitae_infusion.description",
+  "icon": {
+    "id": "minecraft:gold_block"
+  },
+  "id": "animusnv:compatibility/vitae_infusion",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.animusnv.guide.compatibility.vitae_infusion.name",
+  "sort_number": 21,
+  "x": -1,
+  "y": 2
+}

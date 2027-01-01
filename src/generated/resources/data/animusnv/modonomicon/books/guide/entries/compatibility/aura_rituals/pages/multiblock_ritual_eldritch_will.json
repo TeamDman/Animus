@@ -1,0 +1,12 @@
+{
+  "type": "modonomicon:multiblock",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "multiblock_ritual_eldritch_will",
+  "multiblock_id": "neovitae:ritual/ritual_eldritch_will",
+  "multiblock_name": "Ritual of Eldritch Will",
+  "show_visualize_button": true,
+  "sort_number": 2,
+  "text": "book.animusnv.guide.compatibility.aura_rituals.multiblock_ritual_eldritch_will.text"
+}

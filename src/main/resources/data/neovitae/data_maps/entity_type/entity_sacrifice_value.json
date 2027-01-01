@@ -186,6 +186,226 @@
           "modid": "witchery"
         }
       ]
+    },
+    "thaumaturge:brainy_zombie": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:brainy_husk": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:brainy_drowned": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:inhabited_zombie": {
+      "value": {
+        "ev_per_damage": 60
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:giant_brainy_zombie": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:cultist_knight": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:cultist_cleric": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:cultist_ranger": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:cultist_ranger_captain": {
+      "value": {
+        "ev_per_damage": 150
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:pech": {
+      "value": {
+        "ev_per_damage": 75
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:firebat": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:mind_spider": {
+      "value": {
+        "ev_per_damage": 20
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:wisp": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:eldritch_guardian": {
+      "value": {
+        "ev_per_damage": 150
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:eldritch_crab": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:thaumic_slime": {
+      "value": {
+        "ev_per_damage": 20
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:taint_crawler": {
+      "value": {
+        "ev_per_damage": 15
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:taint_swarm": {
+      "value": {
+        "ev_per_damage": 15
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:taintacle": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:taintacle_small": {
+      "value": {
+        "ev_per_damage": 20
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
     }
   }
 }

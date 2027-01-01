@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "animusnv:vitaemancy",
+  "name": "research.animusnv.vitae_orb.title",
+  "parents": [
+    "animusnv:vitae_weapon"
+  ],
+  "column": 6,
+  "row": 1,
+  "icons": [
+    "animusnv:blood_orb_transcendent"
+  ],
+  "stages": [
+    {
+      "text": "research.animusnv.vitae_orb.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.animusnv.vitae_orb.stage_1",
+      "recipes": [
+        "animusnv:thaumaturge/blood_orb_transcendent"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

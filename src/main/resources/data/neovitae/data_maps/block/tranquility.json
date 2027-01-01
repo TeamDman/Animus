@@ -197,6 +197,147 @@
           "modid": "witchery"
         }
       ]
+    },
+    "thaumaturge:log_silverwood": {
+      "value": {
+        "type": "tree",
+        "value": 2.0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:stripped_log_silverwood": {
+      "value": {
+        "type": "tree",
+        "value": 1.5
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:leaves_silverwood": {
+      "value": {
+        "type": "tree",
+        "value": 1.5
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:sapling_silverwood": {
+      "value": {
+        "type": "tree",
+        "value": 1.5
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:silverwood_node_log": {
+      "value": {
+        "type": "tree",
+        "value": 3.0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:log_greatwood": {
+      "value": {
+        "type": "tree",
+        "value": 1.25
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:stripped_log_greatwood": {
+      "value": {
+        "type": "tree"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:leaves_greatwood": {
+      "value": {
+        "type": "tree"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:sapling_greatwood": {
+      "value": {
+        "type": "tree"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:shimmerleaf": {
+      "value": {
+        "type": "plant",
+        "value": 2.0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:cinderpearl": {
+      "value": {
+        "type": "fire",
+        "value": 1.5
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "thaumaturge:vishroom": {
+      "value": {
+        "type": "plant",
+        "value": 1.5
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
     }
   }
 }

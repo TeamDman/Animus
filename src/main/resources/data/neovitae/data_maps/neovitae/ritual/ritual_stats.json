@@ -153,6 +153,48 @@
           "modid": "witchery"
         }
       ]
+    },
+    "animusnv:ritual_eldritch_will": {
+      "value": {
+        "activation_cost": 5000,
+        "refresh_cost": 0,
+        "refresh_time": 40,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:ritual_bleeding_aura": {
+      "value": {
+        "activation_cost": 5000,
+        "refresh_cost": 0,
+        "refresh_time": 40,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
+    },
+    "animusnv:ritual_cleansing": {
+      "value": {
+        "activation_cost": 10000,
+        "refresh_cost": 0,
+        "refresh_time": 40,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 80
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 80
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 60
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 40
+    }
+  ],
+  "catalyst": "animusnv:runic_sentient_scythe",
+  "components": [
+    "neovitae:spiritus_vindicta_shard",
+    "#c:ingots/netherite",
+    "minecraft:wither_skeleton_skull",
+    "neovitae:spiritus_nihilum_shard",
+    "#c:ingots/netherite",
+    "thaumaturge:primal_charm"
+  ],
+  "instability": 7,
+  "keep_components": true,
+  "research": {
+    "entry": "animusnv:vitae_weapon"
+  },
+  "result": {
+    "count": 1,
+    "id": "animusnv:hand_of_death"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 150
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 100
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 75
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 50
+    }
+  ],
+  "catalyst": "neovitae:blood_orb_archmage",
+  "components": [
+    "animusnv:crystallized_spiritus_block",
+    "neovitae:tabula_aetherea",
+    "#c:nether_stars",
+    "neovitae:tabula_aetherea",
+    "animusnv:crystallized_spiritus_block",
+    "neovitae:tabula_aetherea",
+    "thaumaturge:primal_charm",
+    "neovitae:tabula_aetherea"
+  ],
+  "instability": 9,
+  "keep_components": true,
+  "research": {
+    "entry": "animusnv:vitae_orb"
+  },
+  "result": {
+    "count": 1,
+    "id": "animusnv:blood_orb_transcendent"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "modonomicon:multiblock",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "multiblock_ritual_cleansing",
+  "multiblock_id": "neovitae:ritual/ritual_cleansing",
+  "multiblock_name": "Ritual of Cleansing",
+  "show_visualize_button": true,
+  "sort_number": 0,
+  "text": "book.animusnv.guide.compatibility.cleansing.multiblock_ritual_cleansing.text"
+}
