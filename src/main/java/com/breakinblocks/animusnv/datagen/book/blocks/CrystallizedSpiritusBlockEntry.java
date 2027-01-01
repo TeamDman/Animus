@@ -41,6 +41,8 @@ public class CrystallizedSpiritusBlockEntry extends EntryProvider {
         this.pageText("The Crystallized Spiritus Block functions as a [#](B8860B)CRYSTAL[#]() "
                 + "block for altar construction. It can stand in for the crystal cluster "
                 + "capstones on the highest tier [#](8B0000)Ara Vitae[#]().\\\n\\\n"
+                + "Near an enchanting table it gives [#](B8860B)15 enchanting power[#](), as much "
+                + "as a full set of bookshelves.\\\n\\\n"
                 + "See the Scriptura Vitae for full altar construction details.\\\n\\\n"
                 + "[#](2E8B57)Beyond its functional role, the block radiates a faint demonic "
                 + "light, making it a striking addition to any ritual chamber.[#]()");
