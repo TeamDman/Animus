@@ -406,6 +406,457 @@
           "modid": "thaumaturge"
         }
       ]
+    },
+    "occultism:afrit": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:afrit_wild": {
+      "value": {
+        "ev_per_damage": 75
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:djinni": {
+      "value": {
+        "ev_per_damage": 35
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:foliot": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:marid": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:marid_unbound": {
+      "value": {
+        "ev_per_damage": 100
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:mercy_goat": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_bee": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_blaze": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_breeze": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_elder_guardian": {
+      "value": {
+        "ev_per_damage": 60
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_enderman": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_endermite": {
+      "value": {
+        "ev_per_damage": 15
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_evoker": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_ghast": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_guardian": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_hoglin": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_phantom": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_shulker": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_skeleton": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_strong_breeze": {
+      "value": {
+        "ev_per_damage": 50
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_warden": {
+      "value": {
+        "ev_per_damage": 60
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_weak_breeze": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_weak_shulker": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_witch": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:possessed_zombie_piglin": {
+      "value": {
+        "ev_per_damage": 40
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_bogged": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_cave_spider": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_horde_creeper": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_horde_drowned": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_horde_husk": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_horde_silverfish": {
+      "value": {
+        "ev_per_damage": 15
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_hunt_skeleton": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_hunt_wither_skeleton": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_husk": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_silverfish": {
+      "value": {
+        "ev_per_damage": 15
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_skeleton": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_slime": {
+      "value": {
+        "ev_per_damage": 15
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_spider": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_stray": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "occultism:wild_zombie": {
+      "value": {
+        "ev_per_damage": 30
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
     }
   }
 }

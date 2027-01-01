@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:ritual",
+  "ritual_type": "animusnv:vitae_craft",
+  "activation_item": {
+    "item": "occultism:book_of_binding_bound_djinni"
+  },
+  "duration": 150,
+  "ingredients": [
+    {
+      "item": "neovitae:activation_crystal_weak"
+    },
+    {
+      "item": "neovitae:tabula_spiritus"
+    },
+    {
+      "item": "occultism:spirit_attuned_crystal"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ],
+  "pentacle_id": "occultism:craft_djinni",
+  "ritual_dummy": {
+    "count": 1,
+    "id": "animusnv:ritual_dummy/craft_activation_crystal_awakened"
+  },
+  "result": {
+    "count": 1,
+    "id": "neovitae:activation_crystal_awakened"
+  }
+}

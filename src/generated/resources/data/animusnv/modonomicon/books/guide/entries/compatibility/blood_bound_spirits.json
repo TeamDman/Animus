@@ -1,0 +1,76 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism"
+  },
+  "description": "book.animusnv.guide.compatibility.blood_bound_spirits.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:writable_book"
+  },
+  "name": "book.animusnv.guide.compatibility.blood_bound_spirits.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_bound_spirits.intro.text",
+      "title": "book.animusnv.guide.compatibility.blood_bound_spirits.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_bound_spirits.gatherer.text",
+      "title": "book.animusnv.guide.compatibility.blood_bound_spirits.gatherer.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_bound_spirits.tormentor.text",
+      "title": "book.animusnv.guide.compatibility.blood_bound_spirits.tormentor.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_bound_spirits.calling.text",
+      "title": "book.animusnv.guide.compatibility.blood_bound_spirits.calling.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.blood_bound_spirits.miner.text",
+      "title": "book.animusnv.guide.compatibility.blood_bound_spirits.miner.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 24,
+  "x": -3,
+  "y": 3
+}

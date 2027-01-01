@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "occultism:marid",
+      "required": false
+    },
+    {
+      "id": "occultism:marid_unbound",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism"
+  },
+  "description": "book.animusnv.guide.compatibility.spirit_sight.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:ender_eye"
+  },
+  "name": "book.animusnv.guide.compatibility.spirit_sight.name",
+  "pages": [
+    {
+      "type": "neovitae:alchemy_array_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "animusnv:array/sigil_third_eye",
+      "text": "book.animusnv.guide.compatibility.spirit_sight.recipe.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.spirit_sight.sigil.text",
+      "title": "book.animusnv.guide.compatibility.spirit_sight.sigil.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.spirit_sight.pact.text",
+      "title": "book.animusnv.guide.compatibility.spirit_sight.pact.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 25,
+  "x": -1,
+  "y": 3
+}

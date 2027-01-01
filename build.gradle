@@ -159,6 +159,11 @@ dependencies {
     compileOnly "curse.maven:thaumaturge-1628024:${thaumaturge_cursemaven_id}"
     runtimeOnly "curse.maven:thaumaturge-1628024:${thaumaturge_cursemaven_id}"
 
+    compileOnly "maven.modrinth:occultism:${occultism_version}"
+    runtimeOnly "maven.modrinth:occultism:${occultism_version}"
+    compileOnly "maven.modrinth:smartbrainlib:${smartbrainlib_version}"
+    runtimeOnly "maven.modrinth:smartbrainlib:${smartbrainlib_version}"
+
     compileOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
     runtimeOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
@@ -237,7 +242,7 @@ publishMods {
         clientRequired = true
         serverRequired = true
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "thaumaturge")
+        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "thaumaturge", "occultism")
     }
 
     modrinth {
@@ -245,7 +250,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
+        optional("jei", "curios", "evilcraft", "ars-nouveau", "irons-spells-n-spellbooks", "malum", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "occultism")
     }
 }
 

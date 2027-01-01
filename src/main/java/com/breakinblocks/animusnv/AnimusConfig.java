@@ -1136,6 +1136,80 @@ public class AnimusConfig {
         }
     }
 
+    public static class Occultism {
+        public final ModConfigSpec.BooleanValue ritualsFeedPentacles;
+        public final List<ModConfigSpec.DoubleValue> spiritusPerKill;
+        public final ModConfigSpec.DoubleValue substituteMultiplier;
+        public final ModConfigSpec.IntValue substituteMinPrice;
+        public final ModConfigSpec.IntValue substituteMaxPrice;
+        public final ModConfigSpec.IntValue substituteCostlyPrice;
+        public final ModConfigSpec.DoubleValue banishmentMultiplier;
+        public final ModConfigSpec.DoubleValue banishmentEssenceChance;
+        public final ModConfigSpec.DoubleValue tormentorDamage;
+        public final ModConfigSpec.IntValue tormentorInterval;
+        public final ModConfigSpec.IntValue minerEvPerDurability;
+        public final ModConfigSpec.IntValue thirdEyeEvPerSecond;
+
+        public Occultism(ModConfigSpec.Builder builder) {
+            builder.comment("Occultism Integration").push("occultism");
+
+            ritualsFeedPentacles = builder
+                .comment("Mobs killed by rituals such as the Well of Suffering count as sacrifices for a waiting golden sacrificial bowl within 8 blocks")
+                .define("ritualsFeedPentacles", true);
+
+            builder.comment("Extra Spiritus from killing spirits with a Sentient weapon").push("spiritusPerKill");
+            spiritusPerKill = List.of(
+                builder.comment("Raw Spiritus from a Foliot").defineInRange("foliot", 5.0, 0.0, 10000.0),
+                builder.comment("Spiritus Invictus from a Djinni").defineInRange("djinni", 10.0, 0.0, 10000.0),
+                builder.comment("Spiritus Nihilum from an Afrit").defineInRange("afrit", 25.0, 0.0, 10000.0),
+                builder.comment("Spiritus Vindicta from a Marid").defineInRange("marid", 60.0, 0.0, 10000.0),
+                builder.comment("Spiritus Ruina from a wild or possessed spirit").defineInRange("wild", 5.0, 0.0, 10000.0));
+            builder.pop();
+
+            builder.comment("Ritual of Substitute Sacrifice").push("substituteSacrifice");
+            substituteMultiplier = builder
+                .comment("The price is the mob's max health times its EV per damage times this")
+                .defineInRange("multiplier", 20.0, 0.0, 10000.0);
+            substituteMinPrice = builder
+                .comment("Least EV a sacrifice costs")
+                .defineInRange("minPrice", 2000, 0, Integer.MAX_VALUE);
+            substituteMaxPrice = builder
+                .comment("Most EV a sacrifice costs, apart from costly ones")
+                .defineInRange("maxPrice", 40000, 0, Integer.MAX_VALUE);
+            substituteCostlyPrice = builder
+                .comment("EV for mobs in the animusnv:costly_sacrifices entity tag, which holds villagers and players")
+                .defineInRange("costlyPrice", 50000, 0, Integer.MAX_VALUE);
+            builder.pop();
+
+            builder.comment("Ritual of Spirit Banishment").push("banishment");
+            banishmentMultiplier = builder
+                .comment("Spiritus gained compared with killing the same spirit")
+                .defineInRange("spiritusMultiplier", 2.0, 0.0, 100.0);
+            banishmentEssenceChance = builder
+                .comment("Chance for a banished Afrit or Marid to leave its essence behind")
+                .defineInRange("essenceChance", 0.5, 0.0, 1.0);
+            builder.pop();
+
+            builder.comment("Afrit Altar Tormentor").push("altarTormentor");
+            tormentorDamage = builder
+                .comment("Damage dealt by each strike")
+                .defineInRange("damage", 4.0, 0.0, 1000.0);
+            tormentorInterval = builder
+                .comment("Ticks between strikes")
+                .defineInRange("interval", 40, 10, 1200);
+            builder.pop();
+
+            minerEvPerDurability = builder
+                .comment("EV the Bound Blood Miner spends for each point of durability it saves or repairs")
+                .defineInRange("bloodMinerEvPerDurability", 50, 0, 1000000);
+            thirdEyeEvPerSecond = builder
+                .comment("EV the Sigil of the Third Eye spends each second while active")
+                .defineInRange("thirdEyeEvPerSecond", 10, 0, 1000000);
+
+            builder.pop();
+        }
+    }
+
     public static class Witchery {
         public final ModConfigSpec.IntValue rectifierEvPerBlood;
         public final ModConfigSpec.DoubleValue rectifierBloodToEv;
@@ -1259,6 +1333,7 @@ public class AnimusConfig {
     public static IronsArtifice ironsArtifice;
     public static Witchery witchery;
     public static Thaumaturge thaumaturge;
+    public static Occultism occultism;
 
     static {
         BUILDER.comment("Animus Configuration").push("animusnv");
@@ -1277,6 +1352,7 @@ public class AnimusConfig {
         ironsArtifice = new IronsArtifice(BUILDER);
         witchery = new Witchery(BUILDER);
         thaumaturge = new Thaumaturge(BUILDER);
+        occultism = new Occultism(BUILDER);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

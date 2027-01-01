@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animusnv:item/sigil_third_eye"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "animusnv:activated": 1
+      },
+      "model": "animusnv:item/sigil_third_eye_active"
+    }
+  ]
+}

@@ -72,6 +72,90 @@
     {
       "id": "thaumaturge:taintacle_giant",
       "required": false
+    },
+    {
+      "id": "occultism:bat_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:beaver_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:beholder_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:blacksmith_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:chimera_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:cthulhu_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:deer_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:devil_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:dragon_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:fairy_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:goat_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:greedy_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:guardian_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:headless_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:iesnium_golem",
+      "required": false
+    },
+    {
+      "id": "occultism:mummy_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:otherworld_bird",
+      "required": false
+    },
+    {
+      "id": "occultism:shub_niggurath_familiar",
+      "required": false
+    },
+    {
+      "id": "occultism:shub_niggurath_spawn",
+      "required": false
+    },
+    {
+      "id": "occultism:demonic_husband",
+      "required": false
+    },
+    {
+      "id": "occultism:demonic_wife",
+      "required": false
     }
   ]
 }

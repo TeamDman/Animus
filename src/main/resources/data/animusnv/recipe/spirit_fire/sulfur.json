@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:spirit_fire",
+  "ingredient": {
+    "tag": "c:gunpowders"
+  },
+  "result": {
+    "count": 1,
+    "id": "neovitae:sulfur"
+  }
+}

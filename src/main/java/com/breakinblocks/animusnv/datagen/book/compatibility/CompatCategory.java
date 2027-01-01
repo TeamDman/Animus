@@ -21,7 +21,8 @@ public class CompatCategory extends CategoryProvider {
                 "__i_j_k_l__",
                 "__m_n_o_p__",
                 "__q_r_s_t__",
-                "__u_v______"
+                "__u_v_w_x__",
+                "__y_z______"
         };
     }
 
@@ -54,6 +55,10 @@ public class CompatCategory extends CategoryProvider {
         var sentientThaumaturgy = this.add(new SentientThaumaturgyEntry(this).generate('t'));
         var bloodWand = this.add(new BloodWandEntry(this).generate('u'));
         var vitaeInfusion = this.add(new VitaeInfusionEntry(this).generate('v'));
+        var bloodAndPentacles = this.add(new BloodAndPentaclesEntry(this).generate('w'));
+        var spiritBanishment = this.add(new SpiritBanishmentEntry(this).generate('x'));
+        var bloodBoundSpirits = this.add(new BloodBoundSpiritsEntry(this).generate('y'));
+        var spiritSight = this.add(new SpiritSightEntry(this).generate('z'));
     }
 
     @Override

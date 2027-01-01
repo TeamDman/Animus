@@ -130,6 +130,13 @@ description = '''${mod_description}'''
     ordering = "AFTER"
     side = "BOTH"
 
+[[dependencies.animusnv]]
+    modId = "occultism"
+    type = "optional"
+    versionRange = "[1.224.3,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
 # =============================================================================
 # Mixins
 # =============================================================================

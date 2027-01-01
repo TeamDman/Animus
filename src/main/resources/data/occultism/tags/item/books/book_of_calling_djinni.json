@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "animusnv:book_of_calling_forge_gatherer",
+      "required": false
+    },
+    {
+      "id": "animusnv:book_of_calling_altar_tormentor",
+      "required": false
+    }
+  ]
+}

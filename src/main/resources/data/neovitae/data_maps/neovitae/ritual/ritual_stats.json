@@ -195,6 +195,34 @@
           "modid": "thaumaturge"
         }
       ]
+    },
+    "animusnv:ritual_substitute_sacrifice": {
+      "value": {
+        "activation_cost": 5000,
+        "refresh_cost": 0,
+        "refresh_time": 40,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
+    },
+    "animusnv:ritual_spirit_banishment": {
+      "value": {
+        "activation_cost": 2000,
+        "refresh_cost": 0,
+        "refresh_time": 40,
+        "crystal_level": 0
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ]
     }
   }
 }

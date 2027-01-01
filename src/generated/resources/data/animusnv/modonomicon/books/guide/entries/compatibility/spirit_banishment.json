@@ -1,0 +1,54 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism"
+  },
+  "description": "book.animusnv.guide.compatibility.spirit_banishment.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:soul_lantern"
+  },
+  "name": "book.animusnv.guide.compatibility.spirit_banishment.name",
+  "pages": [
+    {
+      "type": "modonomicon:multiblock",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "multiblock_id": "neovitae:ritual/ritual_spirit_banishment",
+      "multiblock_name": "Ritual of Spirit Banishment",
+      "show_visualize_button": true,
+      "text": "book.animusnv.guide.compatibility.spirit_banishment.multiblock.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.spirit_banishment.intro.text",
+      "title": "book.animusnv.guide.compatibility.spirit_banishment.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.animusnv.guide.compatibility.spirit_banishment.rules.text",
+      "title": "book.animusnv.guide.compatibility.spirit_banishment.rules.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 23,
+  "x": 3,
+  "y": 2
+}

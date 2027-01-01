@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:generic_kill",
+    "neovitae:ritual",
+    "neovitae:sacrifice"
+  ]
+}

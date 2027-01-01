@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:crushing",
+  "ingredient": {
+    "tag": "c:ingots/hellforged"
+  },
+  "result": {
+    "type": "occultism:item",
+    "count": 1,
+    "id": "neovitae:hellforged_dust"
+  },
+  "ignore_crushing_multiplier": true
+}

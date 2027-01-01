@@ -10,6 +10,7 @@ import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.client.renderers.AnimusArrowRenderer;
 import com.breakinblocks.animusnv.compat.EvilCraftCompat;
+import com.breakinblocks.animusnv.compat.OccultismCompat;
 import com.breakinblocks.animusnv.compat.WitcheryCompat;
 import com.breakinblocks.animusnv.compat.evilcraft.SanguineRectifierRenderer;
 import com.breakinblocks.animusnv.compat.witchery.CrucibleRectifierRenderer;
@@ -73,6 +74,9 @@ public class AnimusClientSetup {
             if (ModList.get().isLoaded("witchery")) {
                 registerWitcheryItemProperties();
             }
+            if (ModList.get().isLoaded("occultism")) {
+                registerOccultismItemProperties();
+            }
 
         });
     }
@@ -95,6 +99,10 @@ public class AnimusClientSetup {
 
     private static void registerWitcheryItemProperties() {
         registerToggleableSigilProperty(WitcheryCompat.SIGIL_CRIMSON_THIRST.get());
+    }
+
+    private static void registerOccultismItemProperties() {
+        registerToggleableSigilProperty(OccultismCompat.SIGIL_THIRD_EYE.get());
     }
 
     @SubscribeEvent
