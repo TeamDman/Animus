@@ -175,10 +175,10 @@ public class AnimusItems {
     // public static final DeferredHolder<Item, Item> SIGIL_BOUNDLESS_NATURE = registerSigil("sigil_boundless_nature", "boundless_nature");
 
     public static final DeferredHolder<Item, Item> SPEAR_IRON = ITEMS.registerItem("spear_iron",
-        props -> new ItemSpear(ToolMaterial.IRON, props));
+        props -> new ItemSpear(ToolMaterial.IRON, props.enchantable(1)));
 
     public static final DeferredHolder<Item, Item> SPEAR_DIAMOND = ITEMS.registerItem("spear_diamond",
-        props -> new ItemSpear(ToolMaterial.DIAMOND, props));
+        props -> new ItemSpear(ToolMaterial.DIAMOND, props.enchantable(1)));
 
     public static final DeferredHolder<Item, Item> SPEAR_BOUND = ITEMS.registerItem("spear_bound",
         ItemSpearBound::new);
