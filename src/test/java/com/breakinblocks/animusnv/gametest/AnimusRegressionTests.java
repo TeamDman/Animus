@@ -6,6 +6,7 @@ import com.breakinblocks.animusnv.compat.evilcraft.BlockEntitySanguineRectifier;
 import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
 import com.breakinblocks.animusnv.items.sigils.effects.FreeSoulSigilEffect;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
+import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.rituals.RitualPersistence;
 import com.breakinblocks.animusnv.rituals.RitualSerenity;
 import com.breakinblocks.animusnv.rituals.RitualUnmaking;
@@ -14,6 +15,7 @@ import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.ritual.Ritual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,11 +25,18 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
@@ -45,6 +54,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -63,6 +73,7 @@ public final class AnimusRegressionTests {
         r.add("antilife_target_round_trips", AnimusRegressionTests::antilifeTargetRoundTrips);
         r.add("rectifier_marks_committed_fluid_changes", AnimusRegressionTests::rectifierMarksCommittedFluidChanges);
         r.add("free_soul_logout_returns_to_origin", AnimusRegressionTests::freeSoulLogoutReturnsToOrigin);
+        r.add("bows_and_spears_take_enchantments", AnimusRegressionTests::bowsAndSpearsTakeEnchantments);
     }
 
     static void replace(GameTestHelper h, ServerPlayer player, BlockPos pos, Block original, int evPerBlock) throws Exception {
@@ -74,6 +85,31 @@ public final class AnimusRegressionTests {
         Method method = type.getDeclaredMethod("replaceBlock", ServerPlayer.class, BlockPos.class);
         method.setAccessible(true);
         method.invoke(operation, player, pos);
+    }
+
+    private static void bowsAndSpearsTakeEnchantments(GameTestHelper h) {
+        HolderLookup.RegistryLookup<Enchantment> enchantments = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        ServerPlayer player = RegressionTestSupport.player(h.getLevel());
+        player.setGameMode(GameType.SURVIVAL);
+        player.giveExperienceLevels(50);
+        List<String> problems = new ArrayList<>();
+        for (Item item : List.of(AnimusItems.SENTIENT_BOW.get(), AnimusItems.HELLFORGED_BOW.get(), AnimusItems.SPEAR_IRON.get(),
+            AnimusItems.SPEAR_DIAMOND.get(), AnimusItems.SPEAR_SENTIENT.get(), AnimusItems.SPEAR_BOUND.get())) {
+            ItemStack stack = new ItemStack(item);
+            Holder<Enchantment> enchantment = enchantments.getOrThrow(item instanceof BowItem ? Enchantments.POWER : Enchantments.LOYALTY);
+            if (!stack.isEnchantable() || EnchantmentHelper.selectEnchantment(h.getLevel().getRandom(), stack, 30,
+                enchantments.getOrThrow(EnchantmentTags.IN_ENCHANTING_TABLE).stream()).isEmpty()) {
+                problems.add(item + " at the table");
+            }
+            AnvilMenu anvil = new AnvilMenu(0, player.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(BlockPos.ZERO)));
+            anvil.getSlot(AnvilMenu.INPUT_SLOT).set(stack);
+            anvil.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(EnchantmentHelper.createBook(new EnchantmentInstance(enchantment, 1)));
+            if (anvil.getSlot(AnvilMenu.RESULT_SLOT).getItem().getEnchantmentLevel(enchantment) != 1) {
+                problems.add(item + " at the anvil");
+            }
+        }
+        h.assertTrue(problems.isEmpty(), "cannot enchant: " + problems);
+        h.succeed();
     }
 
     private static void persistenceReleasesChunksOnStop(GameTestHelper h) {

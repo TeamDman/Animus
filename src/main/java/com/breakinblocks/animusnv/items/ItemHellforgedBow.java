@@ -63,6 +63,7 @@ public class ItemHellforgedBow extends BowItem {
         super(props
             .stacksTo(1)
             .durability(750)
+            .enchantable(1)
             .rarity(Rarity.EPIC));
     }
 

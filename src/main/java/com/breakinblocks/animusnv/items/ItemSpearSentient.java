@@ -68,7 +68,7 @@ public class ItemSpearSentient extends ItemSpear {
     public static final double[] soulDrainPerSwing = new double[]{0.05, 0.1, 0.2, 0.4, 0.75};
 
     public ItemSpearSentient(Properties props) {
-        super(ToolMaterial.DIAMOND, props);
+        super(ToolMaterial.DIAMOND, props.enchantable(1));
     }
 
     @Override

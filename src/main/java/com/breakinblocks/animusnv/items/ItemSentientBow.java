@@ -69,6 +69,7 @@ public class ItemSentientBow extends BowItem {
         super(props
             .stacksTo(1)
             .durability(500)
+            .enchantable(1)
             .rarity(Rarity.RARE));
     }
 
