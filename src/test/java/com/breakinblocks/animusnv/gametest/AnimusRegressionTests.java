@@ -6,6 +6,7 @@ import com.breakinblocks.animusnv.compat.evilcraft.BlockEntitySanguineRectifier;
 import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
 import com.breakinblocks.animusnv.items.sigils.effects.FreeSoulSigilEffect;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
+import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.rituals.RitualPersistence;
 import com.breakinblocks.animusnv.rituals.RitualSerenity;
@@ -27,7 +28,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.BowItem;
@@ -47,6 +51,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -72,6 +77,7 @@ public final class AnimusRegressionTests {
         r.add("serenity_removes_zone_on_stop", AnimusRegressionTests::serenityRemovesZoneOnStop);
         r.add("antilife_target_round_trips", AnimusRegressionTests::antilifeTargetRoundTrips);
         r.add("rectifier_marks_committed_fluid_changes", AnimusRegressionTests::rectifierMarksCommittedFluidChanges);
+        r.add("bow_arrows_keep_speed_in_water", AnimusRegressionTests::bowArrowsKeepSpeedInWater);
         r.add("free_soul_logout_returns_to_origin", AnimusRegressionTests::freeSoulLogoutReturnsToOrigin);
         r.add("bows_and_spears_take_enchantments", AnimusRegressionTests::bowsAndSpearsTakeEnchantments);
     }
@@ -281,6 +287,29 @@ public final class AnimusRegressionTests {
         h.assertTrue(chunk.isUnsaved(), "committed extraction dirties the chunk");
         h.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         h.succeed();
+    }
+
+    private static void bowArrowsKeepSpeedInWater(GameTestHelper h) {
+        for (EntityType<? extends AbstractArrow> type : List.of(AnimusEntityTypes.SENTIENT_ARROW.get(), AnimusEntityTypes.HELLFORGED_ARROW.get())) {
+            double inAir = arrowSpeedAfterTicks(h, type);
+            BlockPos.betweenClosed(1, 2, 1, 3, 4, 3).forEach(pos -> h.setBlock(pos, Blocks.WATER));
+            double inWater = arrowSpeedAfterTicks(h, type);
+            BlockPos.betweenClosed(1, 2, 1, 3, 4, 3).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            h.assertTrue(inAir > 0.08, type + " keeps moving in air, speed was " + inAir);
+            h.assertTrue(Math.abs(inWater - inAir) < 1.0E-4, type + " speed in water " + inWater + " should match air " + inAir);
+        }
+        h.succeed();
+    }
+
+    private static double arrowSpeedAfterTicks(GameTestHelper h, EntityType<? extends AbstractArrow> type) {
+        AbstractArrow arrow = type.create(h.getLevel(), EntitySpawnReason.COMMAND);
+        arrow.setNoGravity(true);
+        arrow.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(2, 3, 2))));
+        arrow.setDeltaMovement(0.1, 0.0, 0.0);
+        for (int i = 0; i < 5; i++) {
+            arrow.tick();
+        }
+        return arrow.getDeltaMovement().length();
     }
 
     private static void freeSoulLogoutReturnsToOrigin(GameTestHelper h) {
