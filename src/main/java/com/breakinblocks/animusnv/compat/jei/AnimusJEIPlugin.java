@@ -3,7 +3,6 @@ package com.breakinblocks.animusnv.compat.jei;
 import com.breakinblocks.animusnv.AnimusConfig;
 import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
-import com.breakinblocks.animusnv.Animus;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.registry.AnimusRecipeSerializers;
 import com.breakinblocks.animusnv.client.AnimusClientRecipeCache;
@@ -15,7 +14,6 @@ import mezz.jei.api.registration.IIngredientAliasRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -130,23 +128,5 @@ public class AnimusJEIPlugin implements IModPlugin {
                 "jei.animusnv.alias.manual"
             )
         );
-    }
-
-    @Override
-    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-        if (!ModList.get().isLoaded("malum")) {
-            var ingredientManager = jeiRuntime.getIngredientManager();
-
-            ingredientManager.removeIngredientsAtRuntime(
-                VanillaTypes.ITEM_STACK,
-                List.of(
-                    new ItemStack(AnimusItems.RUNIC_SENTIENT_SCYTHE.get()),
-                    new ItemStack(AnimusItems.HAND_OF_DEATH.get())
-                )
-            );
-
-            Animus.LOGGER.debug("JEI: Hidden Malum-dependent items (Malum not loaded)");
-        }
-
     }
 }

@@ -64,11 +64,10 @@ public class HandOfDeathEntry extends EntryProvider {
                 + "[#](8B0000)Runic Sentient Scythe[#]():\n\n"
                 + "- [#](4A0080)+30%% attack speed[#]()\n\n"
                 + "- Full Spiritus scaling\n\n"
-                + "- Malum spirit harvesting\n\n"
+                + "- Spirit harvesting when Malum is installed\n\n"
                 + "- All sentient weapon effects\\\n\\\n"
                 + "[#](8B0000)+14 bonus base damage[#]() over the Runic Sentient Scythe, on top of "
-                + "lifesteal and execute, makes this the highest-damage melee weapon Animus ships.\\\n\\\n"
-                + "[#](2E8B57)Requires Malum to be installed.[#]()");
+                + "lifesteal and execute, makes this the highest-damage melee weapon Animus ships.");
 
         this.page("crafting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -76,10 +75,11 @@ public class HandOfDeathEntry extends EntryProvider {
         this.pageTitle("Crafting");
         this.pageText("The Hand of Death requires advanced materials:\n\n"
                 + "- [#](8B0000)Runic Sentient Scythe[#]()\n\n"
-                + "- [#](8B0000)Demon Forged Steel[#]()\n\n"
-                + "- Significant [#](4A0080)Essentia Vitae[#]()\\\n\\\n"
-                + "This is an end-game weapon requiring mastery of both Vitaemancy and "
-                + "Malum systems. Consult the recipe for exact requirements.");
+                + "- [#](8B0000)Spiritus Vindicta Crystal[#]()\n\n"
+                + "- [#](8B0000)Wither Skeleton Skull[#]()\n\n"
+                + "- [#](8B0000)Netherite Ingot[#]()\n\n"
+                + "- 1,024 [#](4A0080)Spiritus[#]() in the forge, of which 512 is used\\\n\\\n"
+                + "Make it in the Hellfire Forge.");
     }
 
     @Override
@@ -89,7 +89,7 @@ public class HandOfDeathEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Demonic weapon with lifesteal and an execute mechanic. Requires Malum.";
+        return "Demonic weapon with lifesteal and an execute mechanic.";
     }
 
     @Override
