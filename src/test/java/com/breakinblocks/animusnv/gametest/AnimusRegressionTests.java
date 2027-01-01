@@ -6,6 +6,7 @@ import com.breakinblocks.animusnv.compat.EvilCraftCompat;
 import com.breakinblocks.animusnv.compat.evilcraft.BlockEntitySanguineRectifier;
 import com.breakinblocks.animusnv.items.sigils.effects.FreeSoulSigilEffect;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
+import com.breakinblocks.animusnv.registry.AnimusEntityTypes;
 import com.breakinblocks.animusnv.registry.AnimusItems;
 import com.breakinblocks.animusnv.rituals.RitualSerenity;
 import com.breakinblocks.animusnv.rituals.RitualUnmaking;
@@ -25,7 +26,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -34,6 +37,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -168,6 +172,30 @@ public class AnimusRegressionTests {
         h.assertTrue(chunk.isUnsaved(), "fluid fill marks chunk unsaved");
         chunk.setUnsaved(true);
         h.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void bow_arrows_keep_speed_in_water(GameTestHelper h) {
+        for (EntityType<? extends AbstractArrow> type : List.of(AnimusEntityTypes.SENTIENT_ARROW.get(), AnimusEntityTypes.HELLFORGED_ARROW.get())) {
+            double inAir = arrowSpeedAfterTicks(h, type);
+            BlockPos.betweenClosed(1, 2, 1, 3, 4, 3).forEach(pos -> h.setBlock(pos, Blocks.WATER));
+            double inWater = arrowSpeedAfterTicks(h, type);
+            BlockPos.betweenClosed(1, 2, 1, 3, 4, 3).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            h.assertTrue(inAir > 0.08, type + " keeps moving in air, speed was " + inAir);
+            h.assertTrue(Math.abs(inWater - inAir) < 1.0E-4, type + " speed in water " + inWater + " should match air " + inAir);
+        }
+        h.succeed();
+    }
+
+    private static double arrowSpeedAfterTicks(GameTestHelper h, EntityType<? extends AbstractArrow> type) {
+        AbstractArrow arrow = type.create(h.getLevel());
+        arrow.setNoGravity(true);
+        arrow.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(2, 3, 2))));
+        arrow.setDeltaMovement(0.1, 0.0, 0.0);
+        for (int i = 0; i < 5; i++) {
+            arrow.tick();
+        }
+        return arrow.getDeltaMovement().length();
     }
 
     @GameTest(template = TEMPLATE)
