@@ -1,0 +1,10 @@
+{
+  "type": "neovitae:alchemy_array_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "recipe",
+  "recipe_id_1": "animusnv:array/sigil_third_eye",
+  "sort_number": 0,
+  "text": "book.animusnv.guide.compatibility.spirit_sight.recipe.text"
+}

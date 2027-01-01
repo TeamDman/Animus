@@ -107,6 +107,11 @@ def compatSources = [
                 'com/breakinblocks/animusnv/compat/ThaumaturgeCompat.java',
                 'com/breakinblocks/animusnv/compat/ThaumaturgeCompatLoader.java',
         ]],
+        occultism  : ['animus_compat_occultism', [
+                'com/breakinblocks/animusnv/compat/occultism/**',
+                'com/breakinblocks/animusnv/compat/OccultismCompat.java',
+                'com/breakinblocks/animusnv/compat/OccultismCompatLoader.java',
+        ]],
 ]
 
 def compatTestSources = [
@@ -115,6 +120,7 @@ def compatTestSources = [
         ironsartifice: ['com/breakinblocks/animusnv/gametest/AnimusArtificeTests.java'],
         witchery   : ['com/breakinblocks/animusnv/gametest/AnimusWitcheryTests.java'],
         thaumaturge: ['com/breakinblocks/animusnv/gametest/AnimusThaumaturgeTests.java'],
+        occultism  : ['com/breakinblocks/animusnv/gametest/AnimusOccultismTests.java'],
 ]
 
 def disabledCompat = compatSources.findAll { _, spec -> !project.findProperty(spec[0]).toBoolean() }
@@ -226,6 +232,9 @@ dependencies {
     compileOnly "curse.maven:thaumaturge-1628024:${thaumaturge_cursemaven_id}"
     runtimeOnly "curse.maven:thaumaturge-1628024:${thaumaturge_cursemaven_id}"
 
+    compileOnly "maven.modrinth:occultism:${occultism_version}"
+    runtimeOnly "maven.modrinth:occultism:${occultism_version}"
+
     compileOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
     runtimeOnly "maven.modrinth:just-another-witchery-remake:${witchery_version}"
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
@@ -304,7 +313,7 @@ publishMods {
         clientRequired = true
         serverRequired = true
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "thaumaturge")
+        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "thaumaturge", "occultism")
     }
 
     modrinth {
@@ -312,7 +321,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
         requires("neovitae", "geckolib", "modonomicon")
-        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake")
+        optional("jei", "curios", "evilcraft", "dynamictrees", "irons-artifice", "just-another-witchery-remake", "occultism")
     }
 }
 

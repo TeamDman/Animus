@@ -1,0 +1,12 @@
+{
+  "type": "modonomicon:multiblock",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "multiblock",
+  "multiblock_id": "neovitae:ritual/ritual_spirit_banishment",
+  "multiblock_name": "Ritual of Spirit Banishment",
+  "show_visualize_button": true,
+  "sort_number": 0,
+  "text": "book.animusnv.guide.compatibility.spirit_banishment.multiblock.text"
+}

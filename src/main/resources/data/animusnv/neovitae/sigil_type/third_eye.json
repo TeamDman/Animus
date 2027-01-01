@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "lp_cost_active": 0,
+  "effect": {
+    "type": "animusnv:third_eye"
+  }
+}

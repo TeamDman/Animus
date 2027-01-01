@@ -1,0 +1,31 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "animusnv:compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "occultism"
+      ]
+    }
+  },
+  "description": "book.animusnv.guide.compatibility.spirit_sight.description",
+  "icon": {
+    "id": "minecraft:ender_eye"
+  },
+  "id": "animusnv:compatibility/spirit_sight",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.animusnv.guide.compatibility.spirit_sight.name",
+  "sort_number": 25,
+  "x": -1,
+  "y": 3
+}

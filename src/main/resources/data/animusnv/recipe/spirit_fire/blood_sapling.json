@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:spirit_fire",
+  "ingredient": "occultism:otherworld_sapling",
+  "result": {
+    "count": 1,
+    "id": "animusnv:blood_sapling"
+  }
+}

@@ -25,6 +25,7 @@ public class CompatHandler {
         COMPAT_MODULES.put("irons_artifice", () -> new IronsArtificeCompat());
         COMPAT_MODULES.put("witchery", () -> new WitcheryCompat());
         COMPAT_MODULES.put("thaumaturge", () -> new ThaumaturgeCompat());
+        COMPAT_MODULES.put("occultism", () -> new OccultismCompat());
     }
 
     /**
@@ -51,6 +52,10 @@ public class CompatHandler {
         if (ModList.get().isLoaded("thaumaturge")) {
             registerThaumaturgeDeferred(modEventBus);
         }
+
+        if (ModList.get().isLoaded("occultism")) {
+            registerOccultismDeferred(modEventBus);
+        }
     }
 
     private static void registerEvilCraftDeferred(IEventBus modEventBus) {
@@ -71,6 +76,10 @@ public class CompatHandler {
 
     private static void registerThaumaturgeDeferred(IEventBus modEventBus) {
         ThaumaturgeCompatLoader.registerDeferred(modEventBus);
+    }
+
+    private static void registerOccultismDeferred(IEventBus modEventBus) {
+        OccultismCompatLoader.registerDeferred(modEventBus);
     }
 
     public static void init() {
@@ -130,6 +139,10 @@ public class CompatHandler {
 
     public static boolean isThaumaturgeLoaded() {
         return isModuleLoaded("thaumaturge");
+    }
+
+    public static boolean isOccultismLoaded() {
+        return isModuleLoaded("occultism");
     }
 
 }

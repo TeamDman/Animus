@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:ritual",
+  "ritual_type": "animusnv:vitae_summon",
+  "activation_item": "occultism:book_of_binding_bound_afrit",
+  "duration": 180,
+  "ingredients": [
+    "neovitae:throwing_dagger_syringe",
+    "neovitae:tabula_spiritus",
+    "neovitae:rune_sacrifice",
+    "occultism:afrit_essence",
+    "#c:storage_blocks/redstone"
+  ],
+  "pentacle_id": "occultism:summon_afrit",
+  "ritual_dummy": {
+    "count": 1,
+    "id": "animusnv:ritual_dummy/summon_altar_tormentor"
+  },
+  "result": {
+    "count": 1,
+    "id": "animusnv:book_of_calling_altar_tormentor"
+  },
+  "entity_to_summon": "occultism:afrit",
+  "spirit_job_type": "animusnv:altar_tormentor"
+}

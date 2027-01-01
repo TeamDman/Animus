@@ -1,0 +1,31 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "animusnv:compatibility",
+  "condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "occultism"
+      ]
+    }
+  },
+  "description": "book.animusnv.guide.compatibility.blood_bound_spirits.description",
+  "icon": {
+    "id": "minecraft:writable_book"
+  },
+  "id": "animusnv:compatibility/blood_bound_spirits",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.animusnv.guide.compatibility.blood_bound_spirits.name",
+  "sort_number": 24,
+  "x": -3,
+  "y": 3
+}

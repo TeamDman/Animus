@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:ritual",
+  "ritual_type": "animusnv:vitae_craft",
+  "activation_item": "occultism:book_of_binding_bound_afrit",
+  "duration": 240,
+  "ingredients": [
+    "occultism:miner_djinni_ores",
+    "neovitae:tabula_spiritus",
+    "neovitae:weak_blood_shard",
+    "occultism:spirit_attuned_crystal",
+    "#c:raw_materials/hellforged"
+  ],
+  "pentacle_id": "occultism:craft_afrit",
+  "ritual_dummy": {
+    "count": 1,
+    "id": "animusnv:ritual_dummy/craft_bound_blood_miner"
+  },
+  "result": {
+    "count": 1,
+    "id": "animusnv:bound_blood_miner"
+  }
+}

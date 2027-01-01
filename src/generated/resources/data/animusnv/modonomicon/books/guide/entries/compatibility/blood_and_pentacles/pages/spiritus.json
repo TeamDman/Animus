@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "spiritus",
+  "show_title_separator": true,
+  "sort_number": 3,
+  "text": "book.animusnv.guide.compatibility.blood_and_pentacles.spiritus.text",
+  "title": "book.animusnv.guide.compatibility.blood_and_pentacles.spiritus.title"
+}
