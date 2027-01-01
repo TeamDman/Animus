@@ -1,16 +1,22 @@
 package com.breakinblocks.animusnv.gametest;
 
 import com.breakinblocks.animusnv.Constants;
+import com.breakinblocks.animusnv.compat.DynamicTreesCompat;
 import com.breakinblocks.animusnv.compat.DynamicTreesCompatLoader;
 import com.breakinblocks.animusnv.gametest.base.AnimusTestRegistrar;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
+import com.dtteam.dynamictrees.item.Seed;
+import com.dtteam.dynamictrees.registry.DTRegistries;
 import com.dtteam.dynamictrees.tree.TreeHelper;
+import com.dtteam.dynamictrees.tree.species.Species;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.fml.ModList;
@@ -28,6 +34,7 @@ public final class AnimusDynamicTreesTests {
     public static void register(AnimusTestRegistrar r) {
         r.add("dynamic_blood_tree_grows_blood_core", AnimusDynamicTreesTests::dynamicBloodTreeGrowsBloodCore);
         r.add("dynamic_blood_tree_loot_tables_load", AnimusDynamicTreesTests::dynamicBloodTreeLootTablesLoad);
+        r.add("dynamic_blood_tree_seed_does_not_self_plant", AnimusDynamicTreesTests::dynamicBloodTreeSeedDoesNotSelfPlant);
     }
 
     private static void dynamicBloodTreeGrowsBloodCore(GameTestHelper h) {
@@ -81,6 +88,41 @@ public final class AnimusDynamicTreesTests {
         }
 
         h.succeed();
+    }
+
+    private static void dynamicBloodTreeSeedDoesNotSelfPlant(GameTestHelper h) {
+        if (!ModList.get().isLoaded("dynamictrees")) {
+            h.succeed();
+            return;
+        }
+
+        Identifier oak = Identifier.fromNamespaceAndPath("dynamictrees", "oak");
+        h.assertTrue(expiredSeedPlants(h, oak), "expired oak seed plants itself");
+        h.assertTrue(!expiredSeedPlants(h, DynamicTreesCompat.BLOOD_SPECIES), "expired blood tree seed must not plant itself");
+        h.succeed();
+    }
+
+    private static boolean expiredSeedPlants(GameTestHelper h, Identifier speciesId) {
+        ServerLevel level = h.getLevel();
+        BlockPos soil = h.absolutePos(new BlockPos(2, 8, 2));
+        BlockPos base = soil.above();
+        level.setBlockAndUpdate(soil, Blocks.DIRT.defaultBlockState());
+
+        try {
+            Species species = Species.REGISTRY.get(speciesId);
+            h.assertTrue(species.isValid() && species.hasSeed(), speciesId + " has a seed");
+
+            ItemStack stack = species.getSeedStack(1);
+            stack.set(DTRegistries.FORCE_PLANT_COMPONENT.get(), true);
+            ItemEntity entity = new ItemEntity(level, base.getX() + 0.5, base.getY(), base.getZ() + 0.5, stack);
+            entity.tickCount = entity.lifespan;
+            ((Seed) stack.getItem()).onEntityItemUpdate(stack, entity);
+
+            h.assertTrue(entity.isRemoved(), speciesId + " seed expired");
+            return !level.getBlockState(base).isAir();
+        } finally {
+            clearTree(level, soil);
+        }
     }
 
     private static BlockPos findCore(ServerLevel level, BlockPos base) {

@@ -5,6 +5,7 @@ import com.breakinblocks.animusnv.Constants;
 import com.breakinblocks.animusnv.compat.dynamictrees.BloodCoreGenFeature;
 import com.breakinblocks.animusnv.registry.AnimusBlocks;
 import com.dtteam.dynamictrees.event.RegistryEvent;
+import com.dtteam.dynamictrees.event.SeedVoluntaryPlantEvent;
 import com.dtteam.dynamictrees.registry.NeoForgeRegistryHandler;
 import com.dtteam.dynamictrees.systems.BranchConnectables;
 import com.dtteam.dynamictrees.systems.genfeature.GenFeature;
@@ -15,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -34,6 +36,13 @@ public class DynamicTreesCompat implements ICompatModule {
     public static void registerDeferred(IEventBus modEventBus) {
         NeoForgeRegistryHandler.setup(Constants.Mod.MODID, modEventBus);
         modEventBus.register(DynamicTreesCompat.class);
+        NeoForge.EVENT_BUS.addListener(DynamicTreesCompat::onSeedVoluntaryPlant);
+    }
+
+    private static void onSeedVoluntaryPlant(SeedVoluntaryPlantEvent event) {
+        if (BLOOD_SPECIES.equals(event.getSpecies().getRegistryName())) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent
