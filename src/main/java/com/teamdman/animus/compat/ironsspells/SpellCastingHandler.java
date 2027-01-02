@@ -51,6 +51,9 @@ import java.util.Map;
 public class SpellCastingHandler {
 
     private static final Map<UUID, PendingLPCost> pendingLPCosts = new ConcurrentHashMap<>();
+    private static final Map<UUID, CoveredCast> coveredCasts = new ConcurrentHashMap<>();
+
+    private record CoveredCast(String spellId, int spellLevel, CastSource source) {}
 
     private record LPCost(SoulNetwork network, int lpCost, int manaCovered, boolean hybrid) {}
     private record PendingLPCost(String spellId, CastSource source, SoulNetwork network,
@@ -84,12 +87,22 @@ public class SpellCastingHandler {
 
     /** This is a read-only projection, including when another condition rejects the cast. */
     public static float getManaForCastCheck(Player player, AbstractSpell spell, int spellLevel,
-                                             CastSource source, MagicData data) {
-        if (!consumesMana(player, spell, source, data)) {
-            return data.getMana();
+                                             CastSource source, MagicData data, float availableMana) {
+        if (!player.level().isClientSide) {
+            coveredCasts.remove(player.getUUID());
         }
-        LPCost cost = quote(player, spell.getManaCost(spellLevel), data);
-        return cost == null ? data.getMana() : data.getMana() + cost.manaCovered();
+        if (!consumesMana(player, spell, source, data)) {
+            return availableMana;
+        }
+        int manaCost = spell.getManaCost(spellLevel);
+        if (availableMana >= manaCost) {
+            if (!player.level().isClientSide && data.getMana() < manaCost) {
+                coveredCasts.put(player.getUUID(), new CoveredCast(spell.getSpellId(), spellLevel, source));
+            }
+            return availableMana;
+        }
+        LPCost cost = quote(player, manaCost, data);
+        return cost == null ? availableMana : Math.max(availableMana, data.getMana() + cost.manaCovered());
     }
 
     /** Reserve LP after eligibility succeeds; mana itself is never temporarily increased. */
@@ -100,6 +113,7 @@ public class SpellCastingHandler {
             return;
         }
         refundPending(player);
+        CoveredCast covered = coveredCasts.remove(player.getUUID());
         if (!CompatHandler.isIronsSpellsLoaded() || !AnimusConfig.ironsSpells.enableLPCasting.get()) {
             return;
         }
@@ -107,6 +121,9 @@ public class SpellCastingHandler {
         MagicData data = MagicData.getPlayerMagicData(player);
         if (!consumesMana(player, spell, event.getCastSource(), data)
             || data.getMana() >= spell.getManaCost(event.getSpellLevel())) {
+            return;
+        }
+        if (new CoveredCast(event.getSpellId(), event.getSpellLevel(), event.getCastSource()).equals(covered)) {
             return;
         }
         LPCost cost = quote(player, spell.getManaCost(event.getSpellLevel()), data);
@@ -173,6 +190,7 @@ public class SpellCastingHandler {
     @SubscribeEvent
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (!event.getEntity().level().isClientSide) {
+            coveredCasts.remove(event.getEntity().getUUID());
             refundPending(event.getEntity());
         }
     }
